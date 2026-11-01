@@ -1,0 +1,2727 @@
+{
+ "spec_code": "8300",
+ "board": "AQA",
+ "name": "GCSE Mathematics",
+ "strands": {
+  "N": {
+   "name": "Number",
+   "weight": {
+    "F": 25,
+    "H": 15
+   }
+  },
+  "A": {
+   "name": "Algebra",
+   "weight": {
+    "F": 20,
+    "H": 30
+   }
+  },
+  "R": {
+   "name": "Ratio, proportion and rates of change",
+   "weight": {
+    "F": 25,
+    "H": 20
+   }
+  },
+  "G": {
+   "name": "Geometry and measures",
+   "weight": {
+    "F": 15,
+    "H": 20
+   }
+  },
+  "P": {
+   "name": "Probability",
+   "weight": {
+    "F": 7.5,
+    "H": 7.5
+   }
+  },
+  "S": {
+   "name": "Statistics",
+   "weight": {
+    "F": 7.5,
+    "H": 7.5
+   }
+  }
+ },
+ "spec": [
+  {
+   "ref": "N1",
+   "text": "Order positive and negative integers, decimals and fractions; use symbols =, ≠, <, >, ≤, ≥",
+   "tier": "F"
+  },
+  {
+   "ref": "N2",
+   "text": "Apply the four operations to integers, decimals, simple fractions and mixed numbers, positive and negative",
+   "tier": "F"
+  },
+  {
+   "ref": "N3",
+   "text": "Recognise and use relationships between operations, including inverse operations; use conventional notation for priority of operations (BIDMAS)",
+   "tier": "F"
+  },
+  {
+   "ref": "N4",
+   "text": "Use the concepts and vocabulary of prime numbers, factors, multiples, HCF, LCM, prime factorisation and the unique factorisation theorem",
+   "tier": "F"
+  },
+  {
+   "ref": "N5",
+   "text": "Apply systematic listing strategies, including use of the product rule for counting",
+   "tier": "F"
+  },
+  {
+   "ref": "N6",
+   "text": "Use positive integer powers and associated real roots; recognise powers of 2, 3, 4, 5; estimate powers and roots",
+   "tier": "F"
+  },
+  {
+   "ref": "N7",
+   "text": "Calculate with roots and with integer and fractional indices",
+   "tier": "H"
+  },
+  {
+   "ref": "N8",
+   "text": "Calculate exactly with fractions, surds and multiples of π; simplify surd expressions involving squares and rationalise denominators",
+   "tier": "H"
+  },
+  {
+   "ref": "N9",
+   "text": "Calculate with and interpret standard form A × 10^n",
+   "tier": "F"
+  },
+  {
+   "ref": "N10",
+   "text": "Work interchangeably with terminating decimals and their fraction equivalents; change recurring decimals into fractions",
+   "tier": "F"
+  },
+  {
+   "ref": "N11",
+   "text": "Identify and work with fractions in ratio problems",
+   "tier": "F"
+  },
+  {
+   "ref": "N12",
+   "text": "Interpret fractions and percentages as operators",
+   "tier": "F"
+  },
+  {
+   "ref": "N13",
+   "text": "Use standard units of mass, length, time, money and other measures, including with decimal quantities",
+   "tier": "F"
+  },
+  {
+   "ref": "N14",
+   "text": "Estimate answers; check calculations using approximation and estimation",
+   "tier": "F"
+  },
+  {
+   "ref": "N15",
+   "text": "Round numbers and measures to an appropriate degree of accuracy (decimal places, significant figures); use inequality notation to specify simple error intervals",
+   "tier": "F"
+  },
+  {
+   "ref": "N16",
+   "text": "Apply and interpret limits of accuracy, including upper and lower bounds",
+   "tier": "H"
+  },
+  {
+   "ref": "A1",
+   "text": "Use and interpret algebraic notation",
+   "tier": "F"
+  },
+  {
+   "ref": "A2",
+   "text": "Substitute numerical values into formulae and expressions, including scientific formulae",
+   "tier": "F"
+  },
+  {
+   "ref": "A3",
+   "text": "Understand and use the concepts and vocabulary of expressions, equations, formulae, identities, inequalities, terms and factors",
+   "tier": "F"
+  },
+  {
+   "ref": "A4",
+   "text": "Simplify and manipulate algebraic expressions (including those involving surds and algebraic fractions) by collecting like terms, multiplying a single term over a bracket, taking out common factors, expanding products of two or more binomials, factorising quadratics including difference of two squares, simplifying expressions involving sums, products and powers including laws of indices",
+   "tier": "F"
+  },
+  {
+   "ref": "A5",
+   "text": "Understand and use standard mathematical formulae; rearrange formulae to change the subject",
+   "tier": "F"
+  },
+  {
+   "ref": "A6",
+   "text": "Know the difference between an equation and an identity; argue mathematically to show algebraic expressions are equivalent; use algebra to construct proofs and arguments",
+   "tier": "F"
+  },
+  {
+   "ref": "A7",
+   "text": "Where appropriate, interpret simple expressions as functions with inputs and outputs; interpret the reverse process as the inverse function; interpret the succession of two functions as a composite function",
+   "tier": "H"
+  },
+  {
+   "ref": "A8",
+   "text": "Work with coordinates in all four quadrants",
+   "tier": "F"
+  },
+  {
+   "ref": "A9",
+   "text": "Plot graphs of equations that correspond to straight-line graphs; use the form y = mx + c; find the equation of the line through two given points or through one point with a given gradient",
+   "tier": "F"
+  },
+  {
+   "ref": "A10",
+   "text": "Identify and interpret gradients and intercepts of linear functions graphically and algebraically",
+   "tier": "F"
+  },
+  {
+   "ref": "A11",
+   "text": "Identify and interpret roots, intercepts and turning points of quadratic functions graphically; deduce roots algebraically and turning points by completing the square",
+   "tier": "F"
+  },
+  {
+   "ref": "A12",
+   "text": "Recognise, sketch and interpret graphs of linear, quadratic, simple cubic functions, the reciprocal function y = 1/x, exponential functions y = k^x and trigonometric functions",
+   "tier": "F"
+  },
+  {
+   "ref": "A13",
+   "text": "Sketch translations and reflections of a given function",
+   "tier": "H"
+  },
+  {
+   "ref": "A14",
+   "text": "Plot and interpret graphs (including reciprocal and exponential) and graphs of non-standard functions in real contexts, to find approximate solutions to problems such as simple kinematic problems involving distance, speed and acceleration",
+   "tier": "F"
+  },
+  {
+   "ref": "A15",
+   "text": "Calculate or estimate gradients of graphs and areas under graphs (including quadratic and non-linear graphs) and interpret results in cases such as distance-time, velocity-time and financial graphs",
+   "tier": "H"
+  },
+  {
+   "ref": "A16",
+   "text": "Recognise and use the equation of a circle with centre at the origin; find the equation of a tangent to a circle at a given point",
+   "tier": "H"
+  },
+  {
+   "ref": "A17",
+   "text": "Solve linear equations in one unknown algebraically, including those with the unknown on both sides; find approximate solutions using a graph",
+   "tier": "F"
+  },
+  {
+   "ref": "A18",
+   "text": "Solve quadratic equations algebraically by factorising, completing the square and using the quadratic formula; find approximate solutions using a graph",
+   "tier": "F"
+  },
+  {
+   "ref": "A19",
+   "text": "Solve two simultaneous equations in two variables (linear/linear or linear/quadratic) algebraically; find approximate solutions using a graph",
+   "tier": "F"
+  },
+  {
+   "ref": "A20",
+   "text": "Find approximate solutions to equations numerically using iteration",
+   "tier": "H"
+  },
+  {
+   "ref": "A21",
+   "text": "Translate simple situations or procedures into algebraic expressions or formulae; derive an equation (or two simultaneous equations), solve the equation(s) and interpret the solution",
+   "tier": "F"
+  },
+  {
+   "ref": "A22",
+   "text": "Solve linear inequalities in one or two variables, and quadratic inequalities in one variable; represent the solution set on a number line, using set notation and on a graph",
+   "tier": "F"
+  },
+  {
+   "ref": "A23",
+   "text": "Generate terms of a sequence from either a term-to-term or a position-to-term rule",
+   "tier": "F"
+  },
+  {
+   "ref": "A24",
+   "text": "Recognise and use sequences of triangular, square and cube numbers, simple arithmetic progressions, Fibonacci type sequences, quadratic sequences, and simple geometric progressions (r^n where n is an integer and r is a rational number > 0 or a surd) and other sequences",
+   "tier": "F"
+  },
+  {
+   "ref": "A25",
+   "text": "Deduce expressions to calculate the nth term of linear and quadratic sequences",
+   "tier": "F"
+  },
+  {
+   "ref": "R1",
+   "text": "Change freely between related standard units (e.g. time, length, area, volume/capacity, mass) and compound units (e.g. speed, rates of pay, prices, density, pressure)",
+   "tier": "F"
+  },
+  {
+   "ref": "R2",
+   "text": "Use scale factors, scale diagrams and maps",
+   "tier": "F"
+  },
+  {
+   "ref": "R3",
+   "text": "Express one quantity as a fraction of another, where the fraction is less than 1 or greater than 1",
+   "tier": "F"
+  },
+  {
+   "ref": "R4",
+   "text": "Use ratio notation, including reduction to simplest form",
+   "tier": "F"
+  },
+  {
+   "ref": "R5",
+   "text": "Divide a given quantity into two parts in a given part:part or part:whole ratio; express the division of a quantity into two parts as a ratio; apply ratio to real contexts and problems",
+   "tier": "F"
+  },
+  {
+   "ref": "R6",
+   "text": "Express a multiplicative relationship between two quantities as a ratio or a fraction",
+   "tier": "F"
+  },
+  {
+   "ref": "R7",
+   "text": "Understand and use proportion as equality of ratios",
+   "tier": "F"
+  },
+  {
+   "ref": "R8",
+   "text": "Relate ratios to fractions and to linear functions",
+   "tier": "F"
+  },
+  {
+   "ref": "R9",
+   "text": "Define percentage as 'number of parts per hundred'; interpret percentages and percentage changes as a fraction or a decimal; compare two quantities using percentages; work with percentages greater than 100%; solve problems involving percentage change, including original value problems and simple interest",
+   "tier": "F"
+  },
+  {
+   "ref": "R10",
+   "text": "Solve problems involving direct and inverse proportion, including graphical and algebraic representations",
+   "tier": "F"
+  },
+  {
+   "ref": "R11",
+   "text": "Use compound units such as speed, rates of pay, unit pricing, density and pressure",
+   "tier": "F"
+  },
+  {
+   "ref": "R12",
+   "text": "Compare lengths, areas and volumes using ratio notation; make links to similarity and scale factors",
+   "tier": "F"
+  },
+  {
+   "ref": "R13",
+   "text": "Understand that X is inversely proportional to Y is equivalent to X is proportional to 1/Y; construct and interpret equations that describe direct and inverse proportion",
+   "tier": "H"
+  },
+  {
+   "ref": "R14",
+   "text": "Interpret the gradient of a straight-line graph as a rate of change; recognise and interpret graphs that illustrate direct and inverse proportion",
+   "tier": "F"
+  },
+  {
+   "ref": "R15",
+   "text": "Interpret the gradient at a point on a curve as the instantaneous rate of change; apply the concepts of average and instantaneous rates of change in numerical, algebraic and graphical contexts",
+   "tier": "H"
+  },
+  {
+   "ref": "R16",
+   "text": "Set up, solve and interpret the answers in growth and decay problems, including compound interest, and work with general iterative processes",
+   "tier": "F"
+  },
+  {
+   "ref": "G1",
+   "text": "Use conventional terms and notation: points, lines, vertices, edges, planes, parallel lines, perpendicular lines, right angles, polygons, regular polygons and polygons with reflection and/or rotation symmetries",
+   "tier": "F"
+  },
+  {
+   "ref": "G2",
+   "text": "Use the standard ruler and compass constructions; use these to construct given figures and solve loci problems",
+   "tier": "F"
+  },
+  {
+   "ref": "G3",
+   "text": "Apply the properties of angles at a point, on a straight line, vertically opposite angles; alternate and corresponding angles on parallel lines; derive and use the sum of angles in a triangle and polygons",
+   "tier": "F"
+  },
+  {
+   "ref": "G4",
+   "text": "Derive and apply the properties and definitions of special types of quadrilaterals, including square, rectangle, parallelogram, trapezium, kite and rhombus; and triangles and other plane figures",
+   "tier": "F"
+  },
+  {
+   "ref": "G5",
+   "text": "Use the basic congruence criteria for triangles (SSS, SAS, ASA, RHS)",
+   "tier": "F"
+  },
+  {
+   "ref": "G6",
+   "text": "Apply angle facts, triangle congruence, similarity and properties of quadrilaterals to conjecture and derive results about angles and sides, including Pythagoras' theorem and the fact that the base angles of an isosceles triangle are equal, and use known results to obtain simple proofs",
+   "tier": "F"
+  },
+  {
+   "ref": "G7",
+   "text": "Identify, describe and construct congruent and similar shapes, including on coordinate axes, by considering rotation, reflection, translation and enlargement (including fractional and negative scale factors)",
+   "tier": "F"
+  },
+  {
+   "ref": "G8",
+   "text": "Describe the changes and invariance achieved by combinations of rotations, reflections and translations",
+   "tier": "H"
+  },
+  {
+   "ref": "G9",
+   "text": "Identify and apply circle definitions and properties, including centre, radius, chord, diameter, circumference, tangent, arc, sector and segment",
+   "tier": "F"
+  },
+  {
+   "ref": "G10",
+   "text": "Apply and prove the standard circle theorems concerning angles, radii, tangents and chords, and use them to prove related results",
+   "tier": "H"
+  },
+  {
+   "ref": "G11",
+   "text": "Solve geometrical problems on coordinate axes",
+   "tier": "F"
+  },
+  {
+   "ref": "G12",
+   "text": "Identify properties of the faces, surfaces, edges and vertices of cubes, cuboids, prisms, cylinders, pyramids, cones and spheres",
+   "tier": "F"
+  },
+  {
+   "ref": "G13",
+   "text": "Construct and interpret plans and elevations of 3D shapes",
+   "tier": "F"
+  },
+  {
+   "ref": "G14",
+   "text": "Use standard units of measure and related concepts (length, area, volume/capacity, mass, time, money, etc)",
+   "tier": "F"
+  },
+  {
+   "ref": "G15",
+   "text": "Measure line segments and angles in geometric figures, including interpreting maps and scale drawings and use of bearings",
+   "tier": "F"
+  },
+  {
+   "ref": "G16",
+   "text": "Know and apply formulae to calculate area of triangles, parallelograms, trapezia; volume of cuboids and other right prisms (including cylinders)",
+   "tier": "F"
+  },
+  {
+   "ref": "G17",
+   "text": "Know the formulae: circumference of a circle = 2πr = πd, area of a circle = πr²; calculate perimeters of 2D shapes, including circles; areas of circles and composite shapes; surface area and volume of spheres, pyramids, cones and composite solids",
+   "tier": "F"
+  },
+  {
+   "ref": "G18",
+   "text": "Calculate arc lengths, angles and areas of sectors of circles",
+   "tier": "F"
+  },
+  {
+   "ref": "G19",
+   "text": "Apply the concepts of congruence and similarity, including the relationships between lengths, areas and volumes in similar figures",
+   "tier": "F"
+  },
+  {
+   "ref": "G20",
+   "text": "Know the formulae for Pythagoras' theorem a² + b² = c² and the trigonometric ratios sin, cos and tan; apply them to find angles and lengths in right-angled triangles and, where possible, general triangles in two and three dimensional figures",
+   "tier": "F"
+  },
+  {
+   "ref": "G21",
+   "text": "Know the exact values of sin θ and cos θ for θ = 0°, 30°, 45°, 60° and 90°; know the exact value of tan θ for θ = 0°, 30°, 45° and 60°",
+   "tier": "F"
+  },
+  {
+   "ref": "G22",
+   "text": "Know and apply the sine rule and cosine rule to find unknown lengths and angles",
+   "tier": "H"
+  },
+  {
+   "ref": "G23",
+   "text": "Know and apply Area = ½ab sin C to calculate the area, sides or angles of any triangle",
+   "tier": "H"
+  },
+  {
+   "ref": "G24",
+   "text": "Describe translations as 2D vectors",
+   "tier": "F"
+  },
+  {
+   "ref": "G25",
+   "text": "Apply addition and subtraction of vectors, multiplication of vectors by a scalar, and diagrammatic and column representations of vectors; use vectors to construct geometric arguments and proofs",
+   "tier": "F"
+  },
+  {
+   "ref": "P1",
+   "text": "Record, describe and analyse the frequency of outcomes of probability experiments using tables and frequency trees",
+   "tier": "F"
+  },
+  {
+   "ref": "P2",
+   "text": "Apply ideas of randomness, fairness and equally likely events to calculate expected outcomes of multiple future experiments",
+   "tier": "F"
+  },
+  {
+   "ref": "P3",
+   "text": "Relate relative expected frequencies to theoretical probability, using appropriate language and the 0-1 probability scale",
+   "tier": "F"
+  },
+  {
+   "ref": "P4",
+   "text": "Apply the property that the probabilities of an exhaustive set of outcomes sum to one; apply the property that the probabilities of an exhaustive set of mutually exclusive events sum to one",
+   "tier": "F"
+  },
+  {
+   "ref": "P5",
+   "text": "Understand that empirical unbiased samples tend towards theoretical probability distributions, with increasing sample size",
+   "tier": "F"
+  },
+  {
+   "ref": "P6",
+   "text": "Enumerate sets and combinations of sets systematically, using tables, grids, Venn diagrams and tree diagrams",
+   "tier": "F"
+  },
+  {
+   "ref": "P7",
+   "text": "Construct theoretical possibility spaces for single and combined experiments with equally likely outcomes and use these to calculate theoretical probabilities",
+   "tier": "F"
+  },
+  {
+   "ref": "P8",
+   "text": "Calculate the probability of independent and dependent combined events, including using tree diagrams and other representations, and know the underlying assumptions",
+   "tier": "F"
+  },
+  {
+   "ref": "P9",
+   "text": "Calculate and interpret conditional probabilities through representation using expected frequencies with two-way tables, tree diagrams and Venn diagrams",
+   "tier": "H"
+  },
+  {
+   "ref": "S1",
+   "text": "Infer properties of populations or distributions from a sample, while knowing the limitations of sampling",
+   "tier": "F"
+  },
+  {
+   "ref": "S2",
+   "text": "Interpret and construct tables, charts and diagrams, including frequency tables, bar charts, pie charts and pictograms for categorical data, vertical line charts for ungrouped discrete numerical data, tables and line graphs for time series data and know their appropriate use",
+   "tier": "F"
+  },
+  {
+   "ref": "S3",
+   "text": "Construct and interpret diagrams for grouped discrete data and continuous data, i.e. histograms with equal and unequal class intervals and cumulative frequency graphs, and know their appropriate use",
+   "tier": "H"
+  },
+  {
+   "ref": "S4",
+   "text": "Interpret, analyse and compare the distributions of data sets from univariate empirical distributions through appropriate graphical representation involving discrete, continuous and grouped data, including box plots; and appropriate measures of central tendency (median, mean, mode and modal class) and spread (range, including consideration of outliers, quartiles and inter-quartile range)",
+   "tier": "F"
+  },
+  {
+   "ref": "S5",
+   "text": "Apply statistics to describe a population",
+   "tier": "F"
+  },
+  {
+   "ref": "S6",
+   "text": "Use and interpret scatter graphs of bivariate data; recognise correlation and know that it does not indicate causation; draw estimated lines of best fit; make predictions; interpolate and extrapolate apparent trends while knowing the dangers of so doing",
+   "tier": "F"
+  }
+ ],
+ "units": [
+  {
+   "id": "N-place",
+   "title": "Place value, ordering & negative numbers",
+   "strand": "N",
+   "refs": [
+    "N1",
+    "N2",
+    "N13"
+   ],
+   "tier": "F",
+   "hoursF": 4,
+   "hoursH": 1.5,
+   "prereq": [],
+   "keywords": [
+    "\\border\\b.*(smallest|largest|size)",
+    "negative",
+    "place value",
+    "temperature",
+    "[<>≤≥] ?sign",
+    "ascending|descending",
+    "\\bdigit\\b"
+   ],
+   "progression": [
+    "Place value grid: integers and decimals (read/write, value of a digit)",
+    "Ordering decimals with different numbers of digits (pad with zeros)",
+    "Number line work with negatives; ordering and comparing with < > ≤ ≥",
+    "Adding & subtracting negatives (number line, then 'two signs' rule)",
+    "Multiplying & dividing negatives; temperature/bank-balance contexts",
+    "Mixed exam-style problems and multiple-choice traps"
+   ],
+   "misconceptions": [
+    "Thinks 0.25 > 0.3 because 25 > 3",
+    "−7 > −3 because 7 > 3",
+    "Confuses − − rule for addition with multiplication rule"
+   ],
+   "tips": [
+    "Use a vertical number line (thermometer) for negatives",
+    "Get students to say decimals as 'nought point two five' not 'point twenty-five'"
+   ],
+   "youtube_query": "AQA GCSE maths Place value, ordering & negative numbers"
+  },
+  {
+   "id": "N-ops",
+   "title": "Four operations, BIDMAS & written methods",
+   "strand": "N",
+   "refs": [
+    "N2",
+    "N3",
+    "N14"
+   ],
+   "tier": "F",
+   "hoursF": 6,
+   "hoursH": 2,
+   "prereq": [
+    "N-place"
+   ],
+   "keywords": [
+    "bidmas|bodmas|order of operations",
+    "long multiplication|column",
+    "work out \\d+ ?[×÷] ?\\d+",
+    "\\binverse\\b",
+    "brackets to make",
+    "\\bcalculator\\b.*display",
+    "work out.*\\(.*\\).*[×÷]"
+   ],
+   "progression": [
+    "Mental strategies & column addition/subtraction with decimals",
+    "Long multiplication (column/grid/Napier) incl. decimals",
+    "Short & long division incl. decimal answers",
+    "BIDMAS / priority of operations; inserting brackets",
+    "Inverse operations & checking; reverse problems",
+    "Calculator skills: fractions key, brackets, interpreting the display",
+    "Multi-step money/measure word problems (AO3)"
+   ],
+   "misconceptions": [
+    "Works left to right ignoring BIDMAS",
+    "Misaligns decimal points in column methods",
+    "Thinks multiplication always makes bigger"
+   ],
+   "tips": [
+    "Insist on estimation before every calculation",
+    "Use 'show that' style questions so students write each step"
+   ],
+   "youtube_query": "AQA GCSE maths Four operations, BIDMAS & written methods"
+  },
+  {
+   "id": "N-factors",
+   "title": "Factors, multiples, primes, HCF & LCM",
+   "strand": "N",
+   "refs": [
+    "N4"
+   ],
+   "tier": "F",
+   "hoursF": 5,
+   "hoursH": 2.5,
+   "prereq": [
+    "N-ops"
+   ],
+   "keywords": [
+    "\\bfactor",
+    "\\bmultiple",
+    "\\bprime",
+    "\\bhcf\\b|highest common factor",
+    "\\blcm\\b|lowest common multiple",
+    "product of (its )?prime",
+    "factor tree"
+   ],
+   "progression": [
+    "Vocabulary: factor, multiple, prime, square & cube numbers",
+    "Listing factor pairs systematically",
+    "Prime factorisation with factor trees; writing in index form",
+    "HCF & LCM by listing",
+    "HCF & LCM using Venn diagrams of prime factors",
+    "HCF/LCM word problems (buses, packs of buns, lights flashing)",
+    "Using prime factor form to find squares/cubes or missing values"
+   ],
+   "misconceptions": [
+    "Thinks 1 is prime",
+    "Mixes up HCF and LCM in contexts",
+    "Gives product of primes as a list not a product"
+   ],
+   "tips": [
+    "Venn diagram method links nicely to later set notation",
+    "Ask: 'Will the answer be bigger or smaller than the numbers?' to decide HCF vs LCM"
+   ],
+   "youtube_query": "AQA GCSE maths Factors, multiples, primes, HCF & LCM"
+  },
+  {
+   "id": "N-counting",
+   "title": "Systematic listing & product rule for counting",
+   "strand": "N",
+   "refs": [
+    "N5"
+   ],
+   "tier": "F",
+   "hoursF": 2,
+   "hoursH": 2,
+   "prereq": [
+    "N-factors"
+   ],
+   "keywords": [
+    "how many (different )?(combinations|ways|codes|arrangements|possible)",
+    "\\blist all\\b",
+    "product rule",
+    "combinations",
+    "four-digit|3-digit|code"
+   ],
+   "progression": [
+    "Systematic listing (fix first item, vary the rest)",
+    "Product rule for independent choices",
+    "Restrictions (no repeats, must be even, starts with…)",
+    "Higher: product rule with arrangements & multi-stage problems"
+   ],
+   "misconceptions": [
+    "Misses or double-counts combinations when listing randomly",
+    "Adds instead of multiplying choices"
+   ],
+   "tips": [
+    "Use menus/outfits as a hook, then move to PIN codes"
+   ],
+   "youtube_query": "AQA GCSE maths Systematic listing & product rule for counting"
+  },
+  {
+   "id": "N-powers",
+   "title": "Powers, roots & laws of indices",
+   "strand": "N",
+   "refs": [
+    "N6",
+    "N7",
+    "A4"
+   ],
+   "tier": "F",
+   "hoursF": 4,
+   "hoursH": 4,
+   "prereq": [
+    "N-factors"
+   ],
+   "keywords": [
+    "\\bindices\\b|\\bindex\\b",
+    "\\^|²|³",
+    "square root|cube root|√",
+    "\\bpower of\\b",
+    "negative (power|index)",
+    "fractional (power|index)",
+    "\\b[0-9]+ ?\\^ ?-|to the power"
+   ],
+   "progression": [
+    "Squares, cubes, roots and estimating roots",
+    "Index notation and powers of 2,3,4,5,10",
+    "Laws of indices: multiply, divide, power of a power",
+    "Zero and negative indices",
+    "Higher: fractional indices (roots first, then power)",
+    "Higher: solving index equations e.g. 2^x = 32, 8^x = 4",
+    "Mixed algebraic index simplification"
+   ],
+   "misconceptions": [
+    "3² = 6",
+    "a³ × a⁴ = a¹²",
+    "Thinks negative index gives a negative number",
+    "Applies root and power in wrong order for fractional indices"
+   ],
+   "tips": [
+    "Build patterns 2³,2²,2¹,2⁰,2⁻¹ so students discover zero/negative indices",
+    "Write numbers as prime powers before solving index equations"
+   ],
+   "youtube_query": "AQA GCSE maths Powers, roots & laws of indices"
+  },
+  {
+   "id": "N-fractions",
+   "title": "Fractions: operations & mixed numbers",
+   "strand": "N",
+   "refs": [
+    "N2",
+    "N8",
+    "N12"
+   ],
+   "tier": "F",
+   "hoursF": 6,
+   "hoursH": 2,
+   "prereq": [
+    "N-factors"
+   ],
+   "keywords": [
+    "\\bfraction",
+    "mixed number",
+    "\\bnumerator\\b|\\bdenominator\\b",
+    "simplest form",
+    "\\b\\d+ ?/ ?\\d+ of\\b",
+    "of the (cake|money|pupils|people)"
+   ],
+   "progression": [
+    "Equivalent fractions & simplifying",
+    "Fraction of an amount; one quantity as a fraction of another",
+    "Add/subtract fractions with different denominators",
+    "Mixed numbers ↔ improper fractions; add/subtract mixed numbers",
+    "Multiply & divide fractions (incl. mixed numbers)",
+    "Fractions word problems & reverse fraction problems",
+    "Ordering fractions; fractions on a number line"
+   ],
+   "misconceptions": [
+    "Adds numerators and denominators",
+    "Divides by flipping the first fraction",
+    "Forgets to convert mixed numbers before multiplying"
+   ],
+   "tips": [
+    "Bar models make fraction-of-amount and reverse problems visual",
+    "Always ask for answers in simplest form — exam marks depend on it"
+   ],
+   "youtube_query": "AQA GCSE maths Fractions: operations & mixed numbers"
+  },
+  {
+   "id": "N-fdp",
+   "title": "Fractions, decimals & percentages; recurring decimals",
+   "strand": "N",
+   "refs": [
+    "N10",
+    "N12",
+    "R9"
+   ],
+   "tier": "F",
+   "hoursF": 4,
+   "hoursH": 3,
+   "prereq": [
+    "N-fractions"
+   ],
+   "keywords": [
+    "recurring",
+    "terminating",
+    "\\bconvert\\b.*(fraction|decimal|percentage)",
+    "0\\.\\d+.*\\bfraction\\b",
+    "as a (decimal|percentage)"
+   ],
+   "progression": [
+    "FDP equivalence table & converting between forms",
+    "Ordering mixed FDP lists",
+    "Terminating vs recurring decimals (denominator prime factors 2 & 5)",
+    "Fractions → recurring decimals by division",
+    "Higher: recurring decimals → fractions algebraically (10x − x)",
+    "Proof-style 'show that 0.4̇5̇ = 5/11' questions"
+   ],
+   "misconceptions": [
+    "Writes 0.3 = 3%",
+    "Wrong multiplier when converting recurring decimals (e.g. 10x for a 2-digit cycle)"
+   ],
+   "tips": [
+    "Have students memorise key equivalents (1/8 = 0.125, 1/3 = 0.3̇)"
+   ],
+   "youtube_query": "AQA GCSE maths Fractions, decimals & percentages; recurring decimals"
+  },
+  {
+   "id": "N-standard",
+   "title": "Standard form",
+   "strand": "N",
+   "refs": [
+    "N9"
+   ],
+   "tier": "F",
+   "hoursF": 3,
+   "hoursH": 3,
+   "prereq": [
+    "N-powers"
+   ],
+   "keywords": [
+    "standard form",
+    "× ?10 ?\\^|×\\s?10[-−⁻]?\\d|×\\s?10\\s*\\d"
+   ],
+   "progression": [
+    "Writing large & small numbers in standard form",
+    "Converting standard form to ordinary numbers",
+    "Ordering numbers in standard form",
+    "Multiply & divide in standard form (non-calculator)",
+    "Add & subtract in standard form",
+    "Calculator use and contextual problems (science, distances)"
+   ],
+   "misconceptions": [
+    "Writes 34 × 10⁵ as standard form",
+    "Negative power gives 'bigger' number"
+   ],
+   "tips": [
+    "Use real contexts: mass of an atom, distance to stars"
+   ],
+   "youtube_query": "AQA GCSE maths Standard form"
+  },
+  {
+   "id": "N-surds",
+   "title": "Surds & exact calculations",
+   "strand": "N",
+   "refs": [
+    "N8",
+    "A4"
+   ],
+   "tier": "H",
+   "hoursF": null,
+   "hoursH": 4,
+   "prereq": [
+    "N-powers"
+   ],
+   "keywords": [
+    "\\bsurd",
+    "√\\s?\\d+",
+    "rationalis",
+    "exact (value|answer|form)",
+    "in the form a ?√",
+    "terms of π"
+   ],
+   "progression": [
+    "What is a surd? Simplifying √(ab) = √a√b",
+    "Adding/subtracting surds",
+    "Multiplying & expanding brackets with surds",
+    "Rationalising simple denominators (a/√b)",
+    "Rationalising a/(b+√c) using the conjugate",
+    "Surds in Pythagoras/trig/area contexts; answers in terms of π"
+   ],
+   "misconceptions": [
+    "√a + √b = √(a+b)",
+    "Leaves surds unsimplified",
+    "Rationalises only the numerator"
+   ],
+   "tips": [
+    "Link to difference of two squares when rationalising",
+    "Square-number list on the board makes simplifying quicker"
+   ],
+   "youtube_query": "AQA GCSE maths Surds & exact calculations"
+  },
+  {
+   "id": "N-rounding",
+   "title": "Rounding, significant figures & estimation",
+   "strand": "N",
+   "refs": [
+    "N14",
+    "N15"
+   ],
+   "tier": "F",
+   "hoursF": 3,
+   "hoursH": 1.5,
+   "prereq": [
+    "N-place"
+   ],
+   "keywords": [
+    "significant figure",
+    "decimal place",
+    "\\bestimate\\b",
+    "\\bround(ed|ing)?\\b",
+    "nearest (whole|10|100|1000)",
+    "approximat"
+   ],
+   "progression": [
+    "Rounding to nearest 10/100/1000 and decimal places",
+    "Significant figures incl. small numbers (0.00352)",
+    "Estimating by rounding to 1 s.f.",
+    "Over- or under-estimate? justify",
+    "Estimation in context (area, cost) & checking calculator answers"
+   ],
+   "misconceptions": [
+    "Counts leading zeros as significant",
+    "Rounds to 1 d.p. when asked for 1 s.f."
+   ],
+   "tips": [
+    "Estimate questions are 'free marks' if students show the rounded values"
+   ],
+   "youtube_query": "AQA GCSE maths Rounding, significant figures & estimation"
+  },
+  {
+   "id": "N-bounds",
+   "title": "Error intervals & upper and lower bounds",
+   "strand": "N",
+   "refs": [
+    "N15",
+    "N16"
+   ],
+   "tier": "F",
+   "hoursF": 2,
+   "hoursH": 4,
+   "prereq": [
+    "N-rounding"
+   ],
+   "keywords": [
+    "error interval",
+    "upper bound",
+    "lower bound",
+    "\\bbounds?\\b",
+    "truncat",
+    "limits? of accuracy",
+    "correct to the nearest"
+   ],
+   "progression": [
+    "Error intervals from rounding (inequality notation)",
+    "Error intervals from truncation",
+    "Higher: upper & lower bounds of a measurement",
+    "Higher: bounds in calculations (+, −, ×, ÷)",
+    "Higher: bounds with formulae (speed, density) and deciding suitable accuracy"
+   ],
+   "misconceptions": [
+    "Upper bound of 7.5 (1 d.p.) given as 7.54 or 7.59",
+    "Uses UB − UB for max of a subtraction"
+   ],
+   "tips": [
+    "Use a table 'to make it biggest, I need…' for each operation"
+   ],
+   "youtube_query": "AQA GCSE maths Error intervals & upper and lower bounds"
+  },
+  {
+   "id": "A-notation",
+   "title": "Algebraic notation, simplifying & substitution",
+   "strand": "A",
+   "refs": [
+    "A1",
+    "A2",
+    "A3"
+   ],
+   "tier": "F",
+   "hoursF": 4,
+   "hoursH": 1.5,
+   "prereq": [
+    "N-ops"
+   ],
+   "keywords": [
+    "simplify",
+    "collect(ing)? like terms",
+    "substitut",
+    "\\bwhen [a-z] ?= ?-?\\d",
+    "\\bexpression\\b",
+    "\\bterm\\b",
+    "equation.*identity.*formula|identity.*expression"
+   ],
+   "progression": [
+    "Algebraic notation: 3a, a², ab, a/b",
+    "Collecting like terms incl. powers",
+    "Multiplying & dividing terms",
+    "Substitution into expressions (incl. negatives)",
+    "Substitution into formulae (scientific formulae, v = u + at)",
+    "Vocabulary: expression, equation, formula, identity, term, factor"
+   ],
+   "misconceptions": [
+    "a + a = a²",
+    "3a² with a = 2 evaluated as 36",
+    "Treats 'xy' and 'yx' as unlike terms"
+   ],
+   "tips": [
+    "Algebra tiles/ 'fruit salad' analogy only briefly — move to substitution checks quickly"
+   ],
+   "youtube_query": "AQA GCSE maths Algebraic notation, simplifying & substitution"
+  },
+  {
+   "id": "A-expand",
+   "title": "Expanding & factorising (incl. quadratics)",
+   "strand": "A",
+   "refs": [
+    "A4"
+   ],
+   "tier": "F",
+   "hoursF": 6,
+   "hoursH": 6,
+   "prereq": [
+    "A-notation"
+   ],
+   "keywords": [
+    "\\bexpand\\b",
+    "\\bfactoris",
+    "multiply out",
+    "\\(\\s?[a-z] ?[+−-] ?\\d+\\s?\\)\\s?\\(",
+    "fully factorise",
+    "difference of two squares",
+    "algebraic fraction"
+   ],
+   "progression": [
+    "Expanding single brackets and simplifying",
+    "Factorising into a single bracket (HCF)",
+    "Expanding double brackets (grid / FOIL)",
+    "Factorising x² + bx + c",
+    "Difference of two squares",
+    "Higher: factorising ax² + bx + c",
+    "Higher: expanding triple brackets",
+    "Higher: simplifying algebraic fractions (factorise first)"
+   ],
+   "misconceptions": [
+    "(x + 3)² = x² + 9",
+    "Only partially factorises",
+    "Sign errors with negative terms"
+   ],
+   "tips": [
+    "Grid method then transition to 'smiley face'",
+    "Always check factorisation by expanding back"
+   ],
+   "youtube_query": "AQA GCSE maths Expanding & factorising (incl. quadratics)"
+  },
+  {
+   "id": "A-formulae",
+   "title": "Formulae & changing the subject",
+   "strand": "A",
+   "refs": [
+    "A5",
+    "A2"
+   ],
+   "tier": "F",
+   "hoursF": 3,
+   "hoursH": 3,
+   "prereq": [
+    "A-expand"
+   ],
+   "keywords": [
+    "make [a-z] the subject",
+    "rearrange",
+    "change the subject",
+    "\\bformula\\b"
+   ],
+   "progression": [
+    "Writing formulae from words",
+    "Rearranging one-step and two-step formulae",
+    "Subject with powers/roots",
+    "Higher: subject appears twice (factorise)",
+    "Higher: rearranging with fractions"
+   ],
+   "misconceptions": [
+    "Applies inverse operations in the wrong order",
+    "Forgets to apply operation to whole side"
+   ],
+   "tips": [
+    "Use 'function machine backwards' first, then balance method"
+   ],
+   "youtube_query": "AQA GCSE maths Formulae & changing the subject"
+  },
+  {
+   "id": "A-proof",
+   "title": "Identities & algebraic proof",
+   "strand": "A",
+   "refs": [
+    "A6",
+    "A3"
+   ],
+   "tier": "F",
+   "hoursF": 2,
+   "hoursH": 4,
+   "prereq": [
+    "A-expand"
+   ],
+   "keywords": [
+    "\\bprove\\b",
+    "\\bproof\\b",
+    "\\bidentity\\b|≡",
+    "show that.*(always|even|odd|multiple)",
+    "consecutive (integers|numbers|odd|even)"
+   ],
+   "progression": [
+    "Equation vs identity (≡)",
+    "Show that two expressions are identical",
+    "Representing even, odd, consecutive numbers (2n, 2n+1)",
+    "Proving statements about sums/products of integers",
+    "Higher: proofs with squares e.g. (2n+1)² − (2n−1)²",
+    "Counter-examples to disprove statements"
+   ],
+   "misconceptions": [
+    "Tests a few numbers and calls it a proof",
+    "Uses n and n for two different numbers"
+   ],
+   "tips": [
+    "Model the final concluding sentence every time — it often carries the last mark"
+   ],
+   "youtube_query": "AQA GCSE maths Identities & algebraic proof"
+  },
+  {
+   "id": "A-functions",
+   "title": "Functions: composite & inverse",
+   "strand": "A",
+   "refs": [
+    "A7"
+   ],
+   "tier": "H",
+   "hoursF": null,
+   "hoursH": 3,
+   "prereq": [
+    "A-formulae"
+   ],
+   "keywords": [
+    "f\\(x\\)|g\\(x\\)|fg\\(|gf\\(",
+    "inverse function|f ?⁻¹|f ?-1 ?\\(",
+    "composite function"
+   ],
+   "progression": [
+    "Function notation f(x) and evaluating",
+    "Solving f(x) = k",
+    "Composite functions fg(x) — order matters",
+    "Inverse functions (swap & rearrange)",
+    "Mixed exam problems combining f, g, f⁻¹"
+   ],
+   "misconceptions": [
+    "fg(x) done as f then g",
+    "f⁻¹(x) treated as 1/f(x)"
+   ],
+   "tips": [
+    "Use function machines to show 'inside first'"
+   ],
+   "youtube_query": "AQA GCSE maths Functions: composite & inverse"
+  },
+  {
+   "id": "A-lineq",
+   "title": "Solving linear equations",
+   "strand": "A",
+   "refs": [
+    "A17",
+    "A21"
+   ],
+   "tier": "F",
+   "hoursF": 5,
+   "hoursH": 2.5,
+   "prereq": [
+    "A-notation"
+   ],
+   "keywords": [
+    "\\bsolve\\b(?!.*(x²|x\\^2|simultaneous|inequalit))",
+    "unknown on both sides",
+    "\\bequation\\b"
+   ],
+   "progression": [
+    "One & two-step equations (balance method)",
+    "Equations with brackets",
+    "Unknown on both sides",
+    "Equations with fractions",
+    "Forming equations from words/shape perimeters/angles",
+    "Solving equations from contexts & interpreting the answer"
+   ],
+   "misconceptions": [
+    "Subtracts instead of dividing, sign errors moving terms",
+    "Multiplies only one term when clearing fractions"
+   ],
+   "tips": [
+    "Balance-scale visual; insist on one step per line"
+   ],
+   "youtube_query": "AQA GCSE maths Solving linear equations"
+  },
+  {
+   "id": "A-ineq",
+   "title": "Inequalities (linear & quadratic)",
+   "strand": "A",
+   "refs": [
+    "A22"
+   ],
+   "tier": "F",
+   "hoursF": 3,
+   "hoursH": 4,
+   "prereq": [
+    "A-lineq"
+   ],
+   "keywords": [
+    "inequalit",
+    "[<>≤≥]",
+    "number line",
+    "integer values?.*satisf",
+    "set notation|\\{x\\s?:",
+    "\\bregion\\b"
+   ],
+   "progression": [
+    "Inequality symbols & number lines",
+    "Listing integers satisfying an inequality",
+    "Solving linear inequalities (incl. multiplying by negatives)",
+    "Double inequalities",
+    "Higher: regions on graphs (shading)",
+    "Higher: quadratic inequalities via sketch",
+    "Higher: set notation for solutions"
+   ],
+   "misconceptions": [
+    "Forgets to flip sign when dividing by negative",
+    "Uses filled/open circles wrong",
+    "Quadratic inequality answered as two separate 'x <' statements incorrectly"
+   ],
+   "tips": [
+    "Always sketch the parabola for quadratic inequalities"
+   ],
+   "youtube_query": "AQA GCSE maths Inequalities (linear & quadratic)"
+  },
+  {
+   "id": "A-coords",
+   "title": "Coordinates & midpoints",
+   "strand": "A",
+   "refs": [
+    "A8",
+    "G11"
+   ],
+   "tier": "F",
+   "hoursF": 2,
+   "hoursH": 1,
+   "prereq": [
+    "N-place"
+   ],
+   "keywords": [
+    "coordinates",
+    "midpoint",
+    "\\bquadrant",
+    "\\(\\s?-?\\d+\\s?,\\s?-?\\d+\\s?\\)"
+   ],
+   "progression": [
+    "Plotting & reading coordinates in 4 quadrants",
+    "Midpoints of line segments",
+    "Finding missing vertices of shapes",
+    "Geometric problems on coordinate axes"
+   ],
+   "misconceptions": [
+    "Reverses x and y",
+    "Midpoint as difference rather than mean"
+   ],
+   "tips": [
+    "'Along the corridor, then up the stairs'"
+   ],
+   "youtube_query": "AQA GCSE maths Coordinates & midpoints"
+  },
+  {
+   "id": "A-linear",
+   "title": "Straight-line graphs (y = mx + c), parallel & perpendicular",
+   "strand": "A",
+   "refs": [
+    "A9",
+    "A10",
+    "R8",
+    "R14"
+   ],
+   "tier": "F",
+   "hoursF": 5,
+   "hoursH": 5,
+   "prereq": [
+    "A-coords",
+    "A-lineq"
+   ],
+   "keywords": [
+    "y ?= ?-?\\d*\\.?\\d* ?x ?[+−-]",
+    "gradient",
+    "straight[- ]line",
+    "y-intercept|intercept",
+    "parallel to|perpendicular",
+    "equation of (the )?line",
+    "mx ?\\+ ?c"
+   ],
+   "progression": [
+    "Plotting straight lines from a table",
+    "Gradient from a graph and from two points",
+    "y = mx + c: identify gradient & intercept",
+    "Finding equation of a line from a graph / two points / point + gradient",
+    "Parallel lines",
+    "Higher: perpendicular lines (m₁m₂ = −1)",
+    "Real-life linear graphs; gradient as rate of change"
+   ],
+   "misconceptions": [
+    "Gradient = change in x / change in y",
+    "Thinks y = 3 is vertical",
+    "Confuses intercept with gradient"
+   ],
+   "tips": [
+    "Use Desmos to let students drag m and c",
+    "Gradient triangle drawn large every time"
+   ],
+   "youtube_query": "AQA GCSE maths Straight-line graphs (y = mx + c), parallel & perpendicular"
+  },
+  {
+   "id": "A-quadgraphs",
+   "title": "Quadratic graphs: roots, turning points & completing the square",
+   "strand": "A",
+   "refs": [
+    "A11",
+    "A12",
+    "A18"
+   ],
+   "tier": "F",
+   "hoursF": 4,
+   "hoursH": 6,
+   "prereq": [
+    "A-linear",
+    "A-expand"
+   ],
+   "keywords": [
+    "quadratic graph|graph of y ?= ?x²|y ?= ?x ?² ?[+−-]",
+    "turning point",
+    "\\broots?\\b",
+    "completing the square|\\(x ?[+−-] ?\\d+\\)² ?[+−-]",
+    "line of symmetry",
+    "parabola",
+    "minimum point|maximum point"
+   ],
+   "progression": [
+    "Table of values & plotting y = x² + bx + c (smooth curve!)",
+    "Reading roots, y-intercept, turning point and line of symmetry",
+    "Estimating solutions of quadratic equations from graphs",
+    "Sketching from factorised form (roots & intercept)",
+    "Higher: completing the square to find turning point",
+    "Higher: sketching quadratics with all key features",
+    "Higher: using graphs to solve f(x) = linear function"
+   ],
+   "misconceptions": [
+    "Joins points with straight lines / pointed vertex",
+    "Squares negative x incorrectly in tables (−3² = −9)",
+    "Turning point of (x−3)² + 2 given as (−3, 2)"
+   ],
+   "tips": [
+    "Use calculator table mode to check values",
+    "Have students predict shape before plotting"
+   ],
+   "youtube_query": "AQA GCSE maths Quadratic graphs: roots, turning points & completing the square"
+  },
+  {
+   "id": "A-othergraphs",
+   "title": "Cubic, reciprocal, exponential & trig graphs",
+   "strand": "A",
+   "refs": [
+    "A12",
+    "A14"
+   ],
+   "tier": "F",
+   "hoursF": 3,
+   "hoursH": 4,
+   "prereq": [
+    "A-quadgraphs"
+   ],
+   "keywords": [
+    "cubic",
+    "reciprocal",
+    "exponential",
+    "y ?= ?\\d*/x|y ?= ?1 ?/ ?x",
+    "y ?= ?sin|y ?= ?cos|y ?= ?tan",
+    "graph of y ?= ?\\d+ ?\\^ ?x|y ?= ?[0-9.]+\\^x|y ?= ?x ?³"
+   ],
+   "progression": [
+    "Recognising graph shapes (linear, quadratic, cubic, reciprocal)",
+    "Plotting cubic and reciprocal graphs",
+    "Exponential graphs y = kˣ and growth contexts",
+    "Higher: trig graphs y = sin x, cos x, tan x (0–360°)",
+    "Higher: solving trig equations using symmetry of graphs",
+    "Matching equations to sketches"
+   ],
+   "misconceptions": [
+    "Reciprocal graph drawn crossing axes",
+    "Trig graph period errors"
+   ],
+   "tips": [
+    "Card sort: equations ↔ graphs ↔ tables"
+   ],
+   "youtube_query": "AQA GCSE maths Cubic, reciprocal, exponential & trig graphs"
+  },
+  {
+   "id": "A-transform",
+   "title": "Graph transformations",
+   "strand": "A",
+   "refs": [
+    "A13"
+   ],
+   "tier": "H",
+   "hoursF": null,
+   "hoursH": 3,
+   "prereq": [
+    "A-othergraphs"
+   ],
+   "keywords": [
+    "f\\(x ?[+−-] ?\\d\\)|f\\(x\\) ?[+−-] ?\\d",
+    "-f\\(x\\)|f\\(-x\\)|−f\\(x\\)|f\\(−x\\)",
+    "translat.*graph|graph.*translat",
+    "reflect.*graph"
+   ],
+   "progression": [
+    "Translations y = f(x) + a (vertical)",
+    "Translations y = f(x + a) (horizontal – 'opposite')",
+    "Reflections y = −f(x) and y = f(−x)",
+    "Transformations of key points/turning points",
+    "Transforming trig graphs"
+   ],
+   "misconceptions": [
+    "f(x + 2) moves right",
+    "Mixes up reflections in x and y axes"
+   ],
+   "tips": [
+    "Use Desmos sliders; track a single point"
+   ],
+   "youtube_query": "AQA GCSE maths Graph transformations"
+  },
+  {
+   "id": "A-reallife",
+   "title": "Real-life graphs, distance-time & velocity-time",
+   "strand": "A",
+   "refs": [
+    "A14",
+    "A15",
+    "R14",
+    "R15"
+   ],
+   "tier": "F",
+   "hoursF": 3,
+   "hoursH": 5,
+   "prereq": [
+    "A-linear"
+   ],
+   "keywords": [
+    "distance[- ]time",
+    "velocity[- ]time|speed[- ]time",
+    "acceleration",
+    "area under",
+    "gradient (of|at)",
+    "conversion graph",
+    "tangent to the curve|rate of change"
+   ],
+   "progression": [
+    "Reading & interpreting real-life graphs (conversion, bills)",
+    "Distance-time graphs: speed as gradient",
+    "Drawing graphs from descriptions",
+    "Higher: velocity-time graphs – acceleration & distance as area",
+    "Higher: estimating area under a curve (trapezia)",
+    "Higher: gradient of a curve via tangent (instantaneous rate)"
+   ],
+   "misconceptions": [
+    "Reads distance-time gradient as distance",
+    "Area under curve units wrong"
+   ],
+   "tips": [
+    "Act out journeys walking across the room"
+   ],
+   "youtube_query": "AQA GCSE maths Real-life graphs, distance-time & velocity-time"
+  },
+  {
+   "id": "A-circle",
+   "title": "Equation of a circle & tangents",
+   "strand": "A",
+   "refs": [
+    "A16"
+   ],
+   "tier": "H",
+   "hoursF": null,
+   "hoursH": 2,
+   "prereq": [
+    "A-linear",
+    "G-pythag"
+   ],
+   "keywords": [
+    "x² ?\\+ ?y² ?=",
+    "x\\^2 ?\\+ ?y\\^2",
+    "equation of (a|the) circle",
+    "tangent to the circle"
+   ],
+   "progression": [
+    "x² + y² = r² from Pythagoras",
+    "Sketching circles & reading radius",
+    "Checking if points lie on circle",
+    "Tangent at a point: radius gradient → perpendicular gradient → equation",
+    "Intersections of line and circle (link to simultaneous eqns)"
+   ],
+   "misconceptions": [
+    "Radius = r² value",
+    "Uses gradient of radius as tangent gradient"
+   ],
+   "tips": [
+    "Draw radius & tangent on squared paper first"
+   ],
+   "youtube_query": "AQA GCSE maths Equation of a circle & tangents"
+  },
+  {
+   "id": "A-quadeq",
+   "title": "Solving quadratic equations",
+   "strand": "A",
+   "refs": [
+    "A18"
+   ],
+   "tier": "F",
+   "hoursF": 3,
+   "hoursH": 6,
+   "prereq": [
+    "A-expand"
+   ],
+   "keywords": [
+    "quadratic equation",
+    "quadratic formula",
+    "x² ?[+−-].*= ?0|x\\^2.*= ?0",
+    "solve.*x²|solve.*x\\^2",
+    "give your answers? to \\d (decimal|significant)"
+   ],
+   "progression": [
+    "Solving x² = k and x² + bx = 0",
+    "Solving by factorising (a = 1)",
+    "Higher: factorising when a ≠ 1",
+    "Higher: quadratic formula and when to use it",
+    "Higher: completing the square to solve",
+    "Forming and solving quadratics from contexts (area problems)"
+   ],
+   "misconceptions": [
+    "Divides by x losing a root",
+    "Formula sign errors with −b and b²",
+    "Doesn't rearrange to = 0 first"
+   ],
+   "tips": [
+    "Write the formula every time; substitute in brackets"
+   ],
+   "youtube_query": "AQA GCSE maths Solving quadratic equations"
+  },
+  {
+   "id": "A-simeq",
+   "title": "Simultaneous equations",
+   "strand": "A",
+   "refs": [
+    "A19",
+    "A21"
+   ],
+   "tier": "F",
+   "hoursF": 3,
+   "hoursH": 5,
+   "prereq": [
+    "A-lineq"
+   ],
+   "keywords": [
+    "simultaneous",
+    "solve.*\\n?.*and.*=",
+    "pair of equations"
+   ],
+   "progression": [
+    "Solving by elimination (same coefficients)",
+    "Elimination with scaling",
+    "Substitution method",
+    "Solving graphically (intersection)",
+    "Forming simultaneous equations from contexts",
+    "Higher: one linear, one quadratic (substitution)"
+   ],
+   "misconceptions": [
+    "Adds when should subtract (sign errors)",
+    "Only finds one variable"
+   ],
+   "tips": [
+    "'Same Signs Subtract' mnemonic; always check in the other equation"
+   ],
+   "youtube_query": "AQA GCSE maths Simultaneous equations"
+  },
+  {
+   "id": "A-iteration",
+   "title": "Iteration & approximate solutions",
+   "strand": "A",
+   "refs": [
+    "A20",
+    "R16"
+   ],
+   "tier": "H",
+   "hoursF": null,
+   "hoursH": 2,
+   "prereq": [
+    "A-formulae"
+   ],
+   "keywords": [
+    "iterat",
+    "x ?n ?\\+ ?1|xₙ₊₁|x_\\{?n\\+1",
+    "between \\d and \\d.*solution|has a solution between"
+   ],
+   "progression": [
+    "Change of sign shows a root lies in an interval",
+    "Rearranging an equation into x = g(x)",
+    "Using an iterative formula with ANS key",
+    "Interpreting convergence and accuracy"
+   ],
+   "misconceptions": [
+    "Rounds intermediate iterates too early",
+    "Doesn't state the conclusion after change of sign"
+   ],
+   "tips": [
+    "Teach the ANS button routine explicitly"
+   ],
+   "youtube_query": "AQA GCSE maths Iteration & approximate solutions"
+  },
+  {
+   "id": "A-sequences",
+   "title": "Sequences & nth term (linear, quadratic, geometric)",
+   "strand": "A",
+   "refs": [
+    "A23",
+    "A24",
+    "A25"
+   ],
+   "tier": "F",
+   "hoursF": 4,
+   "hoursH": 4,
+   "prereq": [
+    "A-notation"
+   ],
+   "keywords": [
+    "sequence",
+    "nth term|n ?th term",
+    "term-to-term",
+    "fibonacci",
+    "geometric progression|arithmetic",
+    "triangular numbers?",
+    "next term|first (three|four|five) terms"
+   ],
+   "progression": [
+    "Term-to-term rules and generating terms",
+    "Special sequences: square, cube, triangular, Fibonacci",
+    "Finding the nth term of a linear sequence",
+    "Is a number in the sequence?",
+    "Geometric sequences (incl. surds)",
+    "Higher: nth term of quadratic sequences",
+    "Sequences from patterns (matchsticks/tiles)"
+   ],
+   "misconceptions": [
+    "nth term of 5, 8, 11 given as n + 3",
+    "Confuses term-to-term with position-to-term"
+   ],
+   "tips": [
+    "Use 'times table + adjust' for linear nth term"
+   ],
+   "youtube_query": "AQA GCSE maths Sequences & nth term (linear, quadratic, geometric)"
+  },
+  {
+   "id": "R-units",
+   "title": "Units & compound measures (speed, density, pressure)",
+   "strand": "R",
+   "refs": [
+    "R1",
+    "R11",
+    "N13",
+    "G14"
+   ],
+   "tier": "F",
+   "hoursF": 4,
+   "hoursH": 3,
+   "prereq": [
+    "N-ops"
+   ],
+   "keywords": [
+    "\\bspeed\\b|km/h|mph|m/s",
+    "\\bdensity\\b|g/cm",
+    "\\bpressure\\b|n/m",
+    "convert.*(cm|mm|km|kg|litres?|ml|hours?|minutes)",
+    "(cm²|m²|cm³|m³).*convert|convert.*(cm²|m²|cm³|m³)",
+    "rate of pay|per hour|best value|best buy"
+   ],
+   "progression": [
+    "Metric unit conversions (length, mass, capacity)",
+    "Time calculations & conversions",
+    "Area & volume unit conversions (cm² ↔ m²)",
+    "Speed = distance ÷ time (formula triangle)",
+    "Density & pressure",
+    "Unit pricing / best buy problems",
+    "Mixed compound-measure problems with unit changes"
+   ],
+   "misconceptions": [
+    "1 m² = 100 cm²",
+    "Time 2.5 hours = 2 h 50 min",
+    "Uses wrong units in speed formula"
+   ],
+   "tips": [
+    "Draw 1 m² as 100 cm × 100 cm on the board"
+   ],
+   "youtube_query": "AQA GCSE maths Units & compound measures (speed, density, pressure)"
+  },
+  {
+   "id": "R-ratio",
+   "title": "Ratio: simplifying, sharing & ratio problems",
+   "strand": "R",
+   "refs": [
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R8",
+    "N11"
+   ],
+   "tier": "F",
+   "hoursF": 6,
+   "hoursH": 4,
+   "prereq": [
+    "N-fractions"
+   ],
+   "keywords": [
+    "\\bratio\\b",
+    "\\b\\d+ ?: ?\\d+\\b",
+    "\\bshare\\b|shared",
+    "simplest form.*:|: .*simplest"
+   ],
+   "progression": [
+    "Writing & simplifying ratios (incl. units)",
+    "Ratio ↔ fractions (part:part vs part:whole)",
+    "Sharing in a given ratio (bar model)",
+    "Given one part, find others / the difference",
+    "Combining ratios (a:b and b:c)",
+    "Ratio problems in context: recipes, maps, mixing",
+    "Higher: ratio with algebra (x+3 : x−1 = 3:2)"
+   ],
+   "misconceptions": [
+    "Shares £40 in ratio 3:5 as £3 and £5 multiples wrongly / divides by 2",
+    "Confuses part:part with part:whole fractions"
+   ],
+   "tips": [
+    "Bar models every time – it unlocks most ratio problems"
+   ],
+   "youtube_query": "AQA GCSE maths Ratio: simplifying, sharing & ratio problems"
+  },
+  {
+   "id": "R-percent",
+   "title": "Percentages: change, reverse & simple interest",
+   "strand": "R",
+   "refs": [
+    "R9",
+    "N12"
+   ],
+   "tier": "F",
+   "hoursF": 6,
+   "hoursH": 3,
+   "prereq": [
+    "N-fdp"
+   ],
+   "keywords": [
+    "percent|%",
+    "increase by|decrease by|reduc",
+    "original (price|value|cost)",
+    "simple interest",
+    "vat|discount|sale",
+    "multiplier"
+   ],
+   "progression": [
+    "Percentage of an amount (non-calc methods)",
+    "Percentage increase/decrease with multipliers",
+    "Expressing one quantity as a percentage of another",
+    "Percentage change",
+    "Reverse percentages (original value)",
+    "Simple interest",
+    "Percentages > 100% and mixed context problems"
+   ],
+   "misconceptions": [
+    "Reverse percentage: takes % of sale price",
+    "Percentage change divided by new value"
+   ],
+   "tips": [
+    "Use multipliers early – they make compound and reverse % easy"
+   ],
+   "youtube_query": "AQA GCSE maths Percentages: change, reverse & simple interest"
+  },
+  {
+   "id": "R-growth",
+   "title": "Compound interest, growth & decay",
+   "strand": "R",
+   "refs": [
+    "R16",
+    "R9"
+   ],
+   "tier": "F",
+   "hoursF": 2,
+   "hoursH": 3,
+   "prereq": [
+    "R-percent",
+    "N-powers"
+   ],
+   "keywords": [
+    "compound interest",
+    "depreciat",
+    "\\bper annum\\b|each year|every year",
+    "growth|decay",
+    "half-life"
+   ],
+   "progression": [
+    "Repeated percentage change step by step",
+    "Multiplier formula P × mⁿ",
+    "Depreciation and population growth/decay",
+    "Finding number of years (trial & improvement)",
+    "Higher: finding the rate given start & end values"
+   ],
+   "misconceptions": [
+    "Uses simple interest instead of compound",
+    "Multiplier 0.3 for 3%"
+   ],
+   "tips": [
+    "Compare simple vs compound in a spreadsheet"
+   ],
+   "youtube_query": "AQA GCSE maths Compound interest, growth & decay"
+  },
+  {
+   "id": "R-proportion",
+   "title": "Direct & inverse proportion",
+   "strand": "R",
+   "refs": [
+    "R7",
+    "R10",
+    "R13",
+    "R14"
+   ],
+   "tier": "F",
+   "hoursF": 3,
+   "hoursH": 4,
+   "prereq": [
+    "R-ratio"
+   ],
+   "keywords": [
+    "proportional|proportion",
+    "∝",
+    "inversely",
+    "directly",
+    "workers.*days|days.*workers|machines"
+   ],
+   "progression": [
+    "Unitary method & recipe/best value problems",
+    "Direct proportion graphs (through origin)",
+    "Inverse proportion problems (workers & days)",
+    "Higher: forming equations y = kx, y = kx², y = k/x",
+    "Higher: recognising proportion graphs",
+    "Higher: proportion with squares, cubes & roots"
+   ],
+   "misconceptions": [
+    "Uses direct method for inverse proportion",
+    "Forgets to square when y ∝ x²"
+   ],
+   "tips": [
+    "Always find k first and write the equation"
+   ],
+   "youtube_query": "AQA GCSE maths Direct & inverse proportion"
+  },
+  {
+   "id": "R-scale",
+   "title": "Scale drawings & maps",
+   "strand": "R",
+   "refs": [
+    "R2",
+    "G15"
+   ],
+   "tier": "F",
+   "hoursF": 2,
+   "hoursH": 1,
+   "prereq": [
+    "R-ratio",
+    "R-units"
+   ],
+   "keywords": [
+    "\\bscale\\b",
+    "\\bmap\\b",
+    "1 ?: ?\\d{3,}",
+    "scale drawing"
+   ],
+   "progression": [
+    "Scale as ratio 1:n and as 'cm represents km'",
+    "Map distances both ways",
+    "Scale drawings with measuring",
+    "Scale with area (Higher)"
+   ],
+   "misconceptions": [
+    "Unit conversions with scale (cm to km)"
+   ],
+   "tips": [
+    "Use real Google Maps screenshots"
+   ],
+   "youtube_query": "AQA GCSE maths Scale drawings & maps"
+  },
+  {
+   "id": "G-angles",
+   "title": "Angles: lines, parallel lines & polygons",
+   "strand": "G",
+   "refs": [
+    "G1",
+    "G3",
+    "G4",
+    "G6"
+   ],
+   "tier": "F",
+   "hoursF": 6,
+   "hoursH": 3,
+   "prereq": [],
+   "keywords": [
+    "\\bangle",
+    "parallel",
+    "alternate|corresponding|co-interior|vertically opposite",
+    "polygon|pentagon|hexagon|octagon|decagon",
+    "interior|exterior",
+    "isosceles"
+   ],
+   "progression": [
+    "Angle facts: point, straight line, vertically opposite",
+    "Angles in triangles & quadrilaterals",
+    "Parallel lines: alternate, corresponding, co-interior",
+    "Angles in polygons: interior & exterior sums",
+    "Regular polygon problems (number of sides from exterior angle)",
+    "Multi-step angle chasing with reasons",
+    "Algebraic angle problems"
+   ],
+   "misconceptions": [
+    "Gives no reasons or vague reasons ('Z angles')",
+    "Confuses interior and exterior angle formulas"
+   ],
+   "tips": [
+    "Insist on full geometric reasons in words — marks depend on it"
+   ],
+   "youtube_query": "AQA GCSE maths Angles: lines, parallel lines & polygons"
+  },
+  {
+   "id": "G-construct",
+   "title": "Constructions & loci",
+   "strand": "G",
+   "refs": [
+    "G2",
+    "G15"
+   ],
+   "tier": "F",
+   "hoursF": 3,
+   "hoursH": 3,
+   "prereq": [
+    "G-angles"
+   ],
+   "keywords": [
+    "construct|compasses",
+    "\\blocus\\b|\\bloci\\b",
+    "perpendicular bisector",
+    "bisect",
+    "equidistant",
+    "ruler and compasses"
+   ],
+   "progression": [
+    "Constructing triangles (SSS, SAS, ASA)",
+    "Perpendicular bisector",
+    "Angle bisector",
+    "Perpendicular from a point to a line",
+    "Loci: distance from point, line; equidistant",
+    "Loci regions & shading problems"
+   ],
+   "misconceptions": [
+    "Rubs out construction arcs",
+    "Shades wrong region"
+   ],
+   "tips": [
+    "Keep arcs visible — they're the evidence for marks"
+   ],
+   "youtube_query": "AQA GCSE maths Constructions & loci"
+  },
+  {
+   "id": "G-shapes",
+   "title": "Properties of 2D & 3D shapes, plans & elevations",
+   "strand": "G",
+   "refs": [
+    "G1",
+    "G4",
+    "G12",
+    "G13"
+   ],
+   "tier": "F",
+   "hoursF": 3,
+   "hoursH": 1,
+   "prereq": [],
+   "keywords": [
+    "quadrilateral|rhombus|kite|trapezium|parallelogram",
+    "\\bfaces?\\b|\\bedges?\\b|\\bvertices\\b",
+    "plan|elevation",
+    "line(s)? of symmetry|rotational symmetry",
+    "\\bnet\\b"
+   ],
+   "progression": [
+    "Properties of triangles & quadrilaterals",
+    "Symmetry (line & rotational)",
+    "Properties of 3D solids: faces, edges, vertices",
+    "Nets",
+    "Plans & elevations (draw and interpret)"
+   ],
+   "misconceptions": [
+    "Calls a square not a rectangle",
+    "Front/side elevation confused"
+   ],
+   "tips": [
+    "Use multilink cubes for plans/elevations"
+   ],
+   "youtube_query": "AQA GCSE maths Properties of 2D & 3D shapes, plans & elevations"
+  },
+  {
+   "id": "G-transform",
+   "title": "Transformations (reflect, rotate, translate, enlarge)",
+   "strand": "G",
+   "refs": [
+    "G7",
+    "G8",
+    "G24"
+   ],
+   "tier": "F",
+   "hoursF": 5,
+   "hoursH": 4,
+   "prereq": [
+    "A-coords"
+   ],
+   "keywords": [
+    "reflect|reflection",
+    "rotat",
+    "translat",
+    "enlarg",
+    "scale factor",
+    "centre of (rotation|enlargement)",
+    "describe fully|single transformation",
+    "invariant"
+   ],
+   "progression": [
+    "Reflection in vertical/horizontal & y = x lines",
+    "Rotation using tracing paper",
+    "Translation with column vectors",
+    "Enlargement with positive scale factor & centre",
+    "Describing single transformations fully",
+    "Fractional and (Higher) negative scale factors",
+    "Higher: combined transformations & invariant points"
+   ],
+   "misconceptions": [
+    "Missing details when describing (centre, direction)",
+    "Enlarges without using centre"
+   ],
+   "tips": [
+    "Tracing paper must be used — practise with it"
+   ],
+   "youtube_query": "AQA GCSE maths Transformations (reflect, rotate, translate, enlarge)"
+  },
+  {
+   "id": "G-area",
+   "title": "Perimeter & area (incl. compound shapes)",
+   "strand": "G",
+   "refs": [
+    "G16",
+    "G17",
+    "G14"
+   ],
+   "tier": "F",
+   "hoursF": 5,
+   "hoursH": 2,
+   "prereq": [
+    "N-ops"
+   ],
+   "keywords": [
+    "\\barea\\b",
+    "perimeter",
+    "trapezium",
+    "parallelogram",
+    "compound shape|shaded region"
+   ],
+   "progression": [
+    "Perimeter of polygons & compound shapes",
+    "Area of rectangles & triangles",
+    "Area of parallelograms & trapezia",
+    "Compound shapes (add/subtract)",
+    "Problem solving: costs, tiles, paint",
+    "Algebraic area & perimeter problems"
+   ],
+   "misconceptions": [
+    "Uses slant height in parallelogram/triangle",
+    "Mixes area & perimeter"
+   ],
+   "tips": [
+    "Label every length before computing"
+   ],
+   "youtube_query": "AQA GCSE maths Perimeter & area (incl. compound shapes)"
+  },
+  {
+   "id": "G-circles",
+   "title": "Circles: circumference, area, arcs & sectors",
+   "strand": "G",
+   "refs": [
+    "G9",
+    "G17",
+    "G18"
+   ],
+   "tier": "F",
+   "hoursF": 4,
+   "hoursH": 3,
+   "prereq": [
+    "G-area"
+   ],
+   "keywords": [
+    "circle|circumference|radius|diameter",
+    "\\bsector\\b|\\barc\\b",
+    "semicircle|quarter circle",
+    "π|\\bpi\\b"
+   ],
+   "progression": [
+    "Parts of a circle (radius, chord, tangent, arc, sector, segment)",
+    "Circumference and area",
+    "Semicircles & quarter circles; perimeter of composite shapes",
+    "Arc length & sector area",
+    "Higher: finding radius/angle from given arc or area; answers in terms of π"
+   ],
+   "misconceptions": [
+    "Uses diameter in πr²",
+    "Forgets straight edges in sector perimeter"
+   ],
+   "tips": [
+    "'Fraction of the circle' (θ/360) framing for sectors"
+   ],
+   "youtube_query": "AQA GCSE maths Circles: circumference, area, arcs & sectors"
+  },
+  {
+   "id": "G-volume",
+   "title": "Volume & surface area (prisms, cylinders, cones, spheres)",
+   "strand": "G",
+   "refs": [
+    "G16",
+    "G17",
+    "G12"
+   ],
+   "tier": "F",
+   "hoursF": 5,
+   "hoursH": 4,
+   "prereq": [
+    "G-area",
+    "G-circles"
+   ],
+   "keywords": [
+    "\\bvolume\\b",
+    "surface area",
+    "prism|cylinder|cuboid",
+    "\\bcone\\b|sphere|hemisphere|pyramid|frustum",
+    "capacity"
+   ],
+   "progression": [
+    "Volume of cubes & cuboids",
+    "Volume of prisms & cylinders",
+    "Surface area of cuboids, prisms & cylinders",
+    "Cones, pyramids & spheres (using formula sheet)",
+    "Composite solids & frustums",
+    "Problem solving: filling, rates, density link"
+   ],
+   "misconceptions": [
+    "Uses slant height for cone volume",
+    "Forgets curved/end faces in surface area"
+   ],
+   "tips": [
+    "Volume = cross-section area × length for every prism"
+   ],
+   "youtube_query": "AQA GCSE maths Volume & surface area (prisms, cylinders, cones, spheres)"
+  },
+  {
+   "id": "G-pythag",
+   "title": "Pythagoras' theorem",
+   "strand": "G",
+   "refs": [
+    "G20",
+    "G6"
+   ],
+   "tier": "F",
+   "hoursF": 3,
+   "hoursH": 3,
+   "prereq": [
+    "N-powers"
+   ],
+   "keywords": [
+    "pythagoras",
+    "hypotenuse",
+    "right-angled triangle.*(length|side)",
+    "diagonal"
+   ],
+   "progression": [
+    "Squares & square roots review",
+    "Finding the hypotenuse",
+    "Finding a shorter side",
+    "Pythagoras in context and on coordinates",
+    "Is it right-angled? (converse)",
+    "Higher: 3D Pythagoras"
+   ],
+   "misconceptions": [
+    "Adds squares when finding a shorter side",
+    "Forgets to square root"
+   ],
+   "tips": [
+    "Label hypotenuse first, always"
+   ],
+   "youtube_query": "AQA GCSE maths Pythagoras' theorem"
+  },
+  {
+   "id": "G-trig",
+   "title": "Right-angled trigonometry & exact values",
+   "strand": "G",
+   "refs": [
+    "G20",
+    "G21"
+   ],
+   "tier": "F",
+   "hoursF": 4,
+   "hoursH": 4,
+   "prereq": [
+    "G-pythag",
+    "A-formulae"
+   ],
+   "keywords": [
+    "\\bsin\\b|\\bcos\\b|\\btan\\b|sine|cosine|tangent",
+    "trigonometry",
+    "angle of elevation|depression",
+    "exact value"
+   ],
+   "progression": [
+    "Labelling sides: opposite, adjacent, hypotenuse",
+    "SOHCAHTOA: finding missing sides",
+    "Finding missing angles (inverse trig)",
+    "Exact values of sin, cos, tan for 0, 30, 45, 60, 90",
+    "Angles of elevation & depression; bearings with trig",
+    "Higher: 3D trigonometry"
+   ],
+   "misconceptions": [
+    "Calculator in radian mode",
+    "Divides when should multiply"
+   ],
+   "tips": [
+    "Teach exact values with the two special triangles"
+   ],
+   "youtube_query": "AQA GCSE maths Right-angled trigonometry & exact values"
+  },
+  {
+   "id": "G-sinecos",
+   "title": "Sine rule, cosine rule & ½ab sin C",
+   "strand": "G",
+   "refs": [
+    "G22",
+    "G23"
+   ],
+   "tier": "H",
+   "hoursF": null,
+   "hoursH": 5,
+   "prereq": [
+    "G-trig"
+   ],
+   "keywords": [
+    "sine rule|cosine rule",
+    "½ ?ab ?sin|1/2 ?ab ?sin|absinc|ab sin c",
+    "area of triangle.*sin"
+   ],
+   "progression": [
+    "Area = ½ab sin C",
+    "Sine rule for sides",
+    "Sine rule for angles",
+    "Cosine rule for sides",
+    "Cosine rule for angles",
+    "Choosing the right rule; multi-step & bearings problems",
+    "Ambiguous case awareness"
+   ],
+   "misconceptions": [
+    "Uses cosine rule with wrong angle",
+    "Order of operations error in cosine rule"
+   ],
+   "tips": [
+    "Decision flowchart: 'pairs' → sine rule, 'SAS/SSS' → cosine rule"
+   ],
+   "youtube_query": "AQA GCSE maths Sine rule, cosine rule & ½ab sin C"
+  },
+  {
+   "id": "G-similar",
+   "title": "Congruence & similarity (lengths, areas, volumes)",
+   "strand": "G",
+   "refs": [
+    "G5",
+    "G6",
+    "G19",
+    "R12"
+   ],
+   "tier": "F",
+   "hoursF": 3,
+   "hoursH": 5,
+   "prereq": [
+    "R-ratio",
+    "G-angles"
+   ],
+   "keywords": [
+    "similar",
+    "congruent|congruence",
+    "\\bsss\\b|\\bsas\\b|\\basa\\b|\\brhs\\b",
+    "scale factor.*(area|volume)|(area|volume).*scale factor"
+   ],
+   "progression": [
+    "Congruence criteria SSS, SAS, ASA, RHS",
+    "Congruence proofs",
+    "Similar shapes: finding scale factor & missing lengths",
+    "Similar triangles (nested/hourglass)",
+    "Higher: area & volume scale factors (k², k³)",
+    "Higher: mixed problems with similar solids"
+   ],
+   "misconceptions": [
+    "Uses AAA as congruence",
+    "Uses length scale factor for area"
+   ],
+   "tips": [
+    "Redraw similar triangles separately the same way round"
+   ],
+   "youtube_query": "AQA GCSE maths Congruence & similarity (lengths, areas, volumes)"
+  },
+  {
+   "id": "G-circletheorems",
+   "title": "Circle theorems",
+   "strand": "G",
+   "refs": [
+    "G10",
+    "G9"
+   ],
+   "tier": "H",
+   "hoursF": null,
+   "hoursH": 5,
+   "prereq": [
+    "G-angles"
+   ],
+   "keywords": [
+    "circle theorem",
+    "\\bcyclic\\b",
+    "tangent.*(circle|radius)",
+    "alternate segment",
+    "angle at the centre|subtended|same segment",
+    "semicircle",
+    "chord"
+   ],
+   "progression": [
+    "Vocabulary & recap angle facts",
+    "Angle at centre = 2 × angle at circumference; angle in semicircle",
+    "Angles in same segment; cyclic quadrilaterals",
+    "Tangent ⟂ radius; two tangents from a point",
+    "Perpendicular from centre bisects chord",
+    "Alternate segment theorem",
+    "Multi-step problems with reasons & proofs"
+   ],
+   "misconceptions": [
+    "Quotes theorems vaguely",
+    "Assumes a line is a diameter",
+    "Misidentifies alternate segment"
+   ],
+   "tips": [
+    "Use GeoGebra to drag points – theorems 'stay true'",
+    "Give each theorem a colour and a sketch card"
+   ],
+   "youtube_query": "AQA GCSE maths Circle theorems"
+  },
+  {
+   "id": "G-bearings",
+   "title": "Bearings",
+   "strand": "G",
+   "refs": [
+    "G15"
+   ],
+   "tier": "F",
+   "hoursF": 2,
+   "hoursH": 1,
+   "prereq": [
+    "G-angles"
+   ],
+   "keywords": [
+    "bearing",
+    "\\bnorth\\b|\\bdue\\b"
+   ],
+   "progression": [
+    "Three-figure bearings from north clockwise",
+    "Measuring & drawing bearings",
+    "Back bearings using parallel lines",
+    "Bearings with scale drawings & trig (Higher)"
+   ],
+   "misconceptions": [
+    "Measures anticlockwise or not from north",
+    "Writes 45° not 045°"
+   ],
+   "tips": [
+    "'From', 'North', 'Clockwise' – 3 rules"
+   ],
+   "youtube_query": "AQA GCSE maths Bearings"
+  },
+  {
+   "id": "G-vectors",
+   "title": "Vectors",
+   "strand": "G",
+   "refs": [
+    "G24",
+    "G25"
+   ],
+   "tier": "F",
+   "hoursF": 2,
+   "hoursH": 5,
+   "prereq": [
+    "G-transform"
+   ],
+   "keywords": [
+    "vector",
+    "\\bcolumn vector\\b",
+    "→|overrightarrow|\\bab ?→",
+    "collinear|parallel.*vector"
+   ],
+   "progression": [
+    "Column vectors & translation",
+    "Adding, subtracting & scalar multiples",
+    "Vectors in diagrams (paths)",
+    "Higher: vector geometry with ratios & midpoints",
+    "Higher: proving parallel & collinear"
+   ],
+   "misconceptions": [
+    "Direction sign errors",
+    "Doesn't conclude 'parallel because multiple'"
+   ],
+   "tips": [
+    "Always write the route first: AB = AO + OB"
+   ],
+   "youtube_query": "AQA GCSE maths Vectors"
+  },
+  {
+   "id": "P-basic",
+   "title": "Probability basics, expected outcomes & relative frequency",
+   "strand": "P",
+   "refs": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+   ],
+   "tier": "F",
+   "hoursF": 4,
+   "hoursH": 2,
+   "prereq": [
+    "N-fractions"
+   ],
+   "keywords": [
+    "probability",
+    "\\bfair\\b|\\bbiased\\b",
+    "relative frequency",
+    "expected (number|frequency)",
+    "dice|spinner|coin|counters? in a bag"
+   ],
+   "progression": [
+    "Probability scale & language",
+    "Theoretical probability of single events",
+    "P(not A) = 1 − P(A); missing probabilities in tables",
+    "Relative frequency & experiments",
+    "Expected outcomes",
+    "Fairness/bias and sample size"
+   ],
+   "misconceptions": [
+    "Writes probability as ratio or 'x in y'",
+    "Adds probabilities that aren't mutually exclusive"
+   ],
+   "tips": [
+    "Run a quick dice experiment and compare to theory"
+   ],
+   "youtube_query": "AQA GCSE maths Probability basics, expected outcomes & relative frequency"
+  },
+  {
+   "id": "P-diagrams",
+   "title": "Sample spaces, Venn diagrams, frequency trees & two-way tables",
+   "strand": "P",
+   "refs": [
+    "P1",
+    "P6",
+    "P7",
+    "P9"
+   ],
+   "tier": "F",
+   "hoursF": 4,
+   "hoursH": 3,
+   "prereq": [
+    "P-basic"
+   ],
+   "keywords": [
+    "venn",
+    "sample space",
+    "two-way table",
+    "frequency tree",
+    "∩|∪|ξ|intersection|union",
+    "set notation"
+   ],
+   "progression": [
+    "Sample space diagrams for two events",
+    "Two-way tables",
+    "Frequency trees",
+    "Venn diagrams and set notation (∩, ∪, A′, ξ)",
+    "Probabilities from Venn diagrams",
+    "Higher: conditional probability from Venn/two-way tables"
+   ],
+   "misconceptions": [
+    "Counts intersection twice",
+    "Uses wrong denominator in conditional probability"
+   ],
+   "tips": [
+    "Fill Venn diagrams from the middle outwards"
+   ],
+   "youtube_query": "AQA GCSE maths Sample spaces, Venn diagrams, frequency trees & two-way tables"
+  },
+  {
+   "id": "P-tree",
+   "title": "Tree diagrams: independent & dependent events",
+   "strand": "P",
+   "refs": [
+    "P8",
+    "P9"
+   ],
+   "tier": "F",
+   "hoursF": 3,
+   "hoursH": 4,
+   "prereq": [
+    "P-basic"
+   ],
+   "keywords": [
+    "tree diagram",
+    "without replacement|with replacement",
+    "independent|dependent",
+    "\\bgiven that\\b",
+    "at least one"
+   ],
+   "progression": [
+    "Tree diagrams for independent events",
+    "AND rule (multiply) & OR rule (add)",
+    "Dependent events (without replacement)",
+    "'At least one' using complement",
+    "Higher: conditional probability with trees",
+    "Higher: algebraic probability problems"
+   ],
+   "misconceptions": [
+    "Adds along branches",
+    "Doesn't change denominators for without replacement"
+   ],
+   "tips": [
+    "Check each set of branches sums to 1"
+   ],
+   "youtube_query": "AQA GCSE maths Tree diagrams: independent & dependent events"
+  },
+  {
+   "id": "S-charts",
+   "title": "Charts & diagrams (bar, pie, pictogram, line, frequency polygons)",
+   "strand": "S",
+   "refs": [
+    "S2",
+    "S1"
+   ],
+   "tier": "F",
+   "hoursF": 4,
+   "hoursH": 1.5,
+   "prereq": [
+    "N-fractions"
+   ],
+   "keywords": [
+    "pie chart",
+    "bar chart|composite bar|dual bar",
+    "pictogram",
+    "frequency polygon",
+    "line graph|time series",
+    "stem and leaf|stem-and-leaf",
+    "sample|survey|questionnaire|population"
+   ],
+   "progression": [
+    "Tally/frequency tables & bar charts (dual & composite)",
+    "Pictograms",
+    "Pie charts: drawing & interpreting",
+    "Line graphs & time series",
+    "Stem-and-leaf diagrams",
+    "Sampling & bias; questionnaire design",
+    "Choosing and criticising representations"
+   ],
+   "misconceptions": [
+    "Pie chart angle errors (not × 360/total)",
+    "Gaps on bar charts for continuous data"
+   ],
+   "tips": [
+    "Get students to critique misleading graphs"
+   ],
+   "youtube_query": "AQA GCSE maths Charts & diagrams (bar, pie, pictogram, line, frequency polygons)"
+  },
+  {
+   "id": "S-averages",
+   "title": "Averages & spread (incl. frequency tables & grouped data)",
+   "strand": "S",
+   "refs": [
+    "S4",
+    "S5"
+   ],
+   "tier": "F",
+   "hoursF": 4,
+   "hoursH": 2.5,
+   "prereq": [
+    "N-ops"
+   ],
+   "keywords": [
+    "\\bmean\\b|\\bmedian\\b|\\bmode\\b|modal",
+    "\\brange\\b",
+    "estimate (of )?the mean",
+    "frequency table",
+    "interquartile|quartile",
+    "average"
+   ],
+   "progression": [
+    "Mean, median, mode, range of lists",
+    "Missing values given mean",
+    "Averages from frequency tables",
+    "Estimated mean from grouped data (midpoints)",
+    "Comparing distributions (average + spread in context)",
+    "Choosing the best average; outliers"
+   ],
+   "misconceptions": [
+    "Divides by number of groups",
+    "Uses frequency × class width instead of midpoints",
+    "Comparisons without context"
+   ],
+   "tips": [
+    "Comparison sentence frame: 'On average… and … more consistent because…'"
+   ],
+   "youtube_query": "AQA GCSE maths Averages & spread (incl. frequency tables & grouped data)"
+  },
+  {
+   "id": "S-cumfreq",
+   "title": "Cumulative frequency, box plots & histograms",
+   "strand": "S",
+   "refs": [
+    "S3",
+    "S4"
+   ],
+   "tier": "H",
+   "hoursF": null,
+   "hoursH": 5,
+   "prereq": [
+    "S-averages"
+   ],
+   "keywords": [
+    "cumulative frequency",
+    "box plot|box-plot",
+    "histogram",
+    "frequency density",
+    "lower quartile|upper quartile"
+   ],
+   "progression": [
+    "Cumulative frequency tables & graphs (plot at upper bound)",
+    "Median, quartiles & IQR from cumulative frequency",
+    "Box plots: drawing & comparing",
+    "Histograms: frequency density",
+    "Reading histograms & estimating from them",
+    "Comparing distributions using IQR & median"
+   ],
+   "misconceptions": [
+    "Plots at midpoints",
+    "Histogram uses frequency not frequency density"
+   ],
+   "tips": [
+    "Frequency = area — say it every lesson"
+   ],
+   "youtube_query": "AQA GCSE maths Cumulative frequency, box plots & histograms"
+  },
+  {
+   "id": "S-scatter",
+   "title": "Scatter graphs & correlation",
+   "strand": "S",
+   "refs": [
+    "S6"
+   ],
+   "tier": "F",
+   "hoursF": 2,
+   "hoursH": 1.5,
+   "prereq": [
+    "A-coords"
+   ],
+   "keywords": [
+    "scatter",
+    "correlation",
+    "line of best fit",
+    "outlier",
+    "extrapolat|interpolat"
+   ],
+   "progression": [
+    "Plotting scatter graphs",
+    "Types of correlation & describing in context",
+    "Lines of best fit and predictions",
+    "Outliers & reliability (interpolation vs extrapolation)",
+    "Correlation does not imply causation"
+   ],
+   "misconceptions": [
+    "Line of best fit forced through origin",
+    "Describes correlation without context"
+   ],
+   "tips": [
+    "Use real data e.g. height vs arm span from the class"
+   ],
+   "youtube_query": "AQA GCSE maths Scatter graphs & correlation"
+  }
+ ]
+}
