@@ -1,8 +1,8 @@
-# Nimrah's Maths Studio
+# Kinza's Maths Studio
 
 A free, browser-based toolkit for teaching and revising **AQA GCSE Maths (8300)**. It works for Foundation and Higher tier.
 
-**Open the app:** https://kinzaamjad35-dev.github.io/nimrahs-maths-studio/
+**Open the app:** https://kinzaamjad35-dev.github.io/kinzas-maths-studio/
 
 ## What it does
 
@@ -56,4 +56,4 @@ Then open http://localhost:8000 in your browser.
 
 ## Credits
 
-Past papers, mark schemes and examiner reports are © AQA and are included for study use. Built by Kinza Amjad for Nimrah.
+Past papers, mark schemes and examiner reports are © AQA and are included for study use. Built by Kinza Amjad.
