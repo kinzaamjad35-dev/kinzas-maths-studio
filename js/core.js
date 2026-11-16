@@ -282,7 +282,7 @@ async function exportHtmlPdf(title, bodyHtml, name, landscape) {
   bodyHtml = bodyHtml.replace(/src="(\.\.\/)?data\//g, 'src="' + base + "data/");
   const katexCss = `<link rel="stylesheet" href="${base}vendor/katex/katex.min.css">`;
   const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title>${katexCss}<style>${css}
-body{display:block;overflow:visible;background:#fff;padding:24px;font-size:13px}.btn,.qbtns{display:none!important}</style></head><body><h1>${esc(title)}</h1><div class="muted small">Nimrah's Maths Studio · AQA GCSE Mathematics 8300 · ${(/* @__PURE__ */ new Date()).toLocaleDateString("en-GB")}</div>${bodyHtml}</body></html>`;
+body{display:block;overflow:visible;background:#fff;padding:24px;font-size:13px}.btn,.qbtns{display:none!important}</style></head><body><h1>${esc(title)}</h1><div class="muted small">Kinza's Maths Studio · AQA GCSE Mathematics 8300 · ${(/* @__PURE__ */ new Date()).toLocaleDateString("en-GB")}</div>${bodyHtml}</body></html>`;
   const f = await api.pdfFromHtml({ html, defaultName: name, landscape });
   if (f) toast("Saved: " + f, "ok");
 }

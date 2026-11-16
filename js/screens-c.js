@@ -122,7 +122,7 @@ END:VEVENT`;
   });
   return `BEGIN:VCALENDAR\r
 VERSION:2.0\r
-PRODID:-//Nimrah's Maths Studio//EN\r
+PRODID:-//Kinza's Maths Studio//EN\r
 CALSCALE:GREGORIAN\r
 ${ev.join("\r\n")}\r
 END:VCALENDAR\r
@@ -485,7 +485,7 @@ DESCRIPTION:${icsEsc(e.notes || "")}\r
 END:VEVENT`);
     return `BEGIN:VCALENDAR\r
 VERSION:2.0\r
-PRODID:-//Nimrah's Maths Studio//EN\r
+PRODID:-//Kinza's Maths Studio//EN\r
 X-WR-CALNAME:Maths with Nimrah\r
 ${out.join("\r\n")}\r
 END:VCALENDAR\r
@@ -771,7 +771,7 @@ SCREENS.settings = (root) => {
       )
     ),
     h("h2", {}, "About"),
-    h("div", { class: "card small" }, h("p", {}, "Nimrah's Maths Studio · web version 1.1 · AQA GCSE Mathematics 8300. Your AI key is stored only in this browser and is sent only to Google/xAI."), h("p", { class: "muted" }, "Past papers, mark schemes and examiner reports are © AQA and are included for private tutoring use. AI answers can occasionally be wrong — always check before using them with students."))
+    h("div", { class: "card small" }, h("p", {}, "Kinza's Maths Studio · web version 1.1 · AQA GCSE Mathematics 8300. Your AI key is stored only in this browser and is sent only to Google/xAI."), h("p", { class: "muted" }, "Past papers, mark schemes and examiner reports are © AQA and are included for private tutoring use. AI answers can occasionally be wrong — always check before using them with students."))
   );
 };
 function walkthrough(force) {
