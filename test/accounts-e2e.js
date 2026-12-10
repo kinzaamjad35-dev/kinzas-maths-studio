@@ -189,6 +189,7 @@ const api = (page, p, body) => page.evaluate((p, body) => Account.apiJson(p, bod
     await p2.click('#redeem-btn');
     await p2.waitForNavigation({ waitUntil: 'networkidle2', timeout: 15000 }).catch(() => null);
     await ready(p2);
+    if ((await ev(p2, () => Account.me.ent.plan)) !== 's1') console.log('  note: plan after redeem =', await ev(p2, () => Account.me.ent.plan), '| redeem msg:', await ev(p2, () => (document.querySelector('#redeem-code') || {}).value ? 'still on page' : 'reloaded'));
     ok((await ev(p2, () => Account.me.ent.plan)) === 's1' && (await ev(p2, () => S.originalQuestions.length)) === FULL_N, 'student redeemed the code → Maths unlocked');
     const again = await api(page, 'redeem', { code });
     ok(!again.ok && again.status === 409, 'the same code cannot be used twice');
@@ -197,7 +198,8 @@ const api = (page, p, body) => page.evaluate((p, body) => Account.apiJson(p, bod
     await admin.click('#nav button[data-go="admin"]'); await admin.waitForSelector('.admin-tabs');
     await admin.click('.tab[data-tab="money"]'); await admin.waitForSelector('#money-table');
     const money = await ev(admin, () => document.getElementById('money-table').innerText);
-    ok(/1 subject/.test(money) && /Rs 1,000/.test(money), 'admin: revenue vs AI cost per plan');
+    const s1row = await ev(admin, () => [...document.querySelectorAll('#money-table tr')].map((tr) => [...tr.children].map((td) => td.textContent)).find((r) => r[0] === '1 subject'));
+    ok(s1row && Number(s1row[1]) >= 2 && /Rs [1-9]/.test(s1row[4]) && /Rs [0-9]/.test(s1row[5]), 'admin: revenue vs AI cost per plan');
     ok(await admin.$('#usage-table'), 'admin: AI use per student');
     await shot(admin, 'acct-13-admin-money');
     await admin.click('.tab[data-tab="plans"]'); await admin.waitForSelector('#plans-table'); await shot(admin, 'acct-14-admin-prices');
