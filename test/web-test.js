@@ -71,7 +71,7 @@ const OUT = '/tmp/webshots'; fs.rmSync(OUT, { recursive: true, force: true }); f
   nodeCheck('mark scheme opens in new tab at page', opened.slice(nOpen).find(u => /data\/pdfs\/.*MS\.pdf#page=/.test(u)) || opened.slice(nOpen).join(','));
   { const u = opened.slice(nOpen).find(u => /pdfs/.test(u)); if (u) { const r = await fetch(u.split('#')[0]); nodeCheck('PDF served', r.status + ' ' + r.headers.get('content-type')); } }
   await click('#main .btn', 'Add to worksheet'); await js(`exportWorksheet()`); await sleep(1500); await check('worksheet → print dialog', `window.__printed >= 1 ? 'print() called ' + window.__printed : false`);
-  await click('.chip', 'All papers'); await sleep(500); await shot('07-papers-browse');
+  await click('.chip', 'By paper'); await sleep(500); await shot('07-papers-browse');
   // Add a PDF myself (file chooser) + AQA check
   fs.copyFileSync('/workspace/nimrah-maths/data_raw/aqa/2024_november_1H_QP.pdf', '/tmp/AQA 1H Nov 2024 QP.pdf');
   const [fc] = await Promise.all([page.waitForFileChooser({ timeout: 10000 }), click('#main .btn', 'Add a paper PDF')]);
