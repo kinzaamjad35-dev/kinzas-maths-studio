@@ -190,7 +190,7 @@ SCREENS.topicplan = (root) => {
         h("button", { class: "btn ghost", onclick: () => addPlanToTimetable(plan.sessions, u.title) }, "➕ Add to My timetable"),
         h("button", { class: "btn", onclick: async () => {
           const tx = await askAI({ system: aqaSystem(), prompt: `${unitContext(u)}
-Tier: ${t === "H" ? "Higher" : "Foundation"}. The tutor will teach this in ${nLessons} online lessons of ${lessonMins.value} minutes.
+Tier: ${t === "H" ? "Higher" : "Foundation"}. ${who() === "student" ? "The student will revise this in " + nLessons + " study sessions" : "The tutor will teach this in " + nLessons + " online lessons"} of ${lessonMins.value} minutes.
 Progression: ${steps.join(" → ")}
 Write a detailed lesson-by-lesson plan in markdown. For EACH lesson: ## Lesson n: title; objectives; starter (with 3 actual questions); explanation script with key board work; 2 worked examples (fully solved); practice questions (6, with answers, increasing difficulty); a hinge question; exit ticket; homework. Keep timings for each part.` }, ai, { loadingText: "Writing detailed lesson notes…" });
           if (tx) {

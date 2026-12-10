@@ -122,7 +122,7 @@ SCREENS.explain = (root) => {
     left.append(ans);
     const mist = u ? examinerMistakes(u.id, 6).map((x) => "- " + x.text).join("\n") : "";
     const lv = { simple: "Explain as simply as possible, as if to a 5-year-old: tiny steps, everyday analogies, friendly tone — but still mathematically correct and complete.", student: "Explain at the level of a GCSE student aiming for a good grade.", teacher: "Explain at teacher level, including why methods work and links to other topics." }[level.value];
-    const req = { system: aqaSystem(), prompt: `The maths tutor wants to understand this AQA GCSE Maths topic better so they can teach it: "${q}" (${tier.value === "H" ? "Higher" : "Foundation"} tier).
+    const req = { system: aqaSystem(), prompt: `${who() === "student" ? "The student wants to understand this AQA GCSE Maths topic so they can answer exam questions on it" : "The maths tutor wants to understand this AQA GCSE Maths topic better so they can teach it"}: "${q}" (${tier.value === "H" ? "Higher" : "Foundation"} tier).
 ${u ? unitContext(u) : ""}
 ${mist ? "Real AQA examiner comments about this topic:\n" + mist : ""}
 

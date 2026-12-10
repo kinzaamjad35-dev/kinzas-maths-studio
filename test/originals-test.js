@@ -58,6 +58,9 @@ async function run(edition) {
     ok('[student] no AQA data/PDF requests', !reqs.some(x => /\/data\/(questions|papers)\.json|\/data\/pdfs\/|\/data\/qimg\//.test(x)) && 'none');
     ok('[student] tutor/AQA-only nav hidden', await js(`!document.querySelector('#nav button[data-go="insights"]') && !document.querySelector('#nav button[data-go="tips"]')`));
   }
+  const ai = await js(`({ who: who(), nimrah: /Nimrah/.test(aqaSystem()), spec: S.specByRef.N1.text })`);
+  ok(`[${edition}] AI prompt neutral (${ai.who})`, !ai.nimrah && ai.who === (edition === 'student' ? 'student' : 'tutor') && ai.who);
+  ok(`[${edition}] spec wording`, (edition === 'student') === /^Put whole numbers/.test(ai.spec) && ai.spec.slice(0, 50));
   ok(`[${edition}] no page errors`, errors.length === 0 || errors.join(' | '));
   await browser.close();
 }

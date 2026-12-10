@@ -243,7 +243,7 @@ const WEB = (() => {
       // edition: "full" (AQA past papers + original bank) or "student" (original bank only; AQA files are never fetched)
       const edition = (await opt("edition.json", {})).edition === "student" ? "student" : "full";
       const student = edition === "student";
-      const [spec, papers, questions, videos, oq, op] = await Promise.all([get("spec.json"), student ? { papers: [], reports: [], snapshots: [] } : get("papers.json"), student ? [] : get("questions.json"), get("videos.json"), opt("original_questions.json", []), opt("original_papers.json", { papers: [] })]);
+      const [spec, papers, questions, videos, oq, op] = await Promise.all([get(student ? "spec_student.json" : "spec.json").catch(() => get("spec.json")), student ? { papers: [], reports: [], snapshots: [] } : get("papers.json"), student ? [] : get("questions.json"), get("videos.json"), opt("original_questions.json", []), opt("original_papers.json", { papers: [] })]);
       const extra = student ? { papers: [], questions: [] } : await idbGet("extra") || { papers: [], questions: [] };
       return { spec, papers, questions, videos, extra, edition, originals: { questions: oq, papers: op.papers || [] }, dataDir: "", extraDir: "" };
     },

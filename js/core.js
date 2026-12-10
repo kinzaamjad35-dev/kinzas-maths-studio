@@ -245,8 +245,13 @@ function greetingText() {
   const n = tutorName();
   return n ? "Hello " + n + " 👋" : "Hello 👋";
 }
+// who the AI is talking to: "the student" in the student edition, "the tutor" in the full edition
+function who() {
+  return S.edition === "student" ? "student" : "tutor";
+}
 function aqaSystem() {
-  return `You are an expert, warm and encouraging AQA GCSE Mathematics (specification 8300) teacher and examiner helping an online maths tutor${tutorName() ? " called " + tutorName() : ""}. Use UK English and UK maths conventions (e.g. "×", "÷", BIDMAS, "metres", "£"). Follow the AQA 8300 specification, its Foundation/Higher tier split, assessment objectives (AO1 use and apply standard techniques, AO2 reason/interpret/communicate, AO3 solve problems) and the AQA mark-scheme style (M = method marks, A = accuracy marks, B = independent marks). Write maths with LaTeX between $...$ (inline) or $$...$$ (display).`;
+  const helping = S.edition === "student" ? 'a GCSE student who is revising on their own (talk to them directly as "you")' : "an online maths tutor" + (tutorName() ? " called " + tutorName() : "");
+  return `You are an expert, warm and encouraging AQA GCSE Mathematics (specification 8300) teacher and examiner helping ${helping}. Use UK English and UK maths conventions (e.g. "×", "÷", BIDMAS, "metres", "£"). Follow the AQA 8300 specification, its Foundation/Higher tier split, assessment objectives (AO1 use and apply standard techniques, AO2 reason/interpret/communicate, AO3 solve problems) and the AQA mark-scheme style (M = method marks, A = accuracy marks, B = independent marks). Write maths with LaTeX between $...$ (inline) or $$...$$ (display).`;
 }
 function unitContext(u, tier) {
   if (!u) return "";
