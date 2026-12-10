@@ -136,7 +136,7 @@ async function adminOverview() {
 const SETTING_KEYS = ['payment_instructions', 'group_discount_pct', 'free_per_topic', 'free_mock_sets', 'usd_to_pkr', 'margin_warn_pct', 'user_cost_ceiling_pct', 'ai_cap_usd', 'photo_credits', 'legacy_student_months', 'renew_warn_days', 'ai_model_prices'];
 
 export default async function handler(req, res) {
-  // demo only: pick up changes made by other instances (not needed for config/health/catalog)
+  // demo only: pick up changes made by other instances (not needed for config/health)
   if (!/^\/api\/(config|health|catalog)\b/.test(req.url)) try { await beforeRequest(); } catch (e) { console.error('[persist]', e.message); }
   const end = res.end.bind(res);
   let flushed = false;
