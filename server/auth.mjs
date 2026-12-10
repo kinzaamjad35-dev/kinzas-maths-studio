@@ -51,11 +51,11 @@ export async function ensureUser(u) {
   await q(`insert into kms.users(id,email,name,provider,last_seen) values($1,$2,$3,$4,now()) on conflict (id) do nothing`, [u.id, u.email, u.name || '', u.provider || '']);
   await q(`update kms.users set last_seen=now() where id=$1 and (last_seen is null or last_seen < now() - interval '6 hours')`, [u.id]);
   const isAdmin = u.verified !== false && adminEmails().includes(u.email);
-  const ent = await one('select user_id from kms.entitlements where user_id=$1', [u.id]);
-  if (!ent) {
-    if (isAdmin) await q(`insert into kms.entitlements(user_id,plan,subjects,ai,role) values($1,'tutor','["*"]'::jsonb,true,'tutor')`, [u.id]);
-    else await q(`insert into kms.entitlements(user_id) values($1)`, [u.id]);
-  }
+  const ent = await one('select plan from kms.entitlements where user_id=$1', [u.id]);
+  if (isAdmin && (!ent || ent.plan !== 'tutor'))
+    await q(`insert into kms.entitlements(user_id,plan,subjects,ai,role,expires_at) values($1,'tutor','["*"]'::jsonb,true,'tutor',null)
+             on conflict (user_id) do update set plan='tutor', subjects='["*"]'::jsonb, ai=true, role='tutor', expires_at=null, updated_at=now()`, [u.id]);
+  else if (!ent) await q(`insert into kms.entitlements(user_id) values($1)`, [u.id]);
   return { ...u, isAdmin };
 }
 
