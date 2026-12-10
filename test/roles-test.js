@@ -78,6 +78,8 @@ async function run(id, role) {
     ok(`${P} topic search: originals only`, await js(`(() => { const c = [...document.querySelectorAll('.qcard')]; return c.length && c.every(x => x.classList.contains('orig')) && c.length + ' cards'; })()`));
     ok(`${P} no Source filter`, await js(`![...document.querySelectorAll('#main select')].some(s => [...s.options].some(o => o.value === 'aqa'))`));
     ok(`${P} no AQA files requested`, !reqs.some(x => AQA_URL.test(x)) && reqs.length + ' requests, 0 AQA');
+    const swc = await js(`(async () => { await Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(r, 8000))]); await new Promise(r => setTimeout(r, 2500)); let n = 0, aqa = []; for (const k of await caches.keys()) { for (const q of await (await caches.open(k)).keys()) { n++; if (/\\/data\\/(questions|papers|spec)\\.json|\\/data\\/(pdfs|qimg)\\//.test(q.url)) aqa.push(q.url); } } return { n, aqa }; })()`);
+    ok(`${P} service-worker caches hold no AQA files`, swc.aqa.length === 0 ? swc.n + ' cached entries, 0 AQA' : false);
   }
   ok(`${P} no page errors`, errors.length === 0 || errors.join(' | '));
   await browser.close();

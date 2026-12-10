@@ -170,7 +170,7 @@ SCREENS.solve = (root) => {
     const q = S.solvePreset;
     S.solvePreset = null;
     const p = S.paperById[q.paper];
-    txt.value = `(${paperLabel(p)}, question ${q.n}, ${q.marks} marks)
+    txt.value = `(${paperLabel(p)}, question ${q.n}, ${q.marks} mark${q.marks === 1 ? "" : "s"})
 ` + (q.text || "").slice(0, 1200);
     if (p && !p.calculator) calcOk.value = "no";
     Promise.all((q.images || []).map(async (im) => ({ name: im, mime: "image/png", base64: await fileToB64(imgSrc(im)) }))).then((a) => {

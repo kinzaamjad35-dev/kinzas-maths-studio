@@ -53,7 +53,7 @@ async function run(edition) {
     ok('[full] examiner mistakes exclude originals', await js(`S.units.every(u => examinerMistakes(u.id, 99).every(m => !isOriginal(m.q)))`));
     ok('[full] AQA questions still present', await js(`S.data.questions.length`));
   }
-  await js(`go('papers')`); await js(`(() => { [...document.querySelectorAll('.chip')].find(c => /All (mock )?papers/.test(c.textContent)).click(); return true; })()`); await sleep(600); await shot('05-browse');
+  await js(`go('papers')`); await js(`(() => { [...document.querySelectorAll('.chip')].find(c => /All (mock )?papers|By paper/.test(c.textContent)).click(); return true; })()`); await sleep(600); await shot('05-browse');
   if (edition === 'student') {
     ok('[student] no AQA data/PDF requests', !reqs.some(x => /\/data\/(questions|papers)\.json|\/data\/pdfs\/|\/data\/qimg\//.test(x)) && 'none');
     ok('[student] tutor/AQA-only nav hidden', await js(`!document.querySelector('#nav button[data-go="insights"]') && !document.querySelector('#nav button[data-go="tips"]')`));

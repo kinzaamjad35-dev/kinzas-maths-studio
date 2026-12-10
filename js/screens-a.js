@@ -94,7 +94,7 @@ async function exportWorksheet() {
   let body = '<p class="muted">' + [nA ? "Questions marked with a paper series are taken from AQA GCSE Mathematics 8300 past papers. © AQA. For private tutoring use." : "", nO ? "Original Mock questions © Kinza's Maths Studio — independent practice material written in the style of AQA GCSE Mathematics (8300); not produced or endorsed by AQA." : ""].filter(Boolean).join(" ") + "</p>";
   WS.items.forEach((q, i) => {
     const p = S.paperById[q.paper];
-    body += `<div style="break-inside:avoid;margin:14px 0"><h3>Q${i + 1}. <span class="muted small">(${esc(paperLabel(p))}, question ${q.n}, ${q.marks || "?"} marks)</span></h3>${(q.images || []).map((im) => `<img class="qimg" src="${imgSrc(im)}" style="max-width:100%">`).join("")}</div>`;
+    body += `<div style="break-inside:avoid;margin:14px 0"><h3>Q${i + 1}. <span class="muted small">(${esc(paperLabel(p))}, question ${q.n}, ${q.marks || "?"} mark${q.marks === 1 ? "" : "s"})</span></h3>${(q.images || []).map((im) => `<img class="qimg" src="${imgSrc(im)}" style="max-width:100%">`).join("")}</div>`;
   });
   body += '<div style="page-break-before:always"><h2>Answer references (mark schemes)</h2><table class="t"><tr><th>#</th><th>Paper</th><th>Question</th><th>Mark scheme page</th><th>Answer (originals)</th></tr>' + WS.items.map((q, i) => `<tr><td>${i + 1}</td><td>${esc(paperLabel(S.paperById[q.paper]))}</td><td>${q.n}</td><td>${q.ms_page || "-"}</td><td>${isOriginal(q) ? esc(q.answer) : ""}</td></tr>`).join("") + "</table></div>";
   await exportHtmlPdf("Practice worksheet", body, "worksheet.pdf");
