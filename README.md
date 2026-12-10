@@ -89,3 +89,11 @@ sw.js, manifest.webmanifest
 Built by Kinza Amjad. [LinkedIn](https://www.linkedin.com/in/kinzaamjadd)
 
 Past papers, mark schemes and examiner reports are © AQA and are included for study use.
+
+## Original question bank (branch `original-bank`)
+
+- `data/original_questions.json` (4,411 original AQA-style GCSE Maths 8300 questions) and `data/original_papers.json` (135 mock papers, Sets 1–25 Foundation + Higher, 80 marks each). Question crops in `data/original/qimg/`, question papers and mark schemes in `data/original/pdfs/`.
+- Every question has a hint, a worked solution, an AQA-style mark scheme (M/A/B marks) and tips. Generated and verified by the generator in the desktop repo (`originals/`), not copied from AQA.
+- New **✨ Original mock papers** screen (practise by topic / by paper / all papers); topic search has **Source** (All / Original only / AQA only) and **Grade** filters.
+- `data/edition.json`: `{"edition": "full"}` = AQA past papers + originals; `{"edition": "student"}` = originals only (AQA JSON, PDFs and images are never fetched; tutor-only screens hidden). The access lock and AI lock work the same in both.
+- Tests: `node test/originals-test.js` (both editions), plus the existing `lock-test.js` and `web-test.js`.

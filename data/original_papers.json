@@ -1,0 +1,3248 @@
+{
+"subject": "maths",
+"board": "AQA",
+"spec_code": "8300",
+"created": 2026,
+"papers": [
+{
+"id": "orig-s01-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s01-1F-QP.pdf",
+"MS": "original/pdfs/orig-s01-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 38,
+"total_marks": 80,
+"label": "Original Mock Set 1 · Paper 1F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s01-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s01-2F-QP.pdf",
+"MS": "original/pdfs/orig-s01-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 35,
+"total_marks": 80,
+"label": "Original Mock Set 1 · Paper 2F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s01-3F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "3",
+"tier": "Foundation",
+"component": "Original 3F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s01-3F-QP.pdf",
+"MS": "original/pdfs/orig-s01-3F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 33,
+"total_marks": 80,
+"label": "Original Mock Set 1 · Paper 3F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s02-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s02-1F-QP.pdf",
+"MS": "original/pdfs/orig-s02-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 38,
+"total_marks": 80,
+"label": "Original Mock Set 2 · Paper 1F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s02-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s02-2F-QP.pdf",
+"MS": "original/pdfs/orig-s02-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 33,
+"total_marks": 80,
+"label": "Original Mock Set 2 · Paper 2F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s02-3F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "3",
+"tier": "Foundation",
+"component": "Original 3F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s02-3F-QP.pdf",
+"MS": "original/pdfs/orig-s02-3F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 35,
+"total_marks": 80,
+"label": "Original Mock Set 2 · Paper 3F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s03-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 3,
+"year": 2026,
+"series": "Original Mock Set 3",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s03-1F-QP.pdf",
+"MS": "original/pdfs/orig-s03-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 39,
+"total_marks": 80,
+"label": "Original Mock Set 3 · Paper 1F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s03-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 3,
+"year": 2026,
+"series": "Original Mock Set 3",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s03-2F-QP.pdf",
+"MS": "original/pdfs/orig-s03-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 35,
+"total_marks": 80,
+"label": "Original Mock Set 3 · Paper 2F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s03-3F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 3,
+"year": 2026,
+"series": "Original Mock Set 3",
+"paper": "3",
+"tier": "Foundation",
+"component": "Original 3F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s03-3F-QP.pdf",
+"MS": "original/pdfs/orig-s03-3F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 3 · Paper 3F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s04-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 4,
+"year": 2026,
+"series": "Original Mock Set 4",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s04-1F-QP.pdf",
+"MS": "original/pdfs/orig-s04-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 38,
+"total_marks": 80,
+"label": "Original Mock Set 4 · Paper 1F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s04-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 4,
+"year": 2026,
+"series": "Original Mock Set 4",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s04-2F-QP.pdf",
+"MS": "original/pdfs/orig-s04-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 4 · Paper 2F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s04-3F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 4,
+"year": 2026,
+"series": "Original Mock Set 4",
+"paper": "3",
+"tier": "Foundation",
+"component": "Original 3F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s04-3F-QP.pdf",
+"MS": "original/pdfs/orig-s04-3F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 33,
+"total_marks": 80,
+"label": "Original Mock Set 4 · Paper 3F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s05-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 5,
+"year": 2026,
+"series": "Original Mock Set 5",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s05-1F-QP.pdf",
+"MS": "original/pdfs/orig-s05-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 37,
+"total_marks": 80,
+"label": "Original Mock Set 5 · Paper 1F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s05-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 5,
+"year": 2026,
+"series": "Original Mock Set 5",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s05-2F-QP.pdf",
+"MS": "original/pdfs/orig-s05-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 5 · Paper 2F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s05-3F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 5,
+"year": 2026,
+"series": "Original Mock Set 5",
+"paper": "3",
+"tier": "Foundation",
+"component": "Original 3F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s05-3F-QP.pdf",
+"MS": "original/pdfs/orig-s05-3F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 33,
+"total_marks": 80,
+"label": "Original Mock Set 5 · Paper 3F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s06-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 6,
+"year": 2026,
+"series": "Original Mock Set 6",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s06-1F-QP.pdf",
+"MS": "original/pdfs/orig-s06-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 37,
+"total_marks": 80,
+"label": "Original Mock Set 6 · Paper 1F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s06-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 6,
+"year": 2026,
+"series": "Original Mock Set 6",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s06-2F-QP.pdf",
+"MS": "original/pdfs/orig-s06-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 33,
+"total_marks": 80,
+"label": "Original Mock Set 6 · Paper 2F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s06-3F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 6,
+"year": 2026,
+"series": "Original Mock Set 6",
+"paper": "3",
+"tier": "Foundation",
+"component": "Original 3F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s06-3F-QP.pdf",
+"MS": "original/pdfs/orig-s06-3F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 6 · Paper 3F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s07-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 7,
+"year": 2026,
+"series": "Original Mock Set 7",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s07-1F-QP.pdf",
+"MS": "original/pdfs/orig-s07-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 37,
+"total_marks": 80,
+"label": "Original Mock Set 7 · Paper 1F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s07-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 7,
+"year": 2026,
+"series": "Original Mock Set 7",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s07-2F-QP.pdf",
+"MS": "original/pdfs/orig-s07-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 33,
+"total_marks": 80,
+"label": "Original Mock Set 7 · Paper 2F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s07-3F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 7,
+"year": 2026,
+"series": "Original Mock Set 7",
+"paper": "3",
+"tier": "Foundation",
+"component": "Original 3F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s07-3F-QP.pdf",
+"MS": "original/pdfs/orig-s07-3F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 33,
+"total_marks": 80,
+"label": "Original Mock Set 7 · Paper 3F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s08-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 8,
+"year": 2026,
+"series": "Original Mock Set 8",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s08-1F-QP.pdf",
+"MS": "original/pdfs/orig-s08-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 39,
+"total_marks": 80,
+"label": "Original Mock Set 8 · Paper 1F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s08-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 8,
+"year": 2026,
+"series": "Original Mock Set 8",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s08-2F-QP.pdf",
+"MS": "original/pdfs/orig-s08-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 8 · Paper 2F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s08-3F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 8,
+"year": 2026,
+"series": "Original Mock Set 8",
+"paper": "3",
+"tier": "Foundation",
+"component": "Original 3F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s08-3F-QP.pdf",
+"MS": "original/pdfs/orig-s08-3F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 8 · Paper 3F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s09-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 9,
+"year": 2026,
+"series": "Original Mock Set 9",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s09-1F-QP.pdf",
+"MS": "original/pdfs/orig-s09-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 37,
+"total_marks": 80,
+"label": "Original Mock Set 9 · Paper 1F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s09-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 9,
+"year": 2026,
+"series": "Original Mock Set 9",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s09-2F-QP.pdf",
+"MS": "original/pdfs/orig-s09-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 9 · Paper 2F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s09-3F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 9,
+"year": 2026,
+"series": "Original Mock Set 9",
+"paper": "3",
+"tier": "Foundation",
+"component": "Original 3F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s09-3F-QP.pdf",
+"MS": "original/pdfs/orig-s09-3F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 9 · Paper 3F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s10-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 10,
+"year": 2026,
+"series": "Original Mock Set 10",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s10-1F-QP.pdf",
+"MS": "original/pdfs/orig-s10-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 37,
+"total_marks": 80,
+"label": "Original Mock Set 10 · Paper 1F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s10-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 10,
+"year": 2026,
+"series": "Original Mock Set 10",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s10-2F-QP.pdf",
+"MS": "original/pdfs/orig-s10-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 33,
+"total_marks": 80,
+"label": "Original Mock Set 10 · Paper 2F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s10-3F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 10,
+"year": 2026,
+"series": "Original Mock Set 10",
+"paper": "3",
+"tier": "Foundation",
+"component": "Original 3F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s10-3F-QP.pdf",
+"MS": "original/pdfs/orig-s10-3F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 35,
+"total_marks": 80,
+"label": "Original Mock Set 10 · Paper 3F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s11-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 11,
+"year": 2026,
+"series": "Original Mock Set 11",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s11-1F-QP.pdf",
+"MS": "original/pdfs/orig-s11-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 37,
+"total_marks": 80,
+"label": "Original Mock Set 11 · Paper 1F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s11-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 11,
+"year": 2026,
+"series": "Original Mock Set 11",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s11-2F-QP.pdf",
+"MS": "original/pdfs/orig-s11-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 35,
+"total_marks": 80,
+"label": "Original Mock Set 11 · Paper 2F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s11-3F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 11,
+"year": 2026,
+"series": "Original Mock Set 11",
+"paper": "3",
+"tier": "Foundation",
+"component": "Original 3F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s11-3F-QP.pdf",
+"MS": "original/pdfs/orig-s11-3F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 11 · Paper 3F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s12-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 12,
+"year": 2026,
+"series": "Original Mock Set 12",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s12-1F-QP.pdf",
+"MS": "original/pdfs/orig-s12-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 38,
+"total_marks": 80,
+"label": "Original Mock Set 12 · Paper 1F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s12-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 12,
+"year": 2026,
+"series": "Original Mock Set 12",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s12-2F-QP.pdf",
+"MS": "original/pdfs/orig-s12-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 12 · Paper 2F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s12-3F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 12,
+"year": 2026,
+"series": "Original Mock Set 12",
+"paper": "3",
+"tier": "Foundation",
+"component": "Original 3F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s12-3F-QP.pdf",
+"MS": "original/pdfs/orig-s12-3F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 35,
+"total_marks": 80,
+"label": "Original Mock Set 12 · Paper 3F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s13-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 13,
+"year": 2026,
+"series": "Original Mock Set 13",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s13-1F-QP.pdf",
+"MS": "original/pdfs/orig-s13-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 37,
+"total_marks": 80,
+"label": "Original Mock Set 13 · Paper 1F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s13-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 13,
+"year": 2026,
+"series": "Original Mock Set 13",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s13-2F-QP.pdf",
+"MS": "original/pdfs/orig-s13-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 13 · Paper 2F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s13-3F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 13,
+"year": 2026,
+"series": "Original Mock Set 13",
+"paper": "3",
+"tier": "Foundation",
+"component": "Original 3F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s13-3F-QP.pdf",
+"MS": "original/pdfs/orig-s13-3F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 33,
+"total_marks": 80,
+"label": "Original Mock Set 13 · Paper 3F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s14-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 14,
+"year": 2026,
+"series": "Original Mock Set 14",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s14-1F-QP.pdf",
+"MS": "original/pdfs/orig-s14-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 38,
+"total_marks": 80,
+"label": "Original Mock Set 14 · Paper 1F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s14-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 14,
+"year": 2026,
+"series": "Original Mock Set 14",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s14-2F-QP.pdf",
+"MS": "original/pdfs/orig-s14-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 33,
+"total_marks": 80,
+"label": "Original Mock Set 14 · Paper 2F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s14-3F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 14,
+"year": 2026,
+"series": "Original Mock Set 14",
+"paper": "3",
+"tier": "Foundation",
+"component": "Original 3F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s14-3F-QP.pdf",
+"MS": "original/pdfs/orig-s14-3F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 14 · Paper 3F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s15-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 15,
+"year": 2026,
+"series": "Original Mock Set 15",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s15-1F-QP.pdf",
+"MS": "original/pdfs/orig-s15-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 38,
+"total_marks": 80,
+"label": "Original Mock Set 15 · Paper 1F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s15-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 15,
+"year": 2026,
+"series": "Original Mock Set 15",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s15-2F-QP.pdf",
+"MS": "original/pdfs/orig-s15-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 35,
+"total_marks": 80,
+"label": "Original Mock Set 15 · Paper 2F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s15-3F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 15,
+"year": 2026,
+"series": "Original Mock Set 15",
+"paper": "3",
+"tier": "Foundation",
+"component": "Original 3F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s15-3F-QP.pdf",
+"MS": "original/pdfs/orig-s15-3F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 15 · Paper 3F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s16-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 16,
+"year": 2026,
+"series": "Original Mock Set 16",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s16-1F-QP.pdf",
+"MS": "original/pdfs/orig-s16-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 37,
+"total_marks": 80,
+"label": "Original Mock Set 16 · Paper 1F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s16-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 16,
+"year": 2026,
+"series": "Original Mock Set 16",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s16-2F-QP.pdf",
+"MS": "original/pdfs/orig-s16-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 16 · Paper 2F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s16-3F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 16,
+"year": 2026,
+"series": "Original Mock Set 16",
+"paper": "3",
+"tier": "Foundation",
+"component": "Original 3F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s16-3F-QP.pdf",
+"MS": "original/pdfs/orig-s16-3F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 33,
+"total_marks": 80,
+"label": "Original Mock Set 16 · Paper 3F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s17-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 17,
+"year": 2026,
+"series": "Original Mock Set 17",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s17-1F-QP.pdf",
+"MS": "original/pdfs/orig-s17-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 39,
+"total_marks": 80,
+"label": "Original Mock Set 17 · Paper 1F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s17-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 17,
+"year": 2026,
+"series": "Original Mock Set 17",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s17-2F-QP.pdf",
+"MS": "original/pdfs/orig-s17-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 35,
+"total_marks": 80,
+"label": "Original Mock Set 17 · Paper 2F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s17-3F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 17,
+"year": 2026,
+"series": "Original Mock Set 17",
+"paper": "3",
+"tier": "Foundation",
+"component": "Original 3F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s17-3F-QP.pdf",
+"MS": "original/pdfs/orig-s17-3F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 17 · Paper 3F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s18-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 18,
+"year": 2026,
+"series": "Original Mock Set 18",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s18-1F-QP.pdf",
+"MS": "original/pdfs/orig-s18-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 38,
+"total_marks": 80,
+"label": "Original Mock Set 18 · Paper 1F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s18-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 18,
+"year": 2026,
+"series": "Original Mock Set 18",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s18-2F-QP.pdf",
+"MS": "original/pdfs/orig-s18-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 35,
+"total_marks": 80,
+"label": "Original Mock Set 18 · Paper 2F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s18-3F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 18,
+"year": 2026,
+"series": "Original Mock Set 18",
+"paper": "3",
+"tier": "Foundation",
+"component": "Original 3F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s18-3F-QP.pdf",
+"MS": "original/pdfs/orig-s18-3F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 18 · Paper 3F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s19-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 19,
+"year": 2026,
+"series": "Original Mock Set 19",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s19-1F-QP.pdf",
+"MS": "original/pdfs/orig-s19-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 37,
+"total_marks": 80,
+"label": "Original Mock Set 19 · Paper 1F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s19-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 19,
+"year": 2026,
+"series": "Original Mock Set 19",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s19-2F-QP.pdf",
+"MS": "original/pdfs/orig-s19-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 33,
+"total_marks": 80,
+"label": "Original Mock Set 19 · Paper 2F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s19-3F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 19,
+"year": 2026,
+"series": "Original Mock Set 19",
+"paper": "3",
+"tier": "Foundation",
+"component": "Original 3F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s19-3F-QP.pdf",
+"MS": "original/pdfs/orig-s19-3F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 33,
+"total_marks": 80,
+"label": "Original Mock Set 19 · Paper 3F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s20-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 20,
+"year": 2026,
+"series": "Original Mock Set 20",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s20-1F-QP.pdf",
+"MS": "original/pdfs/orig-s20-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 37,
+"total_marks": 80,
+"label": "Original Mock Set 20 · Paper 1F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s20-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 20,
+"year": 2026,
+"series": "Original Mock Set 20",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s20-2F-QP.pdf",
+"MS": "original/pdfs/orig-s20-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 20 · Paper 2F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s20-3F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 20,
+"year": 2026,
+"series": "Original Mock Set 20",
+"paper": "3",
+"tier": "Foundation",
+"component": "Original 3F",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s20-3F-QP.pdf",
+"MS": "original/pdfs/orig-s20-3F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 20 · Paper 3F (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s01-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s01-1H-QP.pdf",
+"MS": "original/pdfs/orig-s01-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 1 · Paper 1H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s01-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s01-2H-QP.pdf",
+"MS": "original/pdfs/orig-s01-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 1 · Paper 2H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s01-3H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "3",
+"tier": "Higher",
+"component": "Original 3H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s01-3H-QP.pdf",
+"MS": "original/pdfs/orig-s01-3H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 1 · Paper 3H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s02-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s02-1H-QP.pdf",
+"MS": "original/pdfs/orig-s02-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 33,
+"total_marks": 80,
+"label": "Original Mock Set 2 · Paper 1H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s02-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s02-2H-QP.pdf",
+"MS": "original/pdfs/orig-s02-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 2 · Paper 2H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s02-3H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "3",
+"tier": "Higher",
+"component": "Original 3H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s02-3H-QP.pdf",
+"MS": "original/pdfs/orig-s02-3H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 2 · Paper 3H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s03-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 3,
+"year": 2026,
+"series": "Original Mock Set 3",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s03-1H-QP.pdf",
+"MS": "original/pdfs/orig-s03-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 33,
+"total_marks": 80,
+"label": "Original Mock Set 3 · Paper 1H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s03-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 3,
+"year": 2026,
+"series": "Original Mock Set 3",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s03-2H-QP.pdf",
+"MS": "original/pdfs/orig-s03-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 30,
+"total_marks": 80,
+"label": "Original Mock Set 3 · Paper 2H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s03-3H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 3,
+"year": 2026,
+"series": "Original Mock Set 3",
+"paper": "3",
+"tier": "Higher",
+"component": "Original 3H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s03-3H-QP.pdf",
+"MS": "original/pdfs/orig-s03-3H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 3 · Paper 3H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s04-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 4,
+"year": 2026,
+"series": "Original Mock Set 4",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s04-1H-QP.pdf",
+"MS": "original/pdfs/orig-s04-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 35,
+"total_marks": 80,
+"label": "Original Mock Set 4 · Paper 1H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s04-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 4,
+"year": 2026,
+"series": "Original Mock Set 4",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s04-2H-QP.pdf",
+"MS": "original/pdfs/orig-s04-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 4 · Paper 2H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s04-3H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 4,
+"year": 2026,
+"series": "Original Mock Set 4",
+"paper": "3",
+"tier": "Higher",
+"component": "Original 3H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s04-3H-QP.pdf",
+"MS": "original/pdfs/orig-s04-3H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 28,
+"total_marks": 80,
+"label": "Original Mock Set 4 · Paper 3H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s05-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 5,
+"year": 2026,
+"series": "Original Mock Set 5",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s05-1H-QP.pdf",
+"MS": "original/pdfs/orig-s05-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 5 · Paper 1H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s05-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 5,
+"year": 2026,
+"series": "Original Mock Set 5",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s05-2H-QP.pdf",
+"MS": "original/pdfs/orig-s05-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 5 · Paper 2H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s05-3H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 5,
+"year": 2026,
+"series": "Original Mock Set 5",
+"paper": "3",
+"tier": "Higher",
+"component": "Original 3H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s05-3H-QP.pdf",
+"MS": "original/pdfs/orig-s05-3H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 28,
+"total_marks": 80,
+"label": "Original Mock Set 5 · Paper 3H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s06-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 6,
+"year": 2026,
+"series": "Original Mock Set 6",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s06-1H-QP.pdf",
+"MS": "original/pdfs/orig-s06-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 6 · Paper 1H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s06-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 6,
+"year": 2026,
+"series": "Original Mock Set 6",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s06-2H-QP.pdf",
+"MS": "original/pdfs/orig-s06-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 6 · Paper 2H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s06-3H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 6,
+"year": 2026,
+"series": "Original Mock Set 6",
+"paper": "3",
+"tier": "Higher",
+"component": "Original 3H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s06-3H-QP.pdf",
+"MS": "original/pdfs/orig-s06-3H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 6 · Paper 3H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s07-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 7,
+"year": 2026,
+"series": "Original Mock Set 7",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s07-1H-QP.pdf",
+"MS": "original/pdfs/orig-s07-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 7 · Paper 1H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s07-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 7,
+"year": 2026,
+"series": "Original Mock Set 7",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s07-2H-QP.pdf",
+"MS": "original/pdfs/orig-s07-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 7 · Paper 2H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s07-3H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 7,
+"year": 2026,
+"series": "Original Mock Set 7",
+"paper": "3",
+"tier": "Higher",
+"component": "Original 3H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s07-3H-QP.pdf",
+"MS": "original/pdfs/orig-s07-3H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 7 · Paper 3H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s08-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 8,
+"year": 2026,
+"series": "Original Mock Set 8",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s08-1H-QP.pdf",
+"MS": "original/pdfs/orig-s08-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 33,
+"total_marks": 80,
+"label": "Original Mock Set 8 · Paper 1H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s08-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 8,
+"year": 2026,
+"series": "Original Mock Set 8",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s08-2H-QP.pdf",
+"MS": "original/pdfs/orig-s08-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 8 · Paper 2H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s08-3H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 8,
+"year": 2026,
+"series": "Original Mock Set 8",
+"paper": "3",
+"tier": "Higher",
+"component": "Original 3H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s08-3H-QP.pdf",
+"MS": "original/pdfs/orig-s08-3H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 8 · Paper 3H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s09-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 9,
+"year": 2026,
+"series": "Original Mock Set 9",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s09-1H-QP.pdf",
+"MS": "original/pdfs/orig-s09-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 9 · Paper 1H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s09-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 9,
+"year": 2026,
+"series": "Original Mock Set 9",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s09-2H-QP.pdf",
+"MS": "original/pdfs/orig-s09-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 9 · Paper 2H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s09-3H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 9,
+"year": 2026,
+"series": "Original Mock Set 9",
+"paper": "3",
+"tier": "Higher",
+"component": "Original 3H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s09-3H-QP.pdf",
+"MS": "original/pdfs/orig-s09-3H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 28,
+"total_marks": 80,
+"label": "Original Mock Set 9 · Paper 3H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s10-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 10,
+"year": 2026,
+"series": "Original Mock Set 10",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s10-1H-QP.pdf",
+"MS": "original/pdfs/orig-s10-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 35,
+"total_marks": 80,
+"label": "Original Mock Set 10 · Paper 1H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s10-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 10,
+"year": 2026,
+"series": "Original Mock Set 10",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s10-2H-QP.pdf",
+"MS": "original/pdfs/orig-s10-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 28,
+"total_marks": 80,
+"label": "Original Mock Set 10 · Paper 2H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s10-3H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 10,
+"year": 2026,
+"series": "Original Mock Set 10",
+"paper": "3",
+"tier": "Higher",
+"component": "Original 3H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s10-3H-QP.pdf",
+"MS": "original/pdfs/orig-s10-3H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 10 · Paper 3H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s11-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 11,
+"year": 2026,
+"series": "Original Mock Set 11",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s11-1H-QP.pdf",
+"MS": "original/pdfs/orig-s11-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 35,
+"total_marks": 80,
+"label": "Original Mock Set 11 · Paper 1H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s11-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 11,
+"year": 2026,
+"series": "Original Mock Set 11",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s11-2H-QP.pdf",
+"MS": "original/pdfs/orig-s11-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 11 · Paper 2H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s11-3H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 11,
+"year": 2026,
+"series": "Original Mock Set 11",
+"paper": "3",
+"tier": "Higher",
+"component": "Original 3H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s11-3H-QP.pdf",
+"MS": "original/pdfs/orig-s11-3H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 11 · Paper 3H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s12-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 12,
+"year": 2026,
+"series": "Original Mock Set 12",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s12-1H-QP.pdf",
+"MS": "original/pdfs/orig-s12-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 35,
+"total_marks": 80,
+"label": "Original Mock Set 12 · Paper 1H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s12-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 12,
+"year": 2026,
+"series": "Original Mock Set 12",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s12-2H-QP.pdf",
+"MS": "original/pdfs/orig-s12-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 12 · Paper 2H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s12-3H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 12,
+"year": 2026,
+"series": "Original Mock Set 12",
+"paper": "3",
+"tier": "Higher",
+"component": "Original 3H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s12-3H-QP.pdf",
+"MS": "original/pdfs/orig-s12-3H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 12 · Paper 3H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s13-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 13,
+"year": 2026,
+"series": "Original Mock Set 13",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s13-1H-QP.pdf",
+"MS": "original/pdfs/orig-s13-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 13 · Paper 1H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s13-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 13,
+"year": 2026,
+"series": "Original Mock Set 13",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s13-2H-QP.pdf",
+"MS": "original/pdfs/orig-s13-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 30,
+"total_marks": 80,
+"label": "Original Mock Set 13 · Paper 2H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s13-3H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 13,
+"year": 2026,
+"series": "Original Mock Set 13",
+"paper": "3",
+"tier": "Higher",
+"component": "Original 3H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s13-3H-QP.pdf",
+"MS": "original/pdfs/orig-s13-3H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 13 · Paper 3H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s14-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 14,
+"year": 2026,
+"series": "Original Mock Set 14",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s14-1H-QP.pdf",
+"MS": "original/pdfs/orig-s14-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 14 · Paper 1H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s14-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 14,
+"year": 2026,
+"series": "Original Mock Set 14",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s14-2H-QP.pdf",
+"MS": "original/pdfs/orig-s14-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 14 · Paper 2H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s14-3H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 14,
+"year": 2026,
+"series": "Original Mock Set 14",
+"paper": "3",
+"tier": "Higher",
+"component": "Original 3H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s14-3H-QP.pdf",
+"MS": "original/pdfs/orig-s14-3H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 14 · Paper 3H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s15-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 15,
+"year": 2026,
+"series": "Original Mock Set 15",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s15-1H-QP.pdf",
+"MS": "original/pdfs/orig-s15-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 15 · Paper 1H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s15-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 15,
+"year": 2026,
+"series": "Original Mock Set 15",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s15-2H-QP.pdf",
+"MS": "original/pdfs/orig-s15-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 15 · Paper 2H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s15-3H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 15,
+"year": 2026,
+"series": "Original Mock Set 15",
+"paper": "3",
+"tier": "Higher",
+"component": "Original 3H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s15-3H-QP.pdf",
+"MS": "original/pdfs/orig-s15-3H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 15 · Paper 3H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s16-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 16,
+"year": 2026,
+"series": "Original Mock Set 16",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s16-1H-QP.pdf",
+"MS": "original/pdfs/orig-s16-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 16 · Paper 1H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s16-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 16,
+"year": 2026,
+"series": "Original Mock Set 16",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s16-2H-QP.pdf",
+"MS": "original/pdfs/orig-s16-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 16 · Paper 2H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s16-3H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 16,
+"year": 2026,
+"series": "Original Mock Set 16",
+"paper": "3",
+"tier": "Higher",
+"component": "Original 3H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s16-3H-QP.pdf",
+"MS": "original/pdfs/orig-s16-3H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 16 · Paper 3H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s17-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 17,
+"year": 2026,
+"series": "Original Mock Set 17",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s17-1H-QP.pdf",
+"MS": "original/pdfs/orig-s17-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 17 · Paper 1H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s17-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 17,
+"year": 2026,
+"series": "Original Mock Set 17",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s17-2H-QP.pdf",
+"MS": "original/pdfs/orig-s17-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 28,
+"total_marks": 80,
+"label": "Original Mock Set 17 · Paper 2H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s17-3H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 17,
+"year": 2026,
+"series": "Original Mock Set 17",
+"paper": "3",
+"tier": "Higher",
+"component": "Original 3H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s17-3H-QP.pdf",
+"MS": "original/pdfs/orig-s17-3H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 17 · Paper 3H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s18-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 18,
+"year": 2026,
+"series": "Original Mock Set 18",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s18-1H-QP.pdf",
+"MS": "original/pdfs/orig-s18-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 35,
+"total_marks": 80,
+"label": "Original Mock Set 18 · Paper 1H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s18-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 18,
+"year": 2026,
+"series": "Original Mock Set 18",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s18-2H-QP.pdf",
+"MS": "original/pdfs/orig-s18-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 18 · Paper 2H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s18-3H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 18,
+"year": 2026,
+"series": "Original Mock Set 18",
+"paper": "3",
+"tier": "Higher",
+"component": "Original 3H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s18-3H-QP.pdf",
+"MS": "original/pdfs/orig-s18-3H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 18 · Paper 3H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s19-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 19,
+"year": 2026,
+"series": "Original Mock Set 19",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s19-1H-QP.pdf",
+"MS": "original/pdfs/orig-s19-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 34,
+"total_marks": 80,
+"label": "Original Mock Set 19 · Paper 1H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s19-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 19,
+"year": 2026,
+"series": "Original Mock Set 19",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s19-2H-QP.pdf",
+"MS": "original/pdfs/orig-s19-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 19 · Paper 2H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s19-3H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 19,
+"year": 2026,
+"series": "Original Mock Set 19",
+"paper": "3",
+"tier": "Higher",
+"component": "Original 3H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s19-3H-QP.pdf",
+"MS": "original/pdfs/orig-s19-3H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 19 · Paper 3H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s20-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 20,
+"year": 2026,
+"series": "Original Mock Set 20",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s20-1H-QP.pdf",
+"MS": "original/pdfs/orig-s20-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 33,
+"total_marks": 80,
+"label": "Original Mock Set 20 · Paper 1H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s20-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 20,
+"year": 2026,
+"series": "Original Mock Set 20",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s20-2H-QP.pdf",
+"MS": "original/pdfs/orig-s20-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 20 · Paper 2H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s20-3H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 20,
+"year": 2026,
+"series": "Original Mock Set 20",
+"paper": "3",
+"tier": "Higher",
+"component": "Original 3H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s20-3H-QP.pdf",
+"MS": "original/pdfs/orig-s20-3H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 20 · Paper 3H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s21-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 21,
+"year": 2026,
+"series": "Original Mock Set 21",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s21-1H-QP.pdf",
+"MS": "original/pdfs/orig-s21-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 33,
+"total_marks": 80,
+"label": "Original Mock Set 21 · Paper 1H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s21-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 21,
+"year": 2026,
+"series": "Original Mock Set 21",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s21-2H-QP.pdf",
+"MS": "original/pdfs/orig-s21-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 21 · Paper 2H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s21-3H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 21,
+"year": 2026,
+"series": "Original Mock Set 21",
+"paper": "3",
+"tier": "Higher",
+"component": "Original 3H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s21-3H-QP.pdf",
+"MS": "original/pdfs/orig-s21-3H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 21 · Paper 3H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s22-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 22,
+"year": 2026,
+"series": "Original Mock Set 22",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s22-1H-QP.pdf",
+"MS": "original/pdfs/orig-s22-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 35,
+"total_marks": 80,
+"label": "Original Mock Set 22 · Paper 1H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s22-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 22,
+"year": 2026,
+"series": "Original Mock Set 22",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s22-2H-QP.pdf",
+"MS": "original/pdfs/orig-s22-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 22 · Paper 2H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s22-3H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 22,
+"year": 2026,
+"series": "Original Mock Set 22",
+"paper": "3",
+"tier": "Higher",
+"component": "Original 3H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s22-3H-QP.pdf",
+"MS": "original/pdfs/orig-s22-3H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 22 · Paper 3H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s23-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 23,
+"year": 2026,
+"series": "Original Mock Set 23",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s23-1H-QP.pdf",
+"MS": "original/pdfs/orig-s23-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 35,
+"total_marks": 80,
+"label": "Original Mock Set 23 · Paper 1H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s23-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 23,
+"year": 2026,
+"series": "Original Mock Set 23",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s23-2H-QP.pdf",
+"MS": "original/pdfs/orig-s23-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 23 · Paper 2H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s23-3H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 23,
+"year": 2026,
+"series": "Original Mock Set 23",
+"paper": "3",
+"tier": "Higher",
+"component": "Original 3H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s23-3H-QP.pdf",
+"MS": "original/pdfs/orig-s23-3H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 30,
+"total_marks": 80,
+"label": "Original Mock Set 23 · Paper 3H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s24-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 24,
+"year": 2026,
+"series": "Original Mock Set 24",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s24-1H-QP.pdf",
+"MS": "original/pdfs/orig-s24-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 35,
+"total_marks": 80,
+"label": "Original Mock Set 24 · Paper 1H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s24-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 24,
+"year": 2026,
+"series": "Original Mock Set 24",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s24-2H-QP.pdf",
+"MS": "original/pdfs/orig-s24-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 24 · Paper 2H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s24-3H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 24,
+"year": 2026,
+"series": "Original Mock Set 24",
+"paper": "3",
+"tier": "Higher",
+"component": "Original 3H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s24-3H-QP.pdf",
+"MS": "original/pdfs/orig-s24-3H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 24 · Paper 3H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s25-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 25,
+"year": 2026,
+"series": "Original Mock Set 25",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": false,
+"files": {
+"QP": "original/pdfs/orig-s25-1H-QP.pdf",
+"MS": "original/pdfs/orig-s25-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 35,
+"total_marks": 80,
+"label": "Original Mock Set 25 · Paper 1H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s25-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 25,
+"year": 2026,
+"series": "Original Mock Set 25",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s25-2H-QP.pdf",
+"MS": "original/pdfs/orig-s25-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 25 · Paper 2H (2026)",
+"subject": "maths"
+},
+{
+"id": "orig-s25-3H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 25,
+"year": 2026,
+"series": "Original Mock Set 25",
+"paper": "3",
+"tier": "Higher",
+"component": "Original 3H",
+"calculator": true,
+"files": {
+"QP": "original/pdfs/orig-s25-3H-QP.pdf",
+"MS": "original/pdfs/orig-s25-3H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 29,
+"total_marks": 80,
+"label": "Original Mock Set 25 · Paper 3H (2026)",
+"subject": "maths"
+}
+]
+}

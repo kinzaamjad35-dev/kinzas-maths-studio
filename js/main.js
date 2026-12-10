@@ -1,4 +1,4 @@
-const NAV = [["home", "🏠", "Home"], ["sep", "Teach"], ["papers", "📄", "Past paper questions"], ["explain", "🧠", "Explain a topic"], ["solve", "✅", "Solve a question"], ["practice", "✏️", "Practice questions"], ["notes", "🎬", "Notes → slides"], ["insights", "🔍", "Examiner reports"], ["tips", "💡", "Teaching tips"], ["sep", "Plan"], ["topicplan", "🗺️", "Plan one topic"], ["planner", "📅", "Plan the course"], ["calendar", "🗓️", "My timetable"], ["sep", "Tools"], ["calc", "🧮", "Calculator"], ["settings", "⚙️", "Settings"]];
+const NAV = [["home", "🏠", "Home"], ["sep", "Teach"], ["papers", "📄", "Past paper questions"], ["originals", "✨", "Original mock papers"], ["explain", "🧠", "Explain a topic"], ["solve", "✅", "Solve a question"], ["practice", "✏️", "Practice questions"], ["notes", "🎬", "Notes → slides"], ["insights", "🔍", "Examiner reports"], ["tips", "💡", "Teaching tips"], ["sep", "Plan"], ["topicplan", "🗺️", "Plan one topic"], ["planner", "📅", "Plan the course"], ["calendar", "🗓️", "My timetable"], ["sep", "Tools"], ["calc", "🧮", "Calculator"], ["settings", "⚙️", "Settings"]];
 function go(id) {
   S.screen = id;
   const m = $("#main");

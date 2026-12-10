@@ -27,12 +27,15 @@ SCREENS.home = (root) => {
 };
 function paperOk(p, f) {
   if (!p) return false;
+  if (f.source === "original" && !isOriginal(p)) return false;
+  if (f.source === "aqa" && isOriginal(p)) return false;
   if (f.tier !== "B" && p.tier[0] !== f.tier) return false;
   if (f.paper !== "any" && p.paper !== f.paper) return false;
   if (p.year < f.from || p.year > f.to) return false;
   return true;
 }
 function questionCard(q, opts = {}) {
+  if (isOriginal(q) && typeof originalCard === "function") return originalCard(q, opts);
   const p = S.paperById[q.paper];
   const card = h("div", { class: "card qcard" });
   const ex = h("div", { class: "examiner hidden" }, q.examiner || "No examiner comment saved for this question.");
@@ -77,7 +80,7 @@ function questionCard(q, opts = {}) {
   return card;
 }
 function imgSrc(f) {
-  return /^file:|^data:|^blob:/.test(f) ? f : "data/qimg/" + f;
+  return /^file:|^data:|^blob:/.test(f) ? f : /^original\//.test(f) ? "data/" + f : "data/qimg/" + f;
 }
 function updateWS() {
   const b = $("#ws-bar");
@@ -87,26 +90,30 @@ function updateWS() {
 }
 async function exportWorksheet() {
   if (!WS.items.length) return;
-  let body = '<p class="muted">Questions taken from AQA GCSE Mathematics 8300 past papers. © AQA. For private tutoring use.</p>';
+  const nO = WS.items.filter(isOriginal).length, nA = WS.items.length - nO;
+  let body = '<p class="muted">' + [nA ? "Questions marked with a paper series are taken from AQA GCSE Mathematics 8300 past papers. © AQA. For private tutoring use." : "", nO ? "Original Mock questions © Kinza's Maths Studio — independent practice material written in the style of AQA GCSE Mathematics (8300); not produced or endorsed by AQA." : ""].filter(Boolean).join(" ") + "</p>";
   WS.items.forEach((q, i) => {
     const p = S.paperById[q.paper];
     body += `<div style="break-inside:avoid;margin:14px 0"><h3>Q${i + 1}. <span class="muted small">(${esc(paperLabel(p))}, question ${q.n}, ${q.marks || "?"} marks)</span></h3>${(q.images || []).map((im) => `<img class="qimg" src="${imgSrc(im)}" style="max-width:100%">`).join("")}</div>`;
   });
-  body += '<div style="page-break-before:always"><h2>Answer references (mark schemes)</h2><table class="t"><tr><th>#</th><th>Paper</th><th>Question</th><th>Mark scheme page</th></tr>' + WS.items.map((q, i) => `<tr><td>${i + 1}</td><td>${esc(paperLabel(S.paperById[q.paper]))}</td><td>${q.n}</td><td>${q.ms_page || "-"}</td></tr>`).join("") + "</table></div>";
+  body += '<div style="page-break-before:always"><h2>Answer references (mark schemes)</h2><table class="t"><tr><th>#</th><th>Paper</th><th>Question</th><th>Mark scheme page</th><th>Answer (originals)</th></tr>' + WS.items.map((q, i) => `<tr><td>${i + 1}</td><td>${esc(paperLabel(S.paperById[q.paper]))}</td><td>${q.n}</td><td>${q.ms_page || "-"}</td><td>${isOriginal(q) ? esc(q.answer) : ""}</td></tr>`).join("") + "</table></div>";
   await exportHtmlPdf("Practice worksheet", body, "worksheet.pdf");
 }
 SCREENS.papers = (root) => {
-  const st = S.paperState = S.paperState || { q: "", tier: "B", paper: "any", from: 2018, to: 2026, extras: true };
-  root.append(h("h1", {}, "📄 Past paper questions"), h("p", { class: "sub" }, "Type a topic and press Search. You get every matching question from AQA past papers, sorted newest first, with the mark scheme and the examiner's comments."));
+  const student = S.edition === "student";
+  const st = S.paperState = S.paperState || { q: "", tier: "B", paper: "any", from: 2017, to: 2026, extras: true, source: student ? "original" : "all", band: "any" };
+  root.append(h("h1", {}, student ? "📄 Exam questions by topic" : "📄 Past paper questions"), h("p", { class: "sub" }, student ? "Type a topic and press Search. You get every matching original exam-style question, with a hint, a full worked solution and the mark scheme." : "Type a topic and press Search. You get every matching question from AQA past papers and the Original question bank, with mark schemes. Use “Source” to show only one of them."));
   const pick = unitPicker({ value: st.q });
   const tierS = h("select", {}, [["B", "Both tiers"], ["F", "Foundation"], ["H", "Higher"]].map(([v, l]) => h("option", { value: v, selected: st.tier === v }, l)));
   const paperS = h("select", {}, [["any", "Any paper"], ["1", "Paper 1 (non-calc)"], ["2", "Paper 2 (calc)"], ["3", "Paper 3 (calc)"]].map(([v, l]) => h("option", { value: v, selected: st.paper === v }, l)));
   const fromS = h("select", {}, [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026].map((y) => h("option", { value: y, selected: st.from === y }, y)));
   const toS = h("select", {}, [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026].map((y) => h("option", { value: y, selected: st.to === y }, y)));
   const extrasC = h("input", { type: "checkbox", checked: st.extras });
+  const sourceS = h("select", {}, [["all", "All questions"], ["original", "✨ Original bank only"], ["aqa", "AQA past papers only"]].map(([v, l]) => h("option", { value: v, selected: st.source === v }, l)));
+  const bandS = h("select", {}, [["any", "Any grade"], ["1–2", "Grades 1–2"], ["3", "Grade 3"], ["4–5", "Grades 4–5"], ["6–7", "Grades 6–7"], ["8–9", "Grades 8–9"]].map(([v, l]) => h("option", { value: v, selected: st.band === v }, l)));
   const out = h("div", {});
   const run = () => {
-    Object.assign(st, { q: pick.get(), tier: tierS.value, paper: paperS.value, from: +fromS.value, to: +toS.value, extras: extrasC.checked });
+    Object.assign(st, { q: pick.get(), tier: tierS.value, paper: paperS.value, from: +fromS.value, to: +toS.value, extras: extrasC.checked, source: student ? "original" : sourceS.value, band: bandS.value });
     out.innerHTML = "";
     if (!st.q) {
       out.append(h("div", { class: "muted" }, "Type a topic above, for example “circle theorems”, “quadratic graphs”, “ratio”, “A13” or “histograms”."));
@@ -127,17 +134,23 @@ SCREENS.papers = (root) => {
     for (const q of S.allQuestions) {
       const p = S.paperById[q.paper];
       if (!p) continue;
+      if (f.source === "original" && !isOriginal(q) || f.source === "aqa" && isOriginal(q)) continue;
+      if (f.band !== "any" && (!isOriginal(q) || q.grade_band !== f.band)) continue;
       const tagged = (q.units || []).some((u) => ids.has(u));
       const textHit = !tagged && (kw.length && kw.filter((r) => r.test(q.text)).length >= 2 || !units.length && words.length && words.every((w) => normQ(q.text).includes(w)));
       if (tagged && paperOk(p, f)) main.push(q);
       else if (f.extras && (tagged || textHit)) {
-        const pp = { ...f, tier: "B", from: 2017, to: 2026, paper: "any" };
+        const pp = { ...f, tier: "B", from: 2017, to: 2026, paper: "any", source: f.source };
         if (paperOk(p, pp)) extra.push({ q, why: tagged ? p.tier[0] !== f.tier && f.tier !== "B" ? p.tier === "Higher" ? "stretch: Higher tier" : "Foundation tier" : p.year < f.from || p.year > f.to ? "outside chosen years" : "other paper" : "related / mixed topic" });
       }
     }
+    // AQA: newest first. Originals: after AQA, ordered by mock set, paper, question number — never by a fake year
     const sorter = (a, b) => {
-      const pa = S.paperById[a.paper || a.q.paper], pb = S.paperById[b.paper || b.q.paper];
-      return pb.year - pa.year || (pb.series > pa.series ? 1 : -1) || (a.n || a.q.n) - (b.n || b.q.n);
+      const qa = a.q || a, qb = b.q || b, pa = S.paperById[qa.paper], pb = S.paperById[qb.paper];
+      const oa = isOriginal(pa), ob = isOriginal(pb);
+      if (oa !== ob) return oa ? 1 : -1;
+      if (oa) return pa.set - pb.set || pa.paper.localeCompare(pb.paper) || qa.n - qb.n;
+      return pb.year - pa.year || (pb.series > pa.series ? 1 : -1) || qa.n - qb.n;
     };
     main.sort(sorter);
     extra.sort(sorter);
@@ -186,7 +199,7 @@ SCREENS.papers = (root) => {
     "div",
     { class: "card" },
     h("div", { class: "row" }, field("Topic", pick.el), h("button", { class: "btn big", onclick: run }, "🔎 Search")),
-    h("div", { class: "row", style: { marginTop: "12px" } }, field("Tier", tierS), field("Paper", paperS), field("From year", fromS), field("To year", toS), h("label", { class: "row", style: { gap: "6px", alignItems: "center", paddingBottom: "10px" } }, extrasC, "Include extra practice (other tier / related topics)"))
+    h("div", { class: "row", style: { marginTop: "12px" } }, field("Tier", tierS), field("Paper", paperS), student ? null : field("Source", sourceS), field("Grade (originals)", bandS), student ? null : field("From year", fromS), student ? null : field("To year", toS), h("label", { class: "row", style: { gap: "6px", alignItems: "center", paddingBottom: "10px" } }, extrasC, "Include extra practice (other tier / related topics)"))
   ), out);
   const browseView = h("div", { class: "hidden" });
   tabs.append(
@@ -202,7 +215,7 @@ SCREENS.papers = (root) => {
       $$(".chip", tabs).forEach((c) => c.classList.remove("on"));
       e.target.classList.add("on");
       renderBrowse(browseView);
-    } }, "All papers & updates")
+    } }, student ? "All mock papers" : "All papers & updates")
   );
   root.append(
     tabs,
@@ -219,8 +232,14 @@ SCREENS.papers = (root) => {
 };
 function renderBrowse(root) {
   root.innerHTML = "";
+  if (typeof renderOriginalPapers === "function") {
+    const box = h("div", {});
+    renderOriginalPapers(box);
+    root.append(box);
+  }
+  if (S.edition === "student") return;
   const series = {};
-  for (const p of S.papers) {
+  for (const p of S.papers.filter((p) => !isOriginal(p))) {
     const k = p.year + " " + p.series;
     (series[k] = series[k] || []).push(p);
   }
@@ -372,7 +391,7 @@ async function checkNewPapers(status) {
     }
   }
   await api.saveExtra(extra);
-  S.allQuestions = S.data.questions.concat(extra.questions);
+  S.allQuestions = S.data.questions.concat(S.originalQuestions || [], extra.questions);
   status.innerHTML = "";
   status.append(h("div", { class: "okbox" }, `Downloaded ${r.downloaded.length} new files: ` + r.downloaded.map((x) => x.title).join("; ")));
 }
@@ -400,7 +419,7 @@ async function importPaperPdf(status) {
     }
   }
   await api.saveExtra(extra);
-  S.allQuestions = S.data.questions.concat(extra.questions);
+  S.allQuestions = S.data.questions.concat(S.originalQuestions || [], extra.questions);
   status.innerHTML = "";
   status.append(h("div", { class: "okbox" }, "Added " + files.length + " PDF(s). Their questions now appear in topic search."));
 }
@@ -430,7 +449,7 @@ SCREENS.insights = (root) => {
       const u = us[0];
       S.insightUnit = u.id;
       const rows = [];
-      for (const q of S.allQuestions) if ((q.units || []).includes(u.id) && (q.mistakes || []).length) rows.push(q);
+      for (const q of S.allQuestions) if (!isOriginal(q) && (q.units || []).includes(u.id) && (q.mistakes || []).length) rows.push(q);
       const snaps = S.data.papers.snapshots.filter((s) => (s.units || []).includes(u.id) && !rows.some((q) => q.paper === s.paper && q.n === s.n));
       const byY = {};
       rows.forEach((q) => {

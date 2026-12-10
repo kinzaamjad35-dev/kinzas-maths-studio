@@ -75,13 +75,17 @@ function initData(d) {
   S.units = d.spec.units;
   S.units.forEach((u) => S.unitById[u.id] = u);
   d.spec.spec.forEach((s) => S.specByRef[s.ref] = s);
-  S.allQuestions = d.questions.concat(d.extra.questions || []);
-  S.papers = d.papers.papers.concat(d.extra.papers || []);
+  S.edition = d.edition || "full";
+  const og = d.originals || { papers: [], questions: [] };
+  S.originalQuestions = og.questions;
+  S.originalPapers = og.papers;
+  S.allQuestions = d.questions.concat(og.questions, d.extra.questions || []);
+  S.papers = d.papers.papers.concat(og.papers, d.extra.papers || []);
   S.paperById = {};
   S.papers.forEach((p) => S.paperById[p.id] = p);
   const marks = {};
   let tot = { F: 0, H: 0 };
-  for (const q of d.questions) {
+  for (const q of d.questions.length ? d.questions : og.questions) {
     const p = S.paperById[q.paper];
     if (!p) continue;
     const t = p.tier[0];
@@ -252,19 +256,24 @@ ${refs}`;
 }
 function examinerMistakes(unitId, limit = 8) {
   const out = [];
-  for (const q of S.allQuestions) if ((q.units || []).includes(unitId) && q.mistakes && q.mistakes.length) {
+  // real AQA examiner-report comments only — originals carry our own tips, never presented as examiner comments
+  for (const q of S.allQuestions) if (!isOriginal(q) && (q.units || []).includes(unitId) && q.mistakes && q.mistakes.length) {
     const p = S.paperById[q.paper];
     out.push({ q, p, text: q.mistakes[0] });
   }
   out.sort((a, b) => (b.p ? b.p.year : 0) - (a.p ? a.p.year : 0));
   return out.slice(0, limit);
 }
+function isOriginal(x) {
+  return !!x && (x.source === "original" || x.origin === "original");
+}
 function paperLabel(p) {
   if (!p) return "";
+  if (isOriginal(p)) return p.label || `Original Mock Set ${p.set} · Paper ${p.paper}${p.tier[0]}`;
   return `${p.series} ${p.year}${p.unsat ? " (unsat)" : ""} · Paper ${p.paper}${p.tier[0]}`;
 }
 function imgSrc(f) {
-  return /^file:|^data:|^blob:/.test(f) ? f : "data/qimg/" + f;
+  return /^file:|^data:|^blob:/.test(f) ? f : /^original\//.test(f) ? "data/" + f : "data/qimg/" + f;
 }
 function ytCard(v) {
   return h(

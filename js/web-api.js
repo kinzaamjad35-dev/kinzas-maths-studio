@@ -232,9 +232,20 @@ const WEB = (() => {
         if (!r.ok) throw new Error("Could not load " + f);
         return r.json();
       };
-      const [spec, papers, questions, videos] = await Promise.all([get("spec.json"), get("papers.json"), get("questions.json"), get("videos.json")]);
-      const extra = await idbGet("extra") || { papers: [], questions: [] };
-      return { spec, papers, questions, videos, extra, dataDir: "", extraDir: "" };
+      const opt = async (f, dflt) => {
+        try {
+          const r = await fetch("data/" + f, { cache: "no-cache" });
+          return r.ok ? await r.json() : dflt;
+        } catch (e) {
+          return dflt;
+        }
+      };
+      // edition: "full" (AQA past papers + original bank) or "student" (original bank only; AQA files are never fetched)
+      const edition = (await opt("edition.json", {})).edition === "student" ? "student" : "full";
+      const student = edition === "student";
+      const [spec, papers, questions, videos, oq, op] = await Promise.all([get("spec.json"), student ? { papers: [], reports: [], snapshots: [] } : get("papers.json"), student ? [] : get("questions.json"), get("videos.json"), opt("original_questions.json", []), opt("original_papers.json", { papers: [] })]);
+      const extra = student ? { papers: [], questions: [] } : await idbGet("extra") || { papers: [], questions: [] };
+      return { spec, papers, questions, videos, extra, edition, originals: { questions: oq, papers: op.papers || [] }, dataDir: "", extraDir: "" };
     },
     async storeGet() {
       const st = await idbGet("store") || {};
@@ -271,7 +282,8 @@ const WEB = (() => {
         });
         return Promise.resolve({ ok: true });
       }
-      openTab("data/pdfs/" + encodeURIComponent(name) + hash);
+      if (/^original\/pdfs\/[\w.-]+\.pdf$/.test(name)) openTab("data/" + name + hash);
+      else openTab("data/pdfs/" + encodeURIComponent(name) + hash);
       return Promise.resolve({ ok: true });
     },
     async revealPdf(name) {
