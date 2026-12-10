@@ -137,7 +137,7 @@ const SETTING_KEYS = ['payment_instructions', 'group_discount_pct', 'free_per_to
 
 export default async function handler(req, res) {
   // demo only: pick up changes made by other instances (not needed for config/health)
-  if (!/^\/api\/(config|health|catalog)\b/.test(req.url)) try { await beforeRequest(); } catch (e) { console.error('[persist]', e.message); }
+  if (!/^\/api\/(config|health)\b/.test(req.url)) try { await beforeRequest(); } catch (e) { console.error('[persist]', e.message); }
   const end = res.end.bind(res);
   let flushed = false;
   // save demo changes before the response finishes (serverless instances may freeze right after)
