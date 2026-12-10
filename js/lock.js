@@ -1,0 +1,116 @@
+// Access lock for Kinza's Maths Studio.
+//  - APP codes unlock the whole app WITHOUT the AI tools.
+//  - FULL codes unlock the whole app AND the AI tools.
+// The salted code hashes live in ONE separate file, codes.json (managed with tools/codes.js).
+// Each device stores only the salted hash of the code it used (localStorage "nms.access").
+// On every load the stored hash is re-checked against codes.json (fetched network-first),
+// so a revoked code re-locks that device the next time the device is online.
+// There is no grandfathering: a device without a valid stored hash always sees the access screen.
+const Access = /* @__PURE__ */ (() => {
+  const LS = "nms.access";
+  const CACHE = "nms.codesCache";
+  const AI_LOCKED_MSG = "AI tools are part of the paid plan — ask your tutor for an unlock code.";
+  let level = null; // null = locked, "app" = app only, "full" = app + AI
+  let codes = null; // parsed codes.json
+  const enc = new TextEncoder();
+  async function sha(s) {
+    const buf = await crypto.subtle.digest("SHA-256", enc.encode(s));
+    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  function normalize(code) {
+    return String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  }
+  const lsGet = (k) => {
+    try {
+      return localStorage.getItem(k);
+    } catch (e) {
+      return null;
+    }
+  };
+  const lsSet = (k, v) => {
+    try {
+      if (v == null) localStorage.removeItem(k);
+      else localStorage.setItem(k, v);
+    } catch (e) {
+    }
+  };
+  function validList(j) {
+    return j && typeof j.salt === "string" && Array.isArray(j.codes);
+  }
+  // Network-first (bypassing the HTTP cache); falls back to the last good copy when offline.
+  async function loadCodes() {
+    try {
+      const r = await fetch("codes.json?t=" + Date.now(), { cache: "no-store" });
+      if (r.ok) {
+        const j = await r.json();
+        if (validList(j)) {
+          codes = j;
+          lsSet(CACHE, JSON.stringify(j));
+          return codes;
+        }
+      }
+    } catch (e) {
+    }
+    try {
+      const j = JSON.parse(lsGet(CACHE) || "null");
+      if (validList(j)) codes = j;
+    } catch (e) {
+    }
+    return codes;
+  }
+  // Active entry whose hash matches, or null.
+  function findActive(hash) {
+    if (!codes || !hash) return null;
+    return codes.codes.find((c) => c && c.hash === hash && c.status !== "revoked" && (c.type === "app" || c.type === "full")) || null;
+  }
+  async function hashOf(code) {
+    if (!codes) return null;
+    const n = normalize(code);
+    if (n.length < 6) return null;
+    return sha(codes.salt + "|code|" + n);
+  }
+  // Decide the level from the stored hash and the current codes list.
+  function evaluate() {
+    const saved = lsGet(LS);
+    const entry = findActive(saved);
+    level = entry ? entry.type : null;
+    return level;
+  }
+  async function init() {
+    lsSet("nms.aiUnlock", null); // old AI-only key (never released) grants nothing
+    await loadCodes();
+    return evaluate();
+  }
+  // Try a code. Returns "full", "app" or null. An APP code never downgrades a FULL device.
+  async function tryCode(code) {
+    await loadCodes();
+    const hsh = await hashOf(code);
+    const entry = findActive(hsh);
+    if (!entry) {
+      evaluate();
+      return null;
+    }
+    if (level === "full" && entry.type === "app") return "full";
+    lsSet(LS, entry.hash);
+    level = entry.type;
+    return level;
+  }
+  // Re-check the stored hash against the latest codes.json (e.g. when the tab becomes visible again).
+  async function recheck() {
+    const before = level;
+    await loadCodes();
+    evaluate();
+    return { before, after: level };
+  }
+  function lockDevice() {
+    lsSet(LS, null);
+    level = null;
+  }
+  const appUnlocked = () => level === "app" || level === "full";
+  const aiUnlocked = () => level === "full";
+  return { init, tryCode, recheck, lockDevice, appUnlocked, aiUnlocked, AI_LOCKED_MSG, get level() {
+    return level;
+  } };
+})();
+// Used by the AI layer.
+const AILock = { isUnlocked: () => Access.aiUnlocked(), LOCKED_MSG: Access.AI_LOCKED_MSG };

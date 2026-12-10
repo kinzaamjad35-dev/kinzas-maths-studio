@@ -1,7 +1,7 @@
 const AI = /* @__PURE__ */ (() => {
   const PROVIDERS = {
-    gemini: { label: "Google Gemini (free key)", models: ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"], fallback: "gemini-3.5-flash-lite", base: "https://generativelanguage.googleapis.com/v1beta" },
-    xai: { label: "xAI Grok (paid API key)", models: ["grok-4.7", "grok-4.3"], fallback: "grok-4.3", base: "https://api.x.ai/v1" }
+    gemini: { label: "Google Gemini", models: ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"], fallback: "gemini-3.5-flash-lite", base: "https://generativelanguage.googleapis.com/v1beta" },
+    xai: { label: "xAI Grok", models: ["grok-4.7", "grok-4.3"], fallback: "grok-4.3", base: "https://api.x.ai/v1" }
   };
   function err(code, message) {
     const e = new Error(message);
@@ -32,8 +32,8 @@ const AI = /* @__PURE__ */ (() => {
   function classify(status, json, text, provider) {
     const msg = json && json.error && (json.error.message || json.error) || text || "";
     const m = String(msg).slice(0, 300);
-    if (status === 429 || /RESOURCE_EXHAUSTED|rate limit|quota/i.test(m)) return err("RATE_LIMIT", "The free AI limit has been reached for the moment. Wait a minute and try again" + (provider === "gemini" ? " (free Gemini keys allow a limited number of requests per minute and per day)." : "."));
-    if (status === 400 && /api key|API_KEY/i.test(m) || status === 401 || status === 403) return err("BAD_KEY", "Your AI key was not accepted. Open Settings and paste the key again (it should be copied in full, with no spaces).");
+    if (status === 429 || /RESOURCE_EXHAUSTED|rate limit|quota/i.test(m)) return err("RATE_LIMIT", "The AI is busy or its usage limit has been reached for the moment. Wait a minute and try again.");
+    if (status === 400 && /api key|API_KEY/i.test(m) || status === 401 || status === 403) return err("BAD_KEY", "The AI key saved in Settings was not accepted. Check it in Settings.");
     if (status === 404) return err("BAD_MODEL", "That AI model is not available for your key. Open Settings and choose a different model.");
     if (status >= 500) return err("SERVER", "The AI service is having problems right now. Please try again in a few minutes.");
     return err("ERR", "The AI request failed (" + status + "): " + m);
@@ -88,11 +88,13 @@ const AI = /* @__PURE__ */ (() => {
     return text;
   }
   async function callAI(settings, req) {
+    // Paid-plan lock: never call the AI (and never use a saved key) on a device that has not been unlocked.
+    if (typeof AILock === "undefined" || !AILock.isUnlocked()) throw err("LOCKED", "AI tools are part of the paid plan — ask your tutor for an unlock code.");
     const provider = settings.provider || "gemini";
     const P = PROVIDERS[provider];
     if (!P) throw err("ERR", "Unknown AI provider");
     const key = provider === "gemini" ? settings.geminiKey : settings.xaiKey;
-    if (!key) throw err("NO_KEY", "No AI key yet. Open Settings (bottom of the left menu) and paste your free Gemini key.");
+    if (!key) throw err("NO_KEY", "No AI key is saved on this device yet. Add it in Settings.");
     let model = (provider === "gemini" ? settings.geminiModel : settings.xaiModel) || P.models[0];
     const fn = provider === "gemini" ? callGemini : callXai;
     let lastErr, usedFallback = false;

@@ -109,3 +109,18 @@ table.t{border-collapse:collapse;width:100%;font-size:14px} table.t th,table.t t
 .thread .me{background:var(--soft);margin-left:20%}
 .thread .bot{background:#fff;border:1px solid var(--line)}
 @media print{#sidebar{display:none}}
+
+/* Access screen (app lock) */
+body.app-locked #sidebar,body.app-locked #main{visibility:hidden}
+#access-gate{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(1200px 600px at 15% 10%,#3a3f86 0%,#1d2140 55%,#141733 100%)}
+.gate-card{width:100%;max-width:440px;background:#fff;border-radius:22px;padding:34px 32px 26px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.gate-logo{margin:0 auto 12px;width:62px;height:62px;border-radius:18px;font-size:36px}
+.gate-brand{font-weight:700;font-size:15px;color:var(--muted);letter-spacing:.02em;margin-bottom:14px}
+.gate-card h1{font-size:25px;margin-bottom:6px}
+.gate-card .sub{margin-bottom:20px}
+.gate-form{display:flex;flex-direction:column;gap:12px}
+.gate-form input{font-size:20px;letter-spacing:.14em;text-align:center;text-transform:uppercase;padding:14px 12px;font-weight:600}
+.gate-form .btn{justify-content:center}
+.gate-msg{min-height:20px;margin-top:12px;color:var(--bad);font-weight:600;font-size:14px}
+.gate-foot{margin:10px 0 0}
+.pill.locked{background:#6b7090}

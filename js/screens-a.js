@@ -2,8 +2,7 @@ const SCREENS = {};
 const WS = { items: [] };
 SCREENS.home = (root) => {
   const s = S.store.settings || {};
-  root.append(h("h1", {}, "Hello Nimrah 👋"), h("p", { class: "sub" }, "What would you like to do today? Click a big button to start."));
-  if (!aiReady()) root.append(h("div", { class: "banner" }, h("div", {}, h("b", { style: { fontSize: "17px" } }, "Step 1: switch on the AI helper (free, 2 minutes)"), h("div", {}, "Needed for solving questions, explaining topics, practice questions and the note maker. Everything else already works offline.")), h("button", { class: "btn line big", onclick: () => go("settings") }, "Set up AI")));
+  root.append(h("h1", {}, greetingText()), h("p", { class: "sub" }, "What would you like to do today? Click a big button to start."));
   const T = (id, ico, col, title, desc) => h("button", { class: "tile", onclick: () => go(id) }, h("div", { class: "ti", style: { background: col } }, ico), h("b", {}, title), h("span", {}, desc));
   root.append(h("h2", {}, "Teach & prepare"), h(
     "div",
@@ -457,7 +456,7 @@ SCREENS.insights = (root) => {
             const p = S.paperById[q.paper];
             return `- ${p.series} ${p.year} ${p.tier} P${p.paper} Q${q.n}: ${q.mistakes.slice(0, 2).join(" ")}`;
           }).concat(snaps.slice(0, 10).map((s) => `- ${s.series} ${s.year} ${s.paper} Q${s.n}: ${s.text.slice(0, 300)}`)).join("\n");
-          const t = await askAI({ system: AQA_SYSTEM, prompt: `${unitContext(u)}
+          const t = await askAI({ system: aqaSystem(), prompt: `${unitContext(u)}
 
 Here are real AQA examiner-report comments about questions on this topic:
 ${sample}

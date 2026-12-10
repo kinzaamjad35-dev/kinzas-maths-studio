@@ -122,7 +122,7 @@ SCREENS.explain = (root) => {
     left.append(ans);
     const mist = u ? examinerMistakes(u.id, 6).map((x) => "- " + x.text).join("\n") : "";
     const lv = { simple: "Explain as simply as possible, as if to a 5-year-old: tiny steps, everyday analogies, friendly tone — but still mathematically correct and complete.", student: "Explain at the level of a GCSE student aiming for a good grade.", teacher: "Explain at teacher level, including why methods work and links to other topics." }[level.value];
-    const req = { system: AQA_SYSTEM, prompt: `Nimrah (a maths tutor) wants to understand this AQA GCSE Maths topic better so she can teach it: "${q}" (${tier.value === "H" ? "Higher" : "Foundation"} tier).
+    const req = { system: aqaSystem(), prompt: `The maths tutor wants to understand this AQA GCSE Maths topic better so they can teach it: "${q}" (${tier.value === "H" ? "Higher" : "Foundation"} tier).
 ${u ? unitContext(u) : ""}
 ${mist ? "Real AQA examiner comments about this topic:\n" + mist : ""}
 
@@ -190,7 +190,7 @@ SCREENS.solve = (root) => {
   const run = async () => {
     if (!txt.value.trim() && !images.length) return toast("Type the question or add a photo first.");
     const lv = { simple: "Explain like you are talking to a 5-year-old: very short sentences, friendly, everyday examples, one tiny step at a time — but show ALL the real maths working so a GCSE student could copy it into an exam.", student: "Explain clearly for a GCSE student.", teacher: "Explain for a maths teacher, including alternative methods." }[level.value];
-    const req = { system: AQA_SYSTEM, images: images.slice(0, 4), prompt: `Solve this AQA GCSE Maths question (${tier.value === "H" ? "Higher" : "Foundation"} tier). ${calcOk.value === "no" ? "Use NON-calculator methods only." : calcOk.value === "yes" ? "A calculator is allowed." : ""}
+    const req = { system: aqaSystem(), images: images.slice(0, 4), prompt: `Solve this AQA GCSE Maths question (${tier.value === "H" ? "Higher" : "Foundation"} tier). ${calcOk.value === "no" ? "Use NON-calculator methods only." : calcOk.value === "yes" ? "A calculator is allowed." : ""}
 ${images.length ? "The question is in the attached image(s). First write out the question in text so the tutor can check you read it correctly." : ""}
 Question:
 ${txt.value}
@@ -232,7 +232,7 @@ SCREENS.practice = (root) => {
     if (!q) return toast("Type a topic first.");
     const u = pick.units()[0];
     const examples = u ? S.allQuestions.filter((x) => (x.units || []).includes(u.id) && x.text && (S.paperById[x.paper] || {}).tier === (tier.value === "H" ? "Higher" : "Foundation")).slice(-3).map((x) => "- " + x.text.replace(/\s+/g, " ").slice(0, 400)).join("\n") : "";
-    const req = { system: AQA_SYSTEM, json: true, maxTokens: 12e3, prompt: `Write ${num.value} NEW practice questions on "${q}" for AQA GCSE Maths 8300, ${tier.value === "H" ? "Higher" : "Foundation"} tier. Difficulty: ${diff.value}. Style: ${style.value}.
+    const req = { system: aqaSystem(), json: true, maxTokens: 12e3, prompt: `Write ${num.value} NEW practice questions on "${q}" for AQA GCSE Maths 8300, ${tier.value === "H" ? "Higher" : "Foundation"} tier. Difficulty: ${diff.value}. Style: ${style.value}.
 ${u ? unitContext(u) : ""}
 ${examples ? "For style reference, here are real AQA past-paper questions on this topic (do NOT copy them):\n" + examples : ""}
 The questions must be original, accurate, solvable without diagrams unless you describe the diagram fully in words, and suitable for the tier. Use LaTeX in $...$ for maths.
@@ -420,13 +420,13 @@ SCREENS.notes = (root) => {
       const u = pick.units()[0];
       const mist = u ? examinerMistakes(u.id, 5).map((x) => "- " + x.text).join("\n") : "";
       const req = {
-        system: AQA_SYSTEM,
+        system: aqaSystem(),
         json: true,
         maxTokens: 16e3,
         images: images.slice(0, 6),
         temperature: 0.7,
         timeoutMs: 18e4,
-        prompt: `Turn Nimrah's rough lesson notes into a beautiful, well-structured teaching presentation for her AQA GCSE Maths students (${tier.value === "H" ? "Higher" : "Foundation"} tier). Make ${count.value} slides.
+        prompt: `Turn the tutor's rough lesson notes into a beautiful, well-structured teaching presentation for their AQA GCSE Maths students (${tier.value === "H" ? "Higher" : "Foundation"} tier). Make ${count.value} slides.
 Topic: ${pick.get() || "(work it out from the notes)"}
 ${u ? unitContext(u) : ""}
 ${mist ? "Real AQA examiner comments to turn into warning tips:\n" + mist : ""}
@@ -574,7 +574,7 @@ SCREENS.tips = (root) => {
     }
     const ai = h("div", { class: "card" });
     out.prepend(ai);
-    const t = await askAI({ system: AQA_SYSTEM, prompt: `Give Nimrah fresh, practical teaching ideas for "${pick.get()}" (${tier.value === "H" ? "Higher" : "Foundation"}), for ${focus.value}.
+    const t = await askAI({ system: aqaSystem(), prompt: `Give the tutor fresh, practical teaching ideas for "${pick.get()}" (${tier.value === "H" ? "Higher" : "Foundation"}), for ${focus.value}.
 ${u ? unitContext(u) : ""}
 Include current good practice that maths teachers share in CPD workshops and communities (e.g. NCETM mastery, Craig Barton's "Reflect, Expect, Check", worked example–problem pairs, minimally different examples, diagnostic hinge questions, retrieval practice, bar models, dual coding). Use markdown sections:
 ## 🚀 A hook to start the lesson

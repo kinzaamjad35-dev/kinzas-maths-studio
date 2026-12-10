@@ -15,13 +15,60 @@ function go(id) {
 function updateAIStatus() {
   const el = $("#ai-status");
   const s = S.store.settings || {};
+  if (aiLocked()) {
+    el.textContent = "AI: locked";
+    el.className = "pill locked";
+    el.style.cursor = "pointer";
+    el.onclick = () => go("settings");
+    return;
+  }
   const ok = aiReady();
-  el.textContent = ok ? "AI: " + ((s.provider || "gemini") === "gemini" ? "Gemini" : "Grok") + " ✓" : "AI: not set up";
+  el.textContent = ok ? "AI: " + ((s.provider || "gemini") === "gemini" ? "Gemini" : "Grok") + " ✓" : "AI: no key";
   el.className = "pill " + (ok ? "ok" : "bad");
   el.style.cursor = "pointer";
   el.onclick = () => go("settings");
 }
-(async function init() {
+function showAccessScreen() {
+  document.body.classList.add("app-locked");
+  const codeIn = h("input", { type: "text", id: "access-code", placeholder: "Access code", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", "aria-label": "Access code" });
+  const msg = h("div", { class: "gate-msg", role: "alert" });
+  const btn = h("button", { class: "btn big", type: "submit" }, "Unlock");
+  const form = h("form", { class: "gate-form", onsubmit: async (e) => {
+    e.preventDefault();
+    if (!codeIn.value.trim()) {
+      msg.textContent = "Please type your access code.";
+      codeIn.focus();
+      return;
+    }
+    btn.disabled = true;
+    const r = await Access.tryCode(codeIn.value);
+    btn.disabled = false;
+    if (r) {
+      gate.remove();
+      document.body.classList.remove("app-locked");
+      startApp();
+    } else {
+      msg.textContent = "That code didn't work. Please check it and try again.";
+      codeIn.select();
+    }
+  } }, codeIn, btn);
+  const gate = h("div", { id: "access-gate" }, h(
+    "div",
+    { class: "gate-card" },
+    h("div", { class: "logo gate-logo" }, "∑"),
+    h("div", { class: "gate-brand" }, "Kinza's Maths Studio"),
+    h("h1", {}, "Enter your access code"),
+    h("p", { class: "sub" }, "This app is for students with access. Type the code you were given to continue."),
+    form,
+    msg,
+    h("p", { class: "muted small gate-foot" }, "Don't have a code? Ask your tutor. · AQA GCSE Mathematics 8300")
+  ));
+  document.body.append(gate);
+  setTimeout(() => codeIn.focus(), 50);
+  window.__gateShown = true;
+}
+async function startApp() {
+  document.body.classList.remove("app-locked");
   const nav = $("#nav");
   for (const it of NAV) {
     if (it[0] === "sep") {
@@ -31,6 +78,7 @@ function updateAIStatus() {
     nav.append(h("button", { "data-go": it[0], onclick: () => go(it[0]) }, h("span", { class: "ico" }, it[1]), it[2]));
   }
   $(".brand").addEventListener("click", () => go("home"));
+  if (!Access.appUnlocked()) return;
   const [d, st] = await Promise.all([api.loadData(), api.storeGet()]);
   S.store = st || {};
   initData(d);
@@ -38,4 +86,23 @@ function updateAIStatus() {
   go("home");
   walkthrough(false);
   window.__ready = true;
+}
+// Re-check the device's code against codes.json when the tab comes back into view or the internet returns.
+async function recheckAccess() {
+  const { before, after } = await Access.recheck();
+  if (before === after) return;
+  if (!after || (before === "full" && after === "app")) {
+    location.reload();
+    return;
+  }
+  updateAIStatus();
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") recheckAccess();
+});
+window.addEventListener("online", () => recheckAccess());
+(async function boot() {
+  await Access.init();
+  if (Access.appUnlocked()) startApp();
+  else showAccessScreen();
 })();

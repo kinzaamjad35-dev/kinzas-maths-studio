@@ -1,14 +1,16 @@
 # Kinza's Maths Studio
 
-A browser-based toolkit for teaching and revising **AQA GCSE Mathematics (8300)**, covering Foundation and Higher tier. It was built for my sister Nimrah's tutoring work.
+A browser-based toolkit for teaching and revising **AQA GCSE Mathematics (8300)**, covering Foundation and Higher tier. It was built for online maths tutoring.
 
 **Live app:** [kinzaamjad35-dev.github.io/kinzas-maths-studio](https://kinzaamjad35-dev.github.io/kinzas-maths-studio/)
+
+**Access:** the whole app is behind an access-code screen. The AI tools have their own separate lock and are part of the paid plan.
 
 ## Screenshots
 
 ### Home
 
-![Home screen of Kinza's Maths Studio, greeting Nimrah and showing the main teaching and planning tools](docs/screenshots/home.png)
+![Home screen of Kinza's Maths Studio, greeting the user and showing the main teaching and planning tools](docs/screenshots/home.png)
 
 ### Past paper questions
 
@@ -37,9 +39,9 @@ A browser-based toolkit for teaching and revising **AQA GCSE Mathematics (8300)*
 | Plan the course | Builds a day-by-day plan from remaining topics, available time and teaching days, following the AQA 8300 specification and giving more time to topics that carry more marks. Plans can be added to the timetable or exported as a calendar file. |
 | My timetable | Stores weekly classes and one-off lessons and shares them as a calendar file or a PDF. |
 | Calculator | A scientific calculator (fractions, degrees or radians, and standard form) that works offline. |
-| Settings | Stores a Gemini or Grok API key and model choice in the browser only. Keys are not uploaded to this repository. Timetable, plans and saved slides can be exported or imported. |
+| Settings | Set your name, enter an unlock code for the AI tools, and export or import your timetable, plans and saved slides. |
 
-The app can be installed on a phone or laptop (it is a Progressive Web App). After the first visit, the app shell, question bank and calculator remain available offline. Past-paper PDFs and question images are cached when they are opened. AI features require an internet connection and an API key.
+The app can be installed on a phone or laptop (it is a Progressive Web App). After the first visit, the app shell, question bank and calculator remain available offline. Past-paper PDFs and question images are cached when they are opened. The app opens with an access code. AI features are part of the paid plan and need an internet connection.
 
 **Included in the app:** 108 question papers, 108 mark schemes, 95 examiner reports, 67 results-snapshot notes, 3,000 individual questions, and the full AQA 8300 specification (97 content points, 56 teaching topics).
 
@@ -51,7 +53,7 @@ The app can be installed on a phone or laptop (it is a Progressive Web App). Aft
 <img src="https://img.shields.io/badge/KaTeX-24292F?style=flat&logoColor=white" alt="KaTeX">
 <img src="https://img.shields.io/badge/PDF.js-24292F?style=flat&logoColor=white" alt="PDF.js">
 
-The app is static HTML, CSS and JavaScript, with no build step. Mathematics is typeset with [KaTeX](https://katex.org/). [PDF.js](https://mozilla.github.io/pdf.js/) is used to read paper PDFs in the browser. [math.js](https://mathjs.org/) powers the calculator. Explanations, solutions, practice questions, slides and teaching tips call the Google Gemini API or the xAI Grok API, using a key the tutor pastes in Settings. Local data is stored in the browser (IndexedDB). The app is served from GitHub Pages.
+The app is static HTML, CSS and JavaScript, with no build step. Mathematics is typeset with [KaTeX](https://katex.org/). [PDF.js](https://mozilla.github.io/pdf.js/) is used to read paper PDFs in the browser. [math.js](https://mathjs.org/) powers the calculator. Explanations, solutions, practice questions, slides and teaching tips use an AI service (paid plan). Local data is stored in the browser (IndexedDB). The app is served from GitHub Pages.
 
 ## How to run it
 
@@ -61,7 +63,7 @@ There is no build step. From this folder:
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000. For AI features, open Settings and paste a [Google Gemini](https://aistudio.google.com/apikey) key (free) or an [xAI](https://console.x.ai/) API key.
+Then open http://localhost:8000 and enter an access code.
 
 ## Layout
 

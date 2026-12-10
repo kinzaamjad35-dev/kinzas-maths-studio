@@ -344,6 +344,7 @@ const WEB = (() => {
       return bytesToB64(await r.arrayBuffer());
     },
     async ai(req) {
+      if (typeof AILock === "undefined" || !AILock.isUnlocked()) return { ok: false, code: "LOCKED", error: "AI tools are part of the paid plan — ask your tutor for an unlock code." };
       let settings = {};
       try {
         settings = JSON.parse(localStorage.getItem(LS_SETTINGS) || "{}") || {};

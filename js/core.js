@@ -152,11 +152,22 @@ function tierSelect(v) {
 function field(label, input, hint) {
   return h("label", { class: "f" }, h("span", {}, label), input, hint ? h("span", { class: "hint" }, hint) : null);
 }
+function aiLocked() {
+  return typeof AILock === "undefined" || !AILock.isUnlocked();
+}
 function aiReady() {
+  if (aiLocked()) return false;
   const s = S.store.settings || {};
   return (s.provider || "gemini") === "gemini" ? !!s.geminiKey : !!s.xaiKey;
 }
 async function askAI(req, outEl, opts = {}) {
+  if (aiLocked()) {
+    if (outEl) {
+      outEl.innerHTML = "";
+      outEl.append(lockedBox());
+    }
+    return null;
+  }
   if (!aiReady()) {
     if (outEl) {
       outEl.innerHTML = "";
@@ -179,11 +190,15 @@ async function askAI(req, outEl, opts = {}) {
   if (r.usedFallback) toast("The main model was busy, so a lighter model (" + r.model + ") answered.", "");
   return r.text;
 }
+function lockedBox() {
+  return h("div", { class: "banner warn" }, h("div", {}, h("b", {}, "🔒 AI tools are locked"), h("div", {}, "AI tools are part of the paid plan — ask your tutor for an unlock code.")), h("button", { class: "btn line", onclick: () => go("settings") }, "Enter unlock code"));
+}
 function noKeyBox() {
-  return h("div", { class: "banner warn" }, h("div", {}, h("b", {}, "AI is not set up yet"), h("div", {}, "This feature needs a free Google Gemini key. It takes about 2 minutes.")), h("button", { class: "btn line", onclick: () => go("settings") }, "Set up AI now"));
+  return h("div", { class: "banner warn" }, h("div", {}, h("b", {}, "AI is not set up yet"), h("div", {}, "No AI key is saved on this device yet. Add it in Settings.")), h("button", { class: "btn line", onclick: () => go("settings") }, "Open Settings"));
 }
 function errorBox(r) {
-  const tips = { RATE_LIMIT: "Tip: free keys have a per-minute limit. Waiting 60 seconds almost always fixes it.", OFFLINE: "AI features need internet. Everything else keeps working without internet once the site has loaded.", BAD_KEY: "", NO_KEY: "" };
+  if (r.code === "LOCKED") return lockedBox();
+  const tips = { RATE_LIMIT: "Tip: the AI has a usage limit per minute. Waiting 60 seconds almost always fixes it.", OFFLINE: "AI features need internet. Everything else keeps working without internet once the site has loaded.", BAD_KEY: "", NO_KEY: "" };
   const box = h("div", { class: "err" }, h("b", {}, "😕 " + (r.error || "Something went wrong.")), tips[r.code] ? h("div", { class: "small", style: { marginTop: "6px" } }, tips[r.code]) : null);
   if (r.code === "BAD_KEY" || r.code === "NO_KEY" || r.code === "BAD_MODEL") box.append(h("div", { style: { marginTop: "8px" } }, h("button", { class: "btn sm", onclick: () => go("settings") }, "Open Settings")));
   return box;
@@ -204,7 +219,31 @@ function parseJSONLoose(text) {
   }
   return null;
 }
-const AQA_SYSTEM = `You are an expert, warm and encouraging AQA GCSE Mathematics (specification 8300) teacher and examiner helping an online maths tutor called Nimrah. Use UK English and UK maths conventions (e.g. "×", "÷", BIDMAS, "metres", "£"). Follow the AQA 8300 specification, its Foundation/Higher tier split, assessment objectives (AO1 use and apply standard techniques, AO2 reason/interpret/communicate, AO3 solve problems) and the AQA mark-scheme style (M = method marks, A = accuracy marks, B = independent marks). Write maths with LaTeX between $...$ (inline) or $$...$$ (display).`;
+// Per-device name (Settings → "Your name"), stored in localStorage.
+const LS_NAME = "nms.userName";
+function tutorName() {
+  try {
+    return (localStorage.getItem(LS_NAME) || "").trim();
+  } catch (e) {
+    return "";
+  }
+}
+function setTutorName(name) {
+  name = String(name || "").trim().slice(0, 40);
+  try {
+    if (name) localStorage.setItem(LS_NAME, name);
+    else localStorage.removeItem(LS_NAME);
+  } catch (e) {
+  }
+  return name;
+}
+function greetingText() {
+  const n = tutorName();
+  return n ? "Hello " + n + " 👋" : "Hello 👋";
+}
+function aqaSystem() {
+  return `You are an expert, warm and encouraging AQA GCSE Mathematics (specification 8300) teacher and examiner helping an online maths tutor${tutorName() ? " called " + tutorName() : ""}. Use UK English and UK maths conventions (e.g. "×", "÷", BIDMAS, "metres", "£"). Follow the AQA 8300 specification, its Foundation/Higher tier split, assessment objectives (AO1 use and apply standard techniques, AO2 reason/interpret/communicate, AO3 solve problems) and the AQA mark-scheme style (M = method marks, A = accuracy marks, B = independent marks). Write maths with LaTeX between $...$ (inline) or $$...$$ (display).`;
+}
 function unitContext(u, tier) {
   if (!u) return "";
   const refs = u.refs.map((r) => `${r}: ${S.specByRef[r] ? S.specByRef[r].text : ""}`).join("\n");

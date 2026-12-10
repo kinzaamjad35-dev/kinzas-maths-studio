@@ -189,8 +189,8 @@ SCREENS.topicplan = (root) => {
         } }, "📅 Calendar file"),
         h("button", { class: "btn ghost", onclick: () => addPlanToTimetable(plan.sessions, u.title) }, "➕ Add to My timetable"),
         h("button", { class: "btn", onclick: async () => {
-          const tx = await askAI({ system: AQA_SYSTEM, prompt: `${unitContext(u)}
-Tier: ${t === "H" ? "Higher" : "Foundation"}. Nimrah will teach this in ${nLessons} online lessons of ${lessonMins.value} minutes.
+          const tx = await askAI({ system: aqaSystem(), prompt: `${unitContext(u)}
+Tier: ${t === "H" ? "Higher" : "Foundation"}. The tutor will teach this in ${nLessons} online lessons of ${lessonMins.value} minutes.
 Progression: ${steps.join(" → ")}
 Write a detailed lesson-by-lesson plan in markdown. For EACH lesson: ## Lesson n: title; objectives; starter (with 3 actual questions); explanation script with key board work; 2 worked examples (fully solved); practice questions (6, with answers, increasing difficulty); a hinge question; exit ticket; homework. Keep timings for each part.` }, ai, { loadingText: "Writing detailed lesson notes…" });
           if (tx) {
@@ -332,7 +332,7 @@ SCREENS.calendar = (root) => {
     d.setDate(d.getDate() - (d.getDay() + 6) % 7);
     return isoDate(d);
   })();
-  root.append(h("h1", {}, "🗓️ Nimrah's timetable"), h("p", { class: "sub" }, "Add your regular classes once — they repeat every week. Share the timetable with students as a calendar file or a PDF."));
+  root.append(h("h1", {}, tutorName() ? "🗓️ " + tutorName() + "'s timetable" : "🗓️ My timetable"), h("p", { class: "sub" }, "Add your regular classes once — they repeat every week. Share the timetable with students as a calendar file or a PDF."));
   const COLORS = ["#5b5bf0", "#ff6b8b", "#16b3a6", "#f59e0b", "#8a5cf6", "#0ea5e9", "#e11d48", "#334155"];
   const students = () => [...new Set(S.store.classes.map((c) => c.student).concat(S.store.events.map((e) => e.student)).filter(Boolean))];
   const head = h("div", { class: "row", style: { justifyContent: "space-between", marginBottom: "12px" } });
@@ -466,7 +466,7 @@ DTSTAMP:${stamp}\r
 DTSTART;TZID=${ICS_TZ}:${tm(d, c.start)}\r
 DTEND;TZID=${ICS_TZ}:${tm(d, c.start, c.mins)}\r
 RRULE:FREQ=WEEKLY;BYDAY=${BY[c.day]}\r
-SUMMARY:${icsEsc("Maths with Nimrah" + (c.student ? " — " + c.student : "") + (c.topic ? " (" + c.topic + ")" : ""))}\r
+SUMMARY:${icsEsc((tutorName() ? "Maths with " + tutorName() : "Maths lesson") + (c.student ? " — " + c.student : "") + (c.topic ? " (" + c.topic + ")" : ""))}\r
 ${c.link ? "LOCATION:" + icsEsc(c.link) + "\r\nURL:" + c.link + "\r\n" : ""}DESCRIPTION:${icsEsc("AQA GCSE Maths lesson" + (c.link ? "\nJoin: " + c.link : ""))}\r
 BEGIN:VALARM\r
 TRIGGER:-PT30M\r
@@ -486,7 +486,7 @@ END:VEVENT`);
     return `BEGIN:VCALENDAR\r
 VERSION:2.0\r
 PRODID:-//Kinza's Maths Studio//EN\r
-X-WR-CALNAME:Maths with Nimrah\r
+X-WR-CALNAME:${tutorName() ? icsEsc("Maths with " + tutorName()) : "Maths timetable"}\r
 ${out.join("\r\n")}\r
 END:VCALENDAR\r
 `;
@@ -693,51 +693,99 @@ SCREENS.calc = (root) => {
 };
 SCREENS.settings = (root) => {
   const s = S.store.settings = S.store.settings || { provider: "gemini" };
-  root.append(h("h1", {}, "⚙️ Settings"), h("p", { class: "sub" }, "Set up the AI helper here. You only need to do this once."));
-  const prov = h("select", {}, h("option", { value: "gemini", selected: (s.provider || "gemini") === "gemini" }, "Google Gemini — free key (recommended)"), h("option", { value: "xai", selected: s.provider === "xai" }, "xAI Grok — paid API key"));
-  const gKey = h("input", { type: "password", class: "grow", value: s.geminiKey || "", placeholder: "Paste your Gemini key here (starts with AIza…)" });
-  const gModel = h("select", {}, ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"].map((m) => h("option", { value: m, selected: (s.geminiModel || "gemini-3.8-flash") === m }, m + (m === "gemini-3.8-flash" ? " (best, free)" : m.includes("lite") ? " (faster, higher free limits)" : ""))));
-  const xKey = h("input", { type: "password", class: "grow", value: s.xaiKey || "", placeholder: "Paste your xAI key (starts with xai-…)" });
-  const xModel = h("select", {}, ["grok-4.7", "grok-4.3"].map((m) => h("option", { value: m, selected: (s.xaiModel || "grok-4.7") === m }, m + (m === "grok-4.7" ? " (default)" : ""))));
-  const fb = h("input", { type: "checkbox", checked: s.autoFallback !== false });
-  const out = h("div", {});
-  const save = async (quiet) => {
-    Object.assign(s, { provider: prov.value, geminiKey: gKey.value.trim(), geminiModel: gModel.value, xaiKey: xKey.value.trim(), xaiModel: xModel.value, autoFallback: fb.checked });
-    await saveStore();
-    updateAIStatus();
-    if (!quiet) toast("Saved", "ok");
+  root.append(h("h1", {}, "⚙️ Settings"));
+  // Your name (per device)
+  const nameIn = h("input", { type: "text", class: "grow", maxlength: "40", value: tutorName(), placeholder: "e.g. your first name", autocomplete: "off" });
+  const saveName = () => {
+    setTutorName(nameIn.value);
+    nameIn.value = tutorName();
+    toast(tutorName() ? "Saved — the home screen will say “" + greetingText() + "”" : "Saved — the home screen will say “Hello 👋”", "ok");
   };
-  const test = async () => {
-    await save(true);
-    out.innerHTML = "";
-    const t = await askAI({ prompt: "Reply with exactly: Hello Nimrah! The AI is working. Then give one fun fact about circles in one short sentence.", maxTokens: 200 }, out, { loadingText: "Testing the connection…" });
-    if (t) {
-      out.innerHTML = "";
-      out.append(h("div", { class: "okbox" }, "🎉 It works! ", t));
-    }
-  };
-  const gBox = h(
-    "div",
-    { class: "card" },
-    h("h3", { style: { marginTop: 0 } }, "Google Gemini (free)"),
-    h("ol", {}, h("li", {}, "Press ", h("button", { class: "btn sm", onclick: () => api.openUrl("https://aistudio.google.com/apikey") }, "Open Google AI Studio"), " and sign in with your Google (Gmail) account."), h("li", {}, "Click ", h("b", {}, "Create API key"), " (accept the terms if asked)."), h("li", {}, "Click ", h("b", {}, "Copy"), ", come back here and paste it in the box below."), h("li", {}, "Press ", h("b", {}, "Save & test"), ".")),
-    h("div", { class: "row" }, gKey),
-    h("div", { class: "row", style: { marginTop: "10px" } }, field("Model", gModel)),
-    h("p", { class: "muted small" }, "The free key has limits on how many questions you can ask per minute and per day. If you hit a limit the app waits and retries, then switches to a lighter model automatically. Free-tier requests may be used by Google to improve their products — don't paste students' personal details.")
-  );
-  const xBox = h("div", { class: "card" }, h("h3", { style: { marginTop: 0 } }, "xAI Grok"), h("p", { class: "muted small" }, "A Grok chat subscription does not include API access — the API is billed separately per use at console.x.ai."), h("button", { class: "btn sm line", onclick: () => api.openUrl("https://console.x.ai/") }, "Open xAI console"), h("div", { class: "row", style: { marginTop: "10px" } }, xKey), h("div", { class: "row", style: { marginTop: "10px" } }, field("Model", xModel)));
-  const showP = () => {
-    gBox.classList.toggle("hidden", prov.value !== "gemini");
-    xBox.classList.toggle("hidden", prov.value !== "xai");
-  };
-  prov.addEventListener("change", showP);
-  showP();
+  nameIn.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") saveName();
+  });
   root.append(
-    h("div", { class: "card" }, field("Which AI should the app use?", prov), h("label", { class: "row", style: { marginTop: "10px", gap: "6px", alignItems: "center" } }, fb, "If the AI is busy or the free limit is reached, automatically try a lighter model")),
-    gBox,
-    xBox,
-    h("div", { class: "row" }, h("button", { class: "btn big", onclick: test }, "💾 Save & test"), h("button", { class: "btn line", onclick: () => save() }, "Save only")),
-    out,
+    h("h2", { style: { marginTop: "14px" } }, "Your name"),
+    h("div", { class: "card" }, h("div", { class: "row" }, field("What should we call you?", nameIn), h("button", { class: "btn", onclick: saveName }, "Save name")))
+  );
+  // AI tools
+  root.append(h("h2", {}, "AI tools"));
+  if (aiLocked()) {
+    const codeIn = h("input", { type: "text", class: "grow", placeholder: "Enter your unlock code", autocomplete: "off", autocapitalize: "characters", spellcheck: "false" });
+    const msg = h("div", { class: "small", style: { marginTop: "8px" } });
+    const unlock = async () => {
+      const r = await Access.tryCode(codeIn.value);
+      if (r === "full") {
+        toast("AI tools unlocked on this device 🎉", "ok");
+        updateAIStatus();
+        go("settings");
+      } else {
+        msg.innerHTML = "";
+        msg.append(h("span", { style: { color: "var(--bad)" } }, r === "app" ? "That code unlocks the app, but not the AI tools. Ask your tutor for an AI unlock code." : "That code didn't work. Please check it and try again."));
+      }
+    };
+    codeIn.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlock();
+    });
+    root.append(h(
+      "div",
+      { class: "card" },
+      h("div", { class: "row", style: { alignItems: "center", gap: "12px" } }, h("div", { style: { fontSize: "30px" } }, "🔒"), h("div", {}, h("b", {}, "AI tools are locked"), h("div", { class: "muted" }, "AI tools are part of the paid plan — ask your tutor for an unlock code."))),
+      h("div", { class: "row", style: { marginTop: "14px" } }, codeIn, h("button", { class: "btn", onclick: unlock }, "Unlock AI tools")),
+      msg
+    ));
+  } else {
+    const prov = h("select", {}, h("option", { value: "gemini", selected: (s.provider || "gemini") === "gemini" }, "Google Gemini"), h("option", { value: "xai", selected: s.provider === "xai" }, "xAI Grok"));
+    const gKey = h("input", { type: "password", class: "grow", value: s.geminiKey || "", placeholder: "Gemini API key", autocomplete: "off" });
+    const gModel = h("select", {}, ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"].map((m) => h("option", { value: m, selected: (s.geminiModel || "gemini-3.8-flash") === m }, m)));
+    const xKey = h("input", { type: "password", class: "grow", value: s.xaiKey || "", placeholder: "xAI API key", autocomplete: "off" });
+    const xModel = h("select", {}, ["grok-4.7", "grok-4.3"].map((m) => h("option", { value: m, selected: (s.xaiModel || "grok-4.7") === m }, m)));
+    const out = h("div", { style: { marginTop: "10px" } });
+    const save = async () => {
+      Object.assign(s, { provider: prov.value, geminiKey: gKey.value.trim(), geminiModel: gModel.value, xaiKey: xKey.value.trim(), xaiModel: xModel.value });
+      await saveStore();
+      updateAIStatus();
+      toast("Saved", "ok");
+    };
+    const test = async () => {
+      await save();
+      out.innerHTML = "";
+      const t = await askAI({ prompt: "Reply with exactly: The AI is working. Then give one fun fact about circles in one short sentence.", maxTokens: 200 }, out, { loadingText: "Testing the connection…" });
+      if (t) {
+        out.innerHTML = "";
+        out.append(h("div", { class: "okbox" }, "🎉 It works! ", t));
+      }
+    };
+    const gBox = h("div", { class: "row", style: { marginTop: "10px" } }, field("Gemini API key", gKey), field("Model", gModel));
+    const xBox = h("div", { class: "row", style: { marginTop: "10px" } }, field("xAI API key", xKey), field("Model", xModel));
+    const showP = () => {
+      gBox.classList.toggle("hidden", prov.value !== "gemini");
+      xBox.classList.toggle("hidden", prov.value !== "xai");
+    };
+    prov.addEventListener("change", showP);
+    showP();
+    root.append(h(
+      "div",
+      { class: "card" },
+      h("div", { class: "row", style: { alignItems: "center", gap: "12px", marginBottom: "10px" } }, h("div", { style: { fontSize: "30px" } }, "🔓"), h("b", {}, "AI tools are unlocked on this device")),
+      h("div", { class: "row" }, field("AI provider", prov)),
+      gBox,
+      xBox,
+      h("div", { class: "row", style: { marginTop: "12px" } }, h("button", { class: "btn", onclick: save }, "💾 Save"), h("button", { class: "btn line", onclick: test }, "Test")),
+      out
+    ));
+  }
+  // Access on this device
+  root.append(
+    h("h2", {}, "Access on this device"),
+    h("div", { class: "card" }, h("div", { class: "row", style: { alignItems: "center", justifyContent: "space-between" } }, h("div", {}, h("b", {}, Access.aiUnlocked() ? "✅ App unlocked · AI tools unlocked" : "✅ App unlocked · 🔒 AI tools locked")), h("button", { class: "btn line sm", onclick: () => {
+      if (confirm("Lock this device? You will need an access code to open the app again.")) {
+        Access.lockDevice();
+        location.reload();
+      }
+    } }, "🔒 Lock this device")))
+  );
+  root.append(
     h("h2", {}, "Your data"),
     h(
       "div",
@@ -777,24 +825,15 @@ SCREENS.settings = (root) => {
 function walkthrough(force) {
   if (!force && S.store.walkDone) return;
   let step = 0;
-  const keyIn = h("input", { type: "password", style: { width: "100%" }, placeholder: "Paste your Gemini key here" });
-  const status = h("div", {});
+  const nameIn = h("input", { type: "text", maxlength: "40", style: { width: "100%", textAlign: "center", fontSize: "17px" }, value: tutorName(), placeholder: "Your name", autocomplete: "off" });
   const pages = [
-    () => h("div", { class: "walk" }, h("div", { class: "big" }, "👋"), h("h1", {}, "Welcome, Nimrah!"), h("p", {}, "This is your own AQA GCSE Maths teaching studio. Everything is on the left: past papers, explanations, practice questions, slides, plans, your timetable and a calculator.")),
-    () => h("div", { class: "walk" }, h("div", { class: "big" }, "📴"), h("h2", {}, "What needs internet"), h("ol", {}, h("li", {}, "Past paper questions, mark schemes and examiner reports (2017 to November 2025) are all in the app."), h("li", {}, "After the first visit, plans, timetable, saved slides and the calculator keep working even if the internet drops (open past paper PDFs once online to keep them too)."), h("li", {}, "AI features (solving, explaining, practice questions, making slides) need internet and a free key — next step."))),
-    () => h("div", { class: "walk" }, h("div", { class: "big" }, "🔑"), h("h2", {}, "Switch on the free AI helper"), h("ol", {}, h("li", {}, h("button", { class: "btn sm", onclick: () => api.openUrl("https://aistudio.google.com/apikey") }, "Open Google AI Studio"), " and sign in with Google."), h("li", {}, "Click “Create API key”, then “Copy”."), h("li", {}, "Paste it here and press Test:")), keyIn, h("div", { class: "row", style: { justifyContent: "center", marginTop: "10px" } }, h("button", { class: "btn", onclick: async () => {
-      S.store.settings = { ...S.store.settings || {}, provider: "gemini", geminiKey: keyIn.value.trim() };
-      await saveStore();
-      updateAIStatus();
-      status.innerHTML = "";
-      const t = await askAI({ prompt: "Reply with exactly: The AI is ready!", maxTokens: 50 }, status);
-      if (t) {
-        status.innerHTML = "";
-        status.append(h("div", { class: "okbox" }, "🎉 " + t));
-      }
-    } }, "Test key")), status, h("p", { class: "muted small" }, "You can skip this and do it later in Settings.")),
+    () => h("div", { class: "walk" }, h("div", { class: "big" }, "👋"), h("h1", {}, tutorName() ? "Welcome, " + tutorName() + "!" : "Welcome!"), h("p", {}, "This is your AQA GCSE Maths studio. Everything is on the left: past papers, explanations, practice questions, slides, plans, your timetable and a calculator."), h("h3", { style: { marginTop: "18px" } }, "What should we call you?"), nameIn, h("p", { class: "muted small" }, "Optional — you can skip this and change it later in Settings.")),
+    () => h("div", { class: "walk" }, h("div", { class: "big" }, "📴"), h("h2", {}, "What needs internet"), h("ol", {}, h("li", {}, "Past paper questions, mark schemes and examiner reports (2017 to November 2025) are all in the app."), h("li", {}, "After the first visit, plans, timetable, saved slides and the calculator keep working even if the internet drops (open past paper PDFs once online to keep them too)."), h("li", {}, Access.aiUnlocked() ? "AI features (solving, explaining, practice questions, making slides) need internet." : "🔒 AI features (solving, explaining, practice questions, making slides) are part of the paid plan."))),
     () => h("div", { class: "walk" }, h("div", { class: "big" }, "🚀"), h("h2", {}, "You're ready"), h("p", {}, "Tip: start with “Past paper questions” — type a topic like “circle theorems” and press Search."), h("p", { class: "muted" }, "You can see this tour again from Settings."))
   ];
+  const saveNameIfTyped = () => {
+    if (step === 0 && nameIn.value.trim()) setTutorName(nameIn.value);
+  };
   const body = h("div", {});
   const nav = h("div", { class: "row", style: { justifyContent: "space-between", marginTop: "14px" } });
   const draw = () => {
@@ -805,6 +844,7 @@ function walkthrough(force) {
       step--;
       draw();
     } }, "Back") : null, h("button", { class: "btn", onclick: () => {
+      saveNameIfTyped();
       if (step < pages.length - 1) {
         step++;
         draw();

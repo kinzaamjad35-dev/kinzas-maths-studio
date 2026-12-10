@@ -1,0 +1,287 @@
+{
+ "about": "Salted SHA-256 hashes of the access codes. Manage with: node tools/codes.js (see docs/CODES.md). Never put plain codes here.",
+ "salt": "ae6227a83bb953396705b04da046a518",
+ "hashRule": "sha256(salt + '|code|' + code in capitals without dashes/spaces)",
+ "codes": [
+  {
+   "id": "A01",
+   "type": "app",
+   "label": "",
+   "hash": "7777516b49644d929e6d75c4d55795bf5cf14028447f41ffdfbe6d701a15a64e",
+   "status": "active"
+  },
+  {
+   "id": "A02",
+   "type": "app",
+   "label": "",
+   "hash": "595e35fc8ccc3e2b22c5092a7884c96b5f1d7496d8793f2316c11b2ee4bea082",
+   "status": "active"
+  },
+  {
+   "id": "A03",
+   "type": "app",
+   "label": "",
+   "hash": "fe486943e8482ce11c2ac54e326fd43cd6d3a0317e19999a31d6fedc1a15c504",
+   "status": "active"
+  },
+  {
+   "id": "A04",
+   "type": "app",
+   "label": "",
+   "hash": "dafc8f7fd2f0b00bdae8d1b424cbf29b38baf449cad4da0d7b04a59e9e37ecb6",
+   "status": "active"
+  },
+  {
+   "id": "A05",
+   "type": "app",
+   "label": "",
+   "hash": "17ae8b569f7739e32bc2e6550a4ea3861a96fbdb3cdfe94d29de48aed7b5d557",
+   "status": "active"
+  },
+  {
+   "id": "A06",
+   "type": "app",
+   "label": "",
+   "hash": "1ffa0948e6f85d49dcc5557276d4e3486420c3add3a4d36f75e1f49953124976",
+   "status": "active"
+  },
+  {
+   "id": "A07",
+   "type": "app",
+   "label": "",
+   "hash": "a3a9e2adff098001f49056bd7cfd03f6db2cfc42d4669b37dad363641b7546b8",
+   "status": "active"
+  },
+  {
+   "id": "A08",
+   "type": "app",
+   "label": "",
+   "hash": "3c93908f58fee2d52e30a9ded582030913b870c50e0dd1e030745ae2637da793",
+   "status": "active"
+  },
+  {
+   "id": "A09",
+   "type": "app",
+   "label": "",
+   "hash": "16094569bd85b499a7f834e1d2366ff1967ccf0cfc968b447bb4dc129d87b108",
+   "status": "active"
+  },
+  {
+   "id": "A10",
+   "type": "app",
+   "label": "",
+   "hash": "752f5405d13da113f4be54f35bee6fd7252ab6d16ae8f724bb2c55ee205b1c7b",
+   "status": "active"
+  },
+  {
+   "id": "A11",
+   "type": "app",
+   "label": "",
+   "hash": "940b45c3834212ef10955e2dbc291a2162faef8ffa7530844d27c0077669edd4",
+   "status": "active"
+  },
+  {
+   "id": "A12",
+   "type": "app",
+   "label": "",
+   "hash": "d612cca46504b7db3d6b61f8f950f685d997c34d291301bddbed310384a015d7",
+   "status": "active"
+  },
+  {
+   "id": "A13",
+   "type": "app",
+   "label": "",
+   "hash": "c3adc408c0c287cb3416ffdd12e542bcf07640f4eeaad8be61a7601390f15af9",
+   "status": "active"
+  },
+  {
+   "id": "A14",
+   "type": "app",
+   "label": "",
+   "hash": "114eecd337bffa77c7e3f3e96326c956ef5cb80a8034e7a94f1a9eab357f9c09",
+   "status": "active"
+  },
+  {
+   "id": "A15",
+   "type": "app",
+   "label": "",
+   "hash": "48a1388c0b16865e332f357d53d0ef93a310323a6600e0f4545efbdd810bf9c8",
+   "status": "active"
+  },
+  {
+   "id": "A16",
+   "type": "app",
+   "label": "",
+   "hash": "5eed4cdd48dd9c2e6861e74bf22032267ae15105b8e01c00f6718311ec1f8e51",
+   "status": "active"
+  },
+  {
+   "id": "A17",
+   "type": "app",
+   "label": "",
+   "hash": "8d82034236d9ca3c08fcf65cf2d0e3cbb4fa2fe980a44e8aa5b49af4ed851600",
+   "status": "active"
+  },
+  {
+   "id": "A18",
+   "type": "app",
+   "label": "",
+   "hash": "ead1040257a97ed0a3b8db49c07da1a33826c69df2905baccd6c4f9e538a1f97",
+   "status": "active"
+  },
+  {
+   "id": "A19",
+   "type": "app",
+   "label": "",
+   "hash": "d65041721c3262c0ef7619f19e54eb77ede9a13a522bce9191d7dba40b9f5703",
+   "status": "active"
+  },
+  {
+   "id": "A20",
+   "type": "app",
+   "label": "",
+   "hash": "d71765438adad098724cd4639aa4d0383846ad319ab4fb8b6d648afcec5e7cf0",
+   "status": "active"
+  },
+  {
+   "id": "F01",
+   "type": "full",
+   "label": "Nimrah (tutor)",
+   "hash": "2a3ae6c3db323d80a86b66bb27841733f6f96bf720a86ac3e112f0f54205db0a",
+   "status": "active"
+  },
+  {
+   "id": "F02",
+   "type": "full",
+   "label": "Kinza",
+   "hash": "c73b539bead80112716a343e4fad18b75003651a53d2af8290c37980c75b719e",
+   "status": "active"
+  },
+  {
+   "id": "F03",
+   "type": "full",
+   "label": "",
+   "hash": "4d466f8c3f29fa428c752f40719df29113c20c4bbbe824a8cc5664875b55cb36",
+   "status": "active"
+  },
+  {
+   "id": "F04",
+   "type": "full",
+   "label": "",
+   "hash": "b5eeaf50a9326f0274b99d4b07db0b2cbba45984a83830872ffdc790332cc70a",
+   "status": "active"
+  },
+  {
+   "id": "F05",
+   "type": "full",
+   "label": "",
+   "hash": "4534e601e1f69ba83b3f68ee00935672613a222485531cb1a11ca363532ed980",
+   "status": "active"
+  },
+  {
+   "id": "F06",
+   "type": "full",
+   "label": "",
+   "hash": "a8945c3aa5460d3063c623c523e193f3eb3a4b9c17f1d2fb9be9d8a0c87b1396",
+   "status": "active"
+  },
+  {
+   "id": "F07",
+   "type": "full",
+   "label": "",
+   "hash": "11196e13ec15c022200fdaa7b96524791342aea44c5136f6b490a41ce4abd58e",
+   "status": "active"
+  },
+  {
+   "id": "F08",
+   "type": "full",
+   "label": "",
+   "hash": "22a1511ad9f51f761c46eda7c1f4283bcd61b8d45ffc1ad2157af5f5ab52f64a",
+   "status": "active"
+  },
+  {
+   "id": "F09",
+   "type": "full",
+   "label": "",
+   "hash": "e9c82e42e1ac5cd530c108abe355bc0c3938448341707e969a348cb09766efc9",
+   "status": "active"
+  },
+  {
+   "id": "F10",
+   "type": "full",
+   "label": "",
+   "hash": "6e047d0c143c05f1a14e1d4510173603defb561c078df546f65784b76791b599",
+   "status": "active"
+  },
+  {
+   "id": "F11",
+   "type": "full",
+   "label": "",
+   "hash": "83acd5607be9cb9927ed354ed5e0a41fe3496af1e84fdc6cfc71fd7707730dbf",
+   "status": "active"
+  },
+  {
+   "id": "F12",
+   "type": "full",
+   "label": "",
+   "hash": "15cc4cfe0e74a34d5ae38c40bf4da73a7988166da9baea3ba76d9e5c53d63be4",
+   "status": "active"
+  },
+  {
+   "id": "F13",
+   "type": "full",
+   "label": "",
+   "hash": "4c9ea1cd985b36a06ab841bd681505d10cfc5afea0b48d7087596a2002175a79",
+   "status": "active"
+  },
+  {
+   "id": "F14",
+   "type": "full",
+   "label": "",
+   "hash": "5e3afedaf944dc04788874a0cda5230ab19cfec4669b8ec89ad5af92041fe372",
+   "status": "active"
+  },
+  {
+   "id": "F15",
+   "type": "full",
+   "label": "",
+   "hash": "f866baa3b79c9c590e5221f6b87b17a51fcdf7671c6af7aa61102ddde6005988",
+   "status": "active"
+  },
+  {
+   "id": "F16",
+   "type": "full",
+   "label": "",
+   "hash": "7088259ac8826d8287852e4b82aee2823847f63fde349f4f9b53fd93c5235ed8",
+   "status": "active"
+  },
+  {
+   "id": "F17",
+   "type": "full",
+   "label": "",
+   "hash": "c2bf36c318980fb48421e661005851b221bfff321dc0ef4093741d19e778aba7",
+   "status": "active"
+  },
+  {
+   "id": "F18",
+   "type": "full",
+   "label": "",
+   "hash": "227a163b4d36cd5c67046e612432d4cbe14b4444d2cb9d0eb81aeec19e62e18e",
+   "status": "active"
+  },
+  {
+   "id": "F19",
+   "type": "full",
+   "label": "",
+   "hash": "3eb1b6799e4eecd6d23b8d72f087b193c6510b7e342475f98917a8bb9554fe79",
+   "status": "active"
+  },
+  {
+   "id": "F20",
+   "type": "full",
+   "label": "",
+   "hash": "99d80958a7b150fcc96a948ecdf32b7ce107f058ad53fa6def739f70a7c84984",
+   "status": "active"
+  }
+ ]
+}
