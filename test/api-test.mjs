@@ -122,7 +122,7 @@ try {
   const urow = ov.users.find(u => u.id === UID);
   ok(urow.credits_used === 7 && urow.cost_usd > 0, `admin sees usage per student (7 credits, $${urow.cost_usd.toFixed(5)})`);
   const s1 = ov.byPlan.find(b => b.plan === 's1');
-  ok(s1.ai_revenue_pkr === 1000 && s1.revenue_pkr === 2500 && s1.ai_cost_pkr > 0, 'admin: revenue vs AI cost per plan');
+  ok(s1.ai_revenue_pkr >= 1000 && s1.revenue_pkr >= 2500 && s1.ai_cost_pkr > 0 && s1.ai_users >= 1, 'admin: revenue vs AI cost per plan');
   // upgrade = pay the difference
   const up = (await call('/api/quote', { token: T, body: { plan: 's5', ai: true, subjects: ['maths', 'biology', 'chemistry', 'physics', 'history'] } })).j;
   ok(up.kind === 'upgrade' && up.amount === 8500 - 2500, 'upgrade to 5 subjects pays the difference (Rs 6,000)');
@@ -154,10 +154,16 @@ try {
   ok((await call('/api/content/original_questions.json', { legacy: 'f'.repeat(64) })).status === 401, 'unknown device hash refused');
   const email3 = `student3-${rnd}@demo.test`;
   const T3 = (await call('/api/auth/signup', { body: { email: email3, password: pw } })).j.token;
-  const cv = await call('/api/redeem', { token: T3, body: { legacyHash: hashOf('F07') } });
+  // pick an F-code not yet moved to an account (the preview database keeps earlier test runs)
+  let cv, FID;
+  for (const n of [...Array(18).keys()].map(i => i + 3).sort(() => Math.random() - 0.5)) {
+    FID = 'F' + String(n).padStart(2, '0');
+    cv = await call('/api/redeem', { token: T3, body: { legacyHash: hashOf(FID) } });
+    if (cv.status !== 409) break;
+  }
   ok(cv.status === 200 && cv.j.ent.plan === 's1' && cv.j.ent.ai && cv.j.ent.subjects.includes('maths'), 'old F-code converts to Maths + AI on an account');
   const T4 = (await call('/api/auth/signup', { body: { email: `student4-${rnd}@demo.test`, password: pw } })).j.token;
-  ok((await call('/api/redeem', { token: T4, body: { legacyHash: hashOf('F07') } })).status === 409, 'a converted code cannot move to a second account');
+  ok((await call('/api/redeem', { token: T4, body: { legacyHash: hashOf(FID) } })).status === 409, 'a converted code cannot move to a second account');
   // admin edits prices
   ov = (await call('/api/admin/overview', { token: AT })).j;
   const s1p = ov.plans.find(p => p.id === 's1');
@@ -179,6 +185,11 @@ try {
   // admin endpoints never return plain codes or hashes
   ov = (await call('/api/admin/overview', { token: AT })).j;
   ok(!JSON.stringify(ov).includes(conf.code) && !JSON.stringify(ov).includes('code_hash') && !JSON.stringify(ov).includes('pw_hash'), 'admin overview has no codes, code hashes or password hashes');
+  if (process.env.RESET_AFTER) {
+    const rs = await call('/api/admin/demo-reset', { token: AT, body: {} });
+    const ov2 = (await call('/api/admin/overview', { token: AT })).j;
+    ok(rs.status === 200 && ov2.payments.length === 0 && ov2.codes.length === 0 && ov2.users.every(u => /admin/.test(u.email) || u.email === ADMIN), 'demo reset wipes test data (admins kept)');
+  }
 } catch (e) { fail++; console.log('FAIL exception', e.stack); }
 console.log(`\n${pass} passed, ${fail} failed`);
 if (srv) srv.kill();

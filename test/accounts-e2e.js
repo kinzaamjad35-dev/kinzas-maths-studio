@@ -127,7 +127,7 @@ const api = (page, p, body) => page.evaluate((p, body) => Account.apiJson(p, bod
     await admin.waitForSelector(`.pay-row[data-ref="${ref}"]`, { timeout: 15000 }).catch(async (e) => { await shot(admin, 'debug-admin'); console.log(await admin.evaluate(() => document.getElementById('main').innerText.slice(0, 500))); throw e; });
     await shot(admin, 'acct-08-admin-payments');
     await admin.click(`.pay-row[data-ref="${ref}"] .confirm-activate`);
-    await sleep(1200);
+    await admin.waitForFunction((r) => !document.querySelector(`.pay-row[data-ref="${r}"]`) && document.querySelector('.admin-tabs'), { timeout: 15000 }, ref).catch(() => null);
     ok(!(await admin.$(`.pay-row[data-ref="${ref}"]`)), 'admin confirmed the payment');
     // 5. student is unlocked
     await page.goto(BASE, { waitUntil: 'networkidle2' }); await ready(page);

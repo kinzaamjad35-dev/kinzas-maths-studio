@@ -124,6 +124,8 @@
         const out = { payment_instructions: { jazzcash: jc.value, bank: bk.value, note: nt.value } };
         for (const [k, i] of nums) out[k] = Number(i.value);
         await api_("settings", { settings: out }); toast("Settings saved", "ok"); go("admin");
-      } }, "Save settings"));
+      } }, "Save settings"),
+      Account.cfg && Account.cfg.demo ? h("div", { class: "card", style: { marginTop: "18px" } }, h("b", {}, "Preview only: "), "wipe all demo accounts, payments and codes and start again. ",
+        h("button", { class: "btn bad sm", id: "demo-reset", onclick: async () => { if (!confirm("Delete ALL demo data on this preview?")) return; await api_("demo-reset", {}); toast("Demo data reset", "ok"); setTimeout(() => location.reload(), 500); } }, "Reset demo data")) : null);
   }
 })();

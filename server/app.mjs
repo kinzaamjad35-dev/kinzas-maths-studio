@@ -1,6 +1,7 @@
 // One HTTP handler for every /api/* route (Vercel function + local dev server).
 import { q, one, beforeRequest, afterRequest } from './db.mjs';
-import { identify, authMode, adminEmails, demoSignup, demoLogin, ensureDemoAdmins, legacyEntry, legacyHashForCode } from './auth.mjs';
+import { identify, authMode, adminEmails, demoSignup, demoLogin, ensureDemoAdmins, legacyEntry, legacyHashForCode, _resetAuth as resetDemoAdmins } from './auth.mjs';
+import { seed as seedDefaults } from './seed.mjs';
 import { settings, plans, subjects, effective, quote, grant, parseJ } from './ent.mjs';
 import { content, fileCheck, fileUrl } from './content.mjs';
 import { aiCall, aiConfig, spendThisMonth } from './ai.mjs';
@@ -235,6 +236,14 @@ async function route(req, res) {
       if (p === '/api/admin/codes' && m === 'POST') {
         if (!(await one('select 1 from kms.plans where id=$1', [b.plan]))) throw new HttpError(400, 'PLAN', 'Unknown plan');
         return json(res, 200, { ok: true, code: await makeCode(admin, { plan: b.plan, subjects: b.subjects || (b.plan === 'all' || b.plan === 'tutor' ? ['*'] : ['maths']), ai: !!b.ai, role: b.role === 'tutor' ? 'tutor' : 'student', months: b.months == null ? 1 : Number(b.months) }) });
+      }
+      if (p === '/api/admin/demo-reset' && m === 'POST') {
+        if (authMode() !== 'demo' || process.env.DATABASE_URL) throw new HttpError(404, 'NOT_FOUND', 'Not found');
+        for (const t of ['ai_usage', 'legacy_conversions', 'unlock_codes', 'payments', 'entitlements', 'demo_auth', 'users', 'settings', 'plans']) await q(`delete from kms.${t}`);
+        await seedDefaults(q);
+        resetDemoAdmins();
+        await ensureDemoAdmins();
+        return json(res, 200, { ok: true });
       }
       if ((mm = p.match(/^\/api\/admin\/codes\/(\d+)\/revoke$/)) && m === 'POST') { await q("update kms.unlock_codes set status='revoked' where id=$1 and status='active'", [Number(mm[1])]); return json(res, 200, { ok: true }); }
     }
