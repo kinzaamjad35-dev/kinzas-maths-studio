@@ -1,0 +1,5 @@
+{
+  "name": "kinzas-maths-studio-preview",
+  "private": true,
+  "scripts": { "build": "node build.mjs" }
+}
