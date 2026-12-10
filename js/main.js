@@ -30,6 +30,7 @@ function updateAIStatus() {
 }
 function showAccessScreen() {
   document.body.classList.add("app-locked");
+  if (typeof Account !== "undefined" && Account.enabled) return Account.showGate();
   const codeIn = h("input", { type: "text", id: "access-code", placeholder: "Access code", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", "aria-label": "Access code" });
   const msg = h("div", { class: "gate-msg", role: "alert" });
   const btn = h("button", { class: "btn big", type: "submit" }, "Unlock");
@@ -78,17 +79,20 @@ async function startApp() {
     nav.append(h("button", { "data-go": it[0], onclick: () => go(it[0]) }, h("span", { class: "ico" }, it[1]), it[2]));
   }
   $(".brand").addEventListener("click", () => go("home"));
+  if (typeof Account !== "undefined" && Account.enabled) Account.decorateNav(nav);
   if (!Access.appUnlocked()) return;
   const [d, st] = await Promise.all([api.loadData(), api.storeGet()]);
   S.store = st || {};
   initData(d);
   updateAIStatus();
+  if (typeof Account !== "undefined" && Account.enabled) Account.afterStart();
   go("home");
   walkthrough(false);
   window.__ready = true;
 }
 // Re-check the device's code against codes.json when the tab comes back into view or the internet returns.
 async function recheckAccess() {
+  if (typeof Account !== "undefined" && Account.signedIn) return Account.recheck();
   const { before, after, roleBefore, roleAfter } = await Access.recheck();
   if (roleBefore !== roleAfter) {
     location.reload();
@@ -106,7 +110,9 @@ document.addEventListener("visibilitychange", () => {
 });
 window.addEventListener("online", () => recheckAccess());
 (async function boot() {
+  if (typeof Account !== "undefined") await Account.init(); // accounts site only; a no-op where there is no /api
   await Access.init();
+  if (typeof Account !== "undefined") Account.applyToAccess();
   if (Access.appUnlocked()) startApp();
   else showAccessScreen();
 })();

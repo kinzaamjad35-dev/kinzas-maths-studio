@@ -114,13 +114,21 @@ const Access = /* @__PURE__ */ (() => {
     level = null;
     role = null;
   }
-  const appUnlocked = () => level === "app" || level === "full";
-  const aiUnlocked = () => level === "full";
-  return { init, tryCode, recheck, lockDevice, appUnlocked, aiUnlocked, AI_LOCKED_MSG, get level() {
-    return level;
+  // A signed-in account (js/account.js) overrides the device code: { level: "app"|"full", role: "student"|"tutor" }.
+  let acct = null;
+  const lv = () => (acct ? acct.level : level), rl = () => (acct ? acct.role : role);
+  const appUnlocked = () => lv() === "app" || lv() === "full";
+  const aiUnlocked = () => lv() === "full";
+  const setAccount = (a) => { acct = a || null; };
+  return { init, tryCode, recheck, lockDevice, appUnlocked, aiUnlocked, setAccount, AI_LOCKED_MSG, get level() {
+    return lv();
   }, get role() {
+    return rl();
+  }, get deviceRole() {
     return role;
-  }, isTutor: () => role === "tutor" };
+  }, get deviceLevel() {
+    return level;
+  }, isTutor: () => rl() === "tutor" };
 })();
 // Used by the AI layer.
 const AILock = { isUnlocked: () => Access.aiUnlocked(), LOCKED_MSG: Access.AI_LOCKED_MSG };

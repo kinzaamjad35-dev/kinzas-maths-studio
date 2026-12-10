@@ -60,8 +60,9 @@ function renderOriginalPapers(root) {
       h('p', { class: 'muted small' }, `${papers.length} full papers (80 marks, 1 h 30 min each) · ${nq} original questions, each with a hint, worked solution and mark scheme. Independent practice material written in the style of AQA GCSE Mathematics (8300) — not produced or endorsed by AQA.`));
     const t = h('table', { class: 't' }, h('tr', {}, ['Mock set', 'Paper', 'Tier', 'Questions', 'Marks', 'Question paper', 'Mark scheme', ''].map(x => h('th', {}, x))));
     for (const s of sets) for (const p of papers.filter(p => p.set === s && (st.tier === 'B' || p.tier[0] === st.tier)).sort((a, b) => (a.tier + a.paper > b.tier + b.paper ? 1 : -1))) {
-      t.append(h('tr', {}, h('td', {}, 'Original Mock Set ' + s), h('td', {}, `Paper ${p.paper}${p.tier[0]} (${p.calculator ? 'calculator' : 'non-calculator'})`), h('td', {}, p.tier), h('td', {}, p.questions), h('td', {}, p.total_marks),
-        h('td', {}, h('button', { class: 'btn ghost sm', onclick: () => api.openPdf(p.files.QP) }, 'Open')), h('td', {}, h('button', { class: 'btn ghost sm', onclick: () => api.openPdf(p.files.MS) }, 'Open')),
+      const lk = p.locked; // accounts site: papers outside the free sample (server marks them)
+      t.append(h('tr', { class: lk ? 'locked-row' : '' }, h('td', {}, (lk ? '🔒 ' : '') + 'Original Mock Set ' + s), h('td', {}, `Paper ${p.paper}${p.tier[0]} (${p.calculator ? 'calculator' : 'non-calculator'})`), h('td', {}, p.tier), h('td', {}, p.questions), h('td', {}, p.total_marks),
+        h('td', {}, h('button', { class: 'btn ghost sm', onclick: () => api.openPdf(p.files.QP) }, lk ? '🔒 Unlock' : 'Open')), h('td', {}, h('button', { class: 'btn ghost sm', onclick: () => api.openPdf(p.files.MS) }, lk ? '🔒 Unlock' : 'Open')),
         h('td', {}, h('button', { class: 'btn line sm', onclick: () => { S.origPaper = p.id; go('originals'); } }, 'Questions →'))));
     }
     box.append(t);
@@ -87,6 +88,7 @@ SCREENS.originals = (root) => {
     const run = () => { S.origPaper = sel.value; out.innerHTML = ''; const p = S.paperById[sel.value]; const qs = S.originalQuestions.filter(q => q.paper === sel.value).sort((a, b) => a.n - b.n);
       out.append(h('div', { class: 'card row' }, h('b', {}, p.label), h('span', { class: 'muted' }, `${qs.length} questions · ${p.total_marks} marks · 1 hour 30 minutes · ${p.calculator ? 'calculator allowed' : 'non-calculator'}`),
         h('button', { class: 'btn ghost sm', onclick: () => api.openPdf(p.files.QP) }, 'Open question paper'), h('button', { class: 'btn ghost sm', onclick: () => api.openPdf(p.files.MS) }, 'Open mark scheme')));
+      if (p.locked && !qs.length) out.append(h('div', { class: 'card row locked-paper' }, h('span', {}, '🔒 This mock paper is part of the full Maths plan.'), h('button', { class: 'btn sm', onclick: () => go('plans') }, '🔓 Unlock Maths')));
       qs.forEach(q => out.append(originalCard(q))); };
     sel.addEventListener('change', run);
     view.append(h('div', { class: 'card row' }, field('Mock paper', sel)), out); if (papers.length) run();
