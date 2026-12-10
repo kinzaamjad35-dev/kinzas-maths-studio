@@ -71,7 +71,8 @@ function renderOriginalPapers(root) {
 
 SCREENS.originals = (root) => {
   const student = S.edition === 'student';
-  root.append(h('h1', {}, '✨ Original mock papers'), h('p', { class: 'sub' }, 'Original AQA-style GCSE Maths questions with hints, full worked solutions and mark schemes. Browse a whole mock paper, or practise one topic at a time.'));
+  root.append(h('h1', {}, student ? '✨ Mock papers' : '✨ AQA-style papers'), h('p', { class: 'sub' }, 'Original AQA-style GCSE Maths mock papers and questions with hints, full worked solutions and mark schemes. Browse a whole mock paper, or practise one topic at a time.'));
+  if (!student) root.append(categoryBar('style'));
   const tabs = h('div', { class: 'chips', style: { marginBottom: '12px' } }); const view = h('div', {});
   const st = S.origView = S.origView || { tab: S.origPaper ? 'paper' : 'topic', tier: 'B', band: 'any', q: '' };
   if (S.origPaper) st.tab = 'paper';
@@ -114,6 +115,15 @@ SCREENS.originals = (root) => {
   updateWS();
 };
 
+// ---- tutor view: two clear categories of papers ----
+function categoryBar(active) {
+  const nA = S.papers.filter(p => !isOriginal(p)).length, nO = (S.originalPapers || []).length;
+  const C = (id, ico, title, desc, target) => h('button', { class: 'catbtn' + (active === id ? ' on' : ''), onclick: () => { if (active !== id) go(target); } },
+    h('span', { class: 'ico' }, ico), h('span', {}, h('b', {}, title), h('small', {}, desc)));
+  return h('div', { class: 'catbar' },
+    C('aqa', '📄', 'AQA original papers', `${nA} real past papers (2017–2025) · by topic or by paper`, 'papers'),
+    C('style', '✨', 'AQA-style papers', `${nO} original mock papers · by topic or by paper`, 'originals'));
+}
 // ---- navigation + student edition ----
 (function setupOriginalsNav() {
   // student (sellable) edition: no AQA-only screens
@@ -133,13 +143,20 @@ SCREENS.originals = (root) => {
       document.title = "Kinza's Maths Studio — GCSE Maths";
       walkthrough = () => {};
       SCREENS.home = studentHome;
+      const ob = document.querySelector('#nav button[data-go="originals"]'); if (ob) ob.lastChild.textContent = 'Mock papers';
+      const pl = document.querySelector('#nav button[data-go="planner"]'); if (pl) pl.lastChild.textContent = 'Revision plan';
+    } else {
+      // tutor view: two clearly named categories
+      const pb = document.querySelector('#nav button[data-go="papers"]'); if (pb) pb.lastChild.textContent = 'AQA original papers';
+      const ob = document.querySelector('#nav button[data-go="originals"]'); if (ob) ob.lastChild.textContent = 'AQA-style papers';
     }
   };
 })();
 
 function studentHome(root) {
   const nP = (S.originalPapers || []).length, nQ = (S.originalQuestions || []).length;
-  root.append(h('h1', {}, 'GCSE Maths practice ✨'), h('p', { class: 'sub' }, 'Full mock papers and topic practice with hints, worked solutions and mark schemes.'));
+  const nm = typeof tutorName === 'function' ? tutorName() : '';
+  root.append(h('h1', {}, nm ? `Hello ${nm} 👋` : 'Hello 👋'), h('p', { class: 'sub' }, 'GCSE Maths practice ✨ Full mock papers and topic practice with hints, worked solutions and mark schemes.'));
   const T = (id, ico, col, title, desc) => h('button', { class: 'tile', onclick: () => go(id) }, h('div', { class: 'ti', style: { background: col } }, ico), h('b', {}, title), h('span', {}, desc));
   root.append(h('h2', {}, 'Practise'), h('div', { class: 'tiles' },
     T('originals', '✨', '#8a5cf6', 'Mock papers', `${nP} full papers (Foundation & Higher), 80 marks each, with mark schemes.`),

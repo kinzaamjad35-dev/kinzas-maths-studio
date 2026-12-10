@@ -101,8 +101,9 @@ async function exportWorksheet() {
 }
 SCREENS.papers = (root) => {
   const student = S.edition === "student";
-  const st = S.paperState = S.paperState || { q: "", tier: "B", paper: "any", from: 2017, to: 2026, extras: true, source: student ? "original" : "all", band: "any" };
-  root.append(h("h1", {}, student ? "📄 Exam questions by topic" : "📄 Past paper questions"), h("p", { class: "sub" }, student ? "Type a topic and press Search. You get every matching original exam-style question, with a hint, a full worked solution and the mark scheme." : "Type a topic and press Search. You get every matching question from AQA past papers and the Original question bank, with mark schemes. Use “Source” to show only one of them."));
+  const st = S.paperState = S.paperState || { q: "", tier: "B", paper: "any", from: 2017, to: 2026, extras: true, source: student ? "original" : "aqa", band: "any" };
+  root.append(h("h1", {}, student ? "📄 Exam questions by topic" : "📄 AQA original papers"), h("p", { class: "sub" }, student ? "Type a topic and press Search. You get every matching original exam-style question, with a hint, a full worked solution and the mark scheme." : "The real AQA GCSE Maths 8300 past papers (2017–2025): search by topic, or browse paper by paper. “Source” can also mix in the AQA-style papers."));
+  if (!student && typeof categoryBar === "function") root.append(categoryBar("aqa"));
   const pick = unitPicker({ value: st.q });
   const tierS = h("select", {}, [["B", "Both tiers"], ["F", "Foundation"], ["H", "Higher"]].map(([v, l]) => h("option", { value: v, selected: st.tier === v }, l)));
   const paperS = h("select", {}, [["any", "Any paper"], ["1", "Paper 1 (non-calc)"], ["2", "Paper 2 (calc)"], ["3", "Paper 3 (calc)"]].map(([v, l]) => h("option", { value: v, selected: st.paper === v }, l)));
@@ -208,14 +209,14 @@ SCREENS.papers = (root) => {
       browseView.classList.add("hidden");
       $$(".chip", tabs).forEach((c) => c.classList.remove("on"));
       e.target.classList.add("on");
-    } }, "Search by topic"),
+    } }, student ? "Search by topic" : "By topic"),
     h("button", { class: "chip", onclick: (e) => {
       browseView.classList.remove("hidden");
       searchView.classList.add("hidden");
       $$(".chip", tabs).forEach((c) => c.classList.remove("on"));
       e.target.classList.add("on");
       renderBrowse(browseView);
-    } }, student ? "All mock papers" : "All papers & updates")
+    } }, student ? "All mock papers" : "By paper (all papers & updates)")
   );
   root.append(
     tabs,
@@ -232,7 +233,7 @@ SCREENS.papers = (root) => {
 };
 function renderBrowse(root) {
   root.innerHTML = "";
-  if (typeof renderOriginalPapers === "function") {
+  if (S.edition === "student" && typeof renderOriginalPapers === "function") {
     const box = h("div", {});
     renderOriginalPapers(box);
     root.append(box);

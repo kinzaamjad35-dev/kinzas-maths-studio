@@ -89,7 +89,11 @@ async function startApp() {
 }
 // Re-check the device's code against codes.json when the tab comes back into view or the internet returns.
 async function recheckAccess() {
-  const { before, after } = await Access.recheck();
+  const { before, after, roleBefore, roleAfter } = await Access.recheck();
+  if (roleBefore !== roleAfter) {
+    location.reload();
+    return;
+  }
   if (before === after) return;
   if (!after || (before === "full" && after === "app")) {
     location.reload();

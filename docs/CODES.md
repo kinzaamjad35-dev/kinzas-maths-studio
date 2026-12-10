@@ -12,9 +12,22 @@ There are two kinds of code:
 | **app** | `MA-` | The whole app, **without** the AI tools |
 | **full** | `MF-` | The whole app **and** the AI tools |
 
+## Roles: tutor or student
+
+Every code also has a **role**, which decides what the device can see:
+
+| Role | Who | What they see |
+|---|---|---|
+| **tutor** | F01 (Nimrah), F02 (Kinza) and any new tutor codes | Everything: **AQA original papers** (the real 2017–2025 past papers, mark schemes and examiner reports) **and AQA-style papers** (our original mock sets), plus the tutor tools (examiner reports, teaching tips, notes → slides, lesson plans, timetable) |
+| **student** | every other code (A01–A20, F03–F20) and **the default for new codes** | **Only** the AQA-style original papers and questions (with hints, worked solutions and mark schemes), explanations, solving, practice and the revision planner. No AQA files are requested or linked, and the tutor tools are hidden. |
+
+The role is separate from the type: **app vs full still decides the AI tools**. A student with a FULL code gets the AI tools; a student with an APP code doesn't.
+
+If a device switches role (for example a tutor code is revoked, or a student types a tutor code in Settings), the page reloads into the right view.
+
 ## Where things are
 
-- **`codes.json`** (in this repo, so it is public) holds a scrambled fingerprint (a salted SHA-256 hash) of each code, plus its type, label and status. Nobody can work out a code from its fingerprint. The app reads this file every time it loads.
+- **`codes.json`** (in this repo, so it is public) holds a scrambled fingerprint (a salted SHA-256 hash) of each code, plus its type, role, label and status. Nobody can work out a code from its fingerprint. The app reads this file every time it loads.
 - **The plain codes** are only in a private file on the box: `/workspace/private/maths-studio-unlock-codes.txt`. Only the owner can read it, and it is never uploaded to GitHub.
 - **`tools/codes.js`** is the small tool that changes both files for you.
 
@@ -23,12 +36,13 @@ There are two kinds of code:
 Run these on the box, inside the repo folder:
 
 ```bash
-# See every code: ID, type, status, label and the plain code
+# See every code: ID, type, role, status, label and the plain code
 node tools/codes.js list
 
-# Make a new code
+# Make a new code (students are the default role)
 node tools/codes.js add --type app  --label "Ayesha"
 node tools/codes.js add --type full --label "Bilal"
+node tools/codes.js add --type full --role tutor --label "New tutor"
 
 # Cancel a code (the devices that used it get locked again)
 node tools/codes.js revoke --label "Ayesha"
@@ -61,3 +75,5 @@ After GitHub Pages redeploys (usually a minute or two), devices pick up the new 
 - Give each student their own code and put their name in `--label`, so you can revoke just that student later.
 - Use `list` to see which plain code belongs to which label.
 - This is a lock inside the web page. Someone technical could get around it, and the site's files can still be downloaded directly. It stops ordinary users, not determined experts.
+- The same goes for roles: the student view never requests, lists or links the AQA past-paper files, but they are still on the website, so someone who knows the exact address could open them.
+- `rotate` keeps the role of the code it replaces.

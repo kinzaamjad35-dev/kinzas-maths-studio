@@ -714,7 +714,12 @@ SCREENS.settings = (root) => {
     const codeIn = h("input", { type: "text", class: "grow", placeholder: "Enter your unlock code", autocomplete: "off", autocapitalize: "characters", spellcheck: "false" });
     const msg = h("div", { class: "small", style: { marginTop: "8px" } });
     const unlock = async () => {
+      const roleBefore = Access.role;
       const r = await Access.tryCode(codeIn.value);
+      if (r === "full" && Access.role !== roleBefore) {
+        location.reload();
+        return;
+      }
       if (r === "full") {
         toast("AI tools unlocked on this device 🎉", "ok");
         updateAIStatus();
@@ -819,7 +824,7 @@ SCREENS.settings = (root) => {
       )
     ),
     h("h2", {}, "About"),
-    h("div", { class: "card small" }, h("p", {}, "Kinza's Maths Studio · web version 1.1 · AQA GCSE Mathematics 8300. Your AI key is stored only in this browser and is sent only to Google/xAI."), h("p", { class: "muted" }, "Past papers, mark schemes and examiner reports are © AQA and are included for private tutoring use. AI answers can occasionally be wrong — always check before using them with students."))
+    h("div", { class: "card small" }, h("p", {}, "Kinza's Maths Studio · web version 1.1 · AQA GCSE Mathematics 8300. Your AI key is stored only in this browser and is sent only to Google/xAI."), h("p", { class: "muted" }, S.edition === "student" ? "Mock papers, questions, worked solutions and mark schemes are original material © Kinza's Maths Studio, written in the style of AQA GCSE Mathematics (8300); not produced or endorsed by AQA. AI answers can occasionally be wrong — always check them." : "Past papers, mark schemes and examiner reports are © AQA and are included for private tutoring use. AQA-style mock papers are original material © Kinza's Maths Studio. AI answers can occasionally be wrong — always check before using them with students."))
   );
 };
 function walkthrough(force) {

@@ -5,6 +5,8 @@
 // Each device stores only the salted hash of the code it used (localStorage "nms.access").
 // On every load the stored hash is re-checked against codes.json (fetched network-first),
 // so a revoked code re-locks that device the next time the device is online.
+// Each code also has a ROLE: "tutor" codes see the full edition (AQA past papers + AQA-style papers);
+// every other code ("student", the default when a role is missing) sees ONLY the AQA-style original papers.
 // There is no grandfathering: a device without a valid stored hash always sees the access screen.
 const Access = /* @__PURE__ */ (() => {
   const LS = "nms.access";
@@ -12,6 +14,7 @@ const Access = /* @__PURE__ */ (() => {
   const AI_LOCKED_MSG = "AI tools are part of the paid plan — ask your tutor for an unlock code.";
   let level = null; // null = locked, "app" = app only, "full" = app + AI
   let codes = null; // parsed codes.json
+  let role = null; // null = locked, "student" or "tutor"
   const enc = new TextEncoder();
   async function sha(s) {
     const buf = await crypto.subtle.digest("SHA-256", enc.encode(s));
@@ -74,6 +77,7 @@ const Access = /* @__PURE__ */ (() => {
     const saved = lsGet(LS);
     const entry = findActive(saved);
     level = entry ? entry.type : null;
+    role = entry ? entry.role === "tutor" ? "tutor" : "student" : null;
     return level;
   }
   async function init() {
@@ -90,27 +94,33 @@ const Access = /* @__PURE__ */ (() => {
       evaluate();
       return null;
     }
-    if (level === "full" && entry.type === "app") return "full";
+    // An APP code never downgrades a FULL device, and a student code never replaces a tutor code on a device.
+    const r = entry.role === "tutor" ? "tutor" : "student";
+    if (level === "full" && entry.type === "app" || role === "tutor" && r === "student") return level;
     lsSet(LS, entry.hash);
     level = entry.type;
+    role = r;
     return level;
   }
   // Re-check the stored hash against the latest codes.json (e.g. when the tab becomes visible again).
   async function recheck() {
-    const before = level;
+    const before = level, roleBefore = role;
     await loadCodes();
     evaluate();
-    return { before, after: level };
+    return { before, after: level, roleBefore, roleAfter: role };
   }
   function lockDevice() {
     lsSet(LS, null);
     level = null;
+    role = null;
   }
   const appUnlocked = () => level === "app" || level === "full";
   const aiUnlocked = () => level === "full";
   return { init, tryCode, recheck, lockDevice, appUnlocked, aiUnlocked, AI_LOCKED_MSG, get level() {
     return level;
-  } };
+  }, get role() {
+    return role;
+  }, isTutor: () => role === "tutor" };
 })();
 // Used by the AI layer.
 const AILock = { isUnlocked: () => Access.aiUnlocked(), LOCKED_MSG: Access.AI_LOCKED_MSG };

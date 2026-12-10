@@ -241,7 +241,10 @@ const WEB = (() => {
         }
       };
       // edition: "full" (AQA past papers + original bank) or "student" (original bank only; AQA files are never fetched)
-      const edition = (await opt("edition.json", {})).edition === "student" ? "student" : "full";
+      // The access code's role decides the edition: tutor codes see the full edition, every other code the student edition.
+      // data/edition.json {"edition":"student"} can force the student edition for everyone.
+      const forced = (await opt("edition.json", {})).edition === "student";
+      const edition = !forced && typeof Access !== "undefined" && Access.isTutor() ? "full" : "student";
       const student = edition === "student";
       const [spec, papers, questions, videos, oq, op] = await Promise.all([get(student ? "spec_student.json" : "spec.json").catch(() => get("spec.json")), student ? { papers: [], reports: [], snapshots: [] } : get("papers.json"), student ? [] : get("questions.json"), get("videos.json"), opt("original_questions.json", []), opt("original_papers.json", { papers: [] })]);
       const extra = student ? { papers: [], questions: [] } : await idbGet("extra") || { papers: [], questions: [] };
@@ -268,6 +271,7 @@ const WEB = (() => {
       return true;
     },
     openPdf(name, page) {
+      if (typeof S !== "undefined" && S.edition === "student" && !/^original\//.test(name)) return Promise.resolve({ ok: false });
       const hash = page ? "#page=" + page : "";
       if (/^import-/.test(name)) {
         const w = window.open("", "_blank");

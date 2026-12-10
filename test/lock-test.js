@@ -92,6 +92,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   check('APP code does not unlock AI', (await page.evaluate(() => Access.aiUnlocked())) === false);
   // FULL code in settings unlocks AI
   await tryAi(FULL);
+  // F01 is a TUTOR code and A01 a STUDENT code: switching role reloads the page into the tutor (full) view
+  await page.waitForFunction('window.__ready === true', { timeout: 30000 }); await sleep(500);
+  check('student → tutor code switches to the full edition', (await page.evaluate(() => Access.role + '/' + S.edition)) === 'tutor/full');
+  await page.evaluate(() => { closeModal(); S.store.walkDone = true; go('settings'); }); await sleep(300);
   check('FULL code in Settings unlocks AI', (await page.evaluate(() => Access.aiUnlocked())) === true);
   check('sidebar pill no longer locked', (await page.$eval('#ai-status', e => e.textContent)) !== 'AI: locked', await page.$eval('#ai-status', e => e.textContent));
   const st2 = await page.$eval('#main', e => e.innerText);
@@ -150,10 +154,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const os = require('os');
   const dir = fs.mkdtempSync(os.tmpdir() + '/revoke-');
   const site = dir + '/site';
-  execSync(`mkdir -p ${site} && cd /workspace/ailock/clone && git ls-files -co --exclude-standard | grep -v '^test/' | tar cf - -T - | tar xf - -C ${site}`);
+  execSync(`mkdir -p ${site} && cd ${require('path').resolve(__dirname, '..')} && git ls-files -co --exclude-standard | grep -v '^test/' | tar cf - -T - | tar xf - -C ${site}`);
   const priv = dir + '/priv.txt'; fs.copyFileSync('/workspace/private/maths-studio-unlock-codes.txt', priv); fs.chmodSync(priv, 0o600);
   const env = { ...process.env, CODES_JSON: site + '/codes.json', PRIVATE_CODES: priv };
-  const tool = (...a) => execSync(`node /workspace/ailock/clone/tools/codes.js ${a.join(' ')}`, { env, encoding: 'utf8' });
+  const tool = (...a) => execSync(`node ${require('path').resolve(__dirname, '../tools/codes.js')} ${a.join(' ')}`, { env, encoding: 'utf8' });
   const ids = fs.readFileSync(priv, 'utf8').split('\n').map(l => l.match(/^([AF]\d\d)\.\s+(\S+)/)).filter(Boolean);
   const APP2 = ids.find(m => m[1] === 'A02')[2], FULL3 = ids.find(m => m[1] === 'F03')[2];
   const srv = spawn('python3', ['-m', 'http.server', '8092', '--directory', site], { stdio: 'ignore' });

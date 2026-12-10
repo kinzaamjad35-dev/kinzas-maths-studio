@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Owner tool for Kinza's Maths Studio access codes.
 //   node tools/codes.js list
-//   node tools/codes.js add    --type app|full --label "NAME"
+//   node tools/codes.js add    --type app|full [--role student|tutor] --label "NAME"
 //   node tools/codes.js revoke --label "NAME"      (or --id F03)
 //   node tools/codes.js rotate --label "NAME"      (or --id F03)
 // codes.json (in the repo) holds only salted hashes. The plain codes are kept ONLY in the
@@ -19,12 +19,14 @@ function usage(msg) {
   if (msg) console.error("Error: " + msg + "\n");
   console.error(`Usage:
   node tools/codes.js list
-  node tools/codes.js add    --type app|full --label "NAME"
+  node tools/codes.js add    --type app|full [--role student|tutor] --label "NAME"
   node tools/codes.js revoke --label "NAME"   (or --id F03)
   node tools/codes.js rotate --label "NAME"   (or --id F03)
 
   app  = unlocks the whole app, WITHOUT the AI tools
-  full = unlocks the whole app AND the AI tools`);
+  full = unlocks the whole app AND the AI tools
+  --role student (default) = sees ONLY the AQA-style original papers and questions
+  --role tutor             = sees everything, including the real AQA past papers`);
   process.exit(msg ? 1 : 0);
 }
 function parseArgs(argv) {
@@ -65,6 +67,7 @@ function writePrivate(rows, json) {
     "",
     "APP codes (ID starts A, code starts MA-): unlock the whole app, WITHOUT the AI tools.",
     "FULL codes (ID starts F, code starts MF-): unlock the whole app AND the AI tools.",
+    "Roles are kept in codes.json: tutor codes see the real AQA past papers too; student codes (the default) see only the AQA-style original papers.",
     "Manage with: node tools/codes.js list|add|revoke|rotate  (see docs/CODES.md in the repo).",
     "",
     "== APP codes (app only, no AI) ==",
@@ -125,26 +128,29 @@ const json = readJson();
 
 if (cmd === "list") {
   const rows = readPrivate();
-  console.log("ID   TYPE  STATUS   LABEL                 PLAIN CODE");
+  console.log("ID   TYPE  ROLE     STATUS   LABEL                 PLAIN CODE");
   for (const c of json.codes) {
     const r = rows.find((x) => x.id === c.id);
     const hashOk = r ? (hashCode(json.salt, r.code) === c.hash ? "" : "  (hash mismatch!)") : "  (plain code not in private file)";
-    console.log(`${c.id.padEnd(4)} ${c.type.padEnd(5)} ${(c.status || "active").padEnd(8)} ${(c.label || "-").padEnd(21)} ${r ? r.code : "-"}${hashOk}`);
+    console.log(`${c.id.padEnd(4)} ${c.type.padEnd(5)} ${(c.role === "tutor" ? "tutor" : "student").padEnd(8)} ${(c.status || "active").padEnd(8)} ${(c.label || "-").padEnd(21)} ${r ? r.code : "-"}${hashOk}`);
   }
   const act = (t) => json.codes.filter((c) => c.type === t && c.status !== "revoked").length;
-  console.log(`\nActive: ${act("app")} app, ${act("full")} full.  Private file: ${PRIVATE}`);
+  const tut = json.codes.filter((c) => c.role === "tutor" && c.status !== "revoked").length;
+  console.log(`\nActive: ${act("app")} app, ${act("full")} full (${tut} tutor).  Private file: ${PRIVATE}`);
 } else if (cmd === "add") {
   const type = String(args.type || "");
   if (type !== "app" && type !== "full") usage("--type must be app or full");
+  const role = args.role === undefined ? "student" : String(args.role);
+  if (role !== "student" && role !== "tutor") usage("--role must be student or tutor");
   const label = typeof args.label === "string" ? args.label : "";
   const rows = syncPrivateMeta(json);
   const code = newCode(type, new Set(rows.map((r) => r.code)));
   const id = nextId(type, json);
-  json.codes.push({ id, type, label, hash: hashCode(json.salt, code), status: "active", created: new Date().toISOString().slice(0, 10) });
+  json.codes.push({ id, type, role, label, hash: hashCode(json.salt, code), status: "active", created: new Date().toISOString().slice(0, 10) });
   rows.push({ id, code, label, status: "active" });
   writeJson(json);
   writePrivate(rows, json);
-  console.log(`Added ${id} (${type}${label ? ', "' + label + '"' : ""}). The new code is saved in ${PRIVATE} (look for ${id}).`);
+  console.log(`Added ${id} (${type}, ${role}${label ? ', "' + label + '"' : ""}). The new code is saved in ${PRIVATE} (look for ${id}).`);
   console.log("Now publish codes.json (git add codes.json && git commit && git push) so the live site knows it.");
 } else if (cmd === "revoke" || cmd === "rotate") {
   const entry = findEntry(json, args);
@@ -155,7 +161,7 @@ if (cmd === "list") {
   if (cmd === "rotate") {
     const code = newCode(entry.type, new Set(rows.map((r) => r.code)));
     const id = nextId(entry.type, json);
-    json.codes.push({ id, type: entry.type, label: entry.label || "", hash: hashCode(json.salt, code), status: "active", created: new Date().toISOString().slice(0, 10) });
+    json.codes.push({ id, type: entry.type, role: entry.role === "tutor" ? "tutor" : "student", label: entry.label || "", hash: hashCode(json.salt, code), status: "active", created: new Date().toISOString().slice(0, 10) });
     rows = syncPrivateMeta(json);
     rows.push({ id, code, label: entry.label || "", status: "active" });
     msg += ` New replacement code: ${id} (saved in ${PRIVATE}).`;

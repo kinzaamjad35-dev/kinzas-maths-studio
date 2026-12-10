@@ -124,3 +124,8 @@ body.app-locked #sidebar,body.app-locked #main{visibility:hidden}
 .gate-msg{min-height:20px;margin-top:12px;color:var(--bad);font-weight:600;font-size:14px}
 .gate-foot{margin:10px 0 0}
 .pill.locked{background:#6b7090}
+
+.catbar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+.catbtn{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;border:2px solid var(--line,#e3e6ef);border-radius:14px;background:#fff;cursor:pointer;font:inherit}
+.catbtn .ico{font-size:24px}.catbtn b{display:block;font-size:15px}.catbtn small{display:block;color:var(--muted,#6b7280);margin-top:2px}
+.catbtn.on{border-color:var(--accent,#5b5bf0);background:var(--accent-soft,#eef0ff)}
