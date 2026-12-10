@@ -1,0 +1,91 @@
+// Plans, entitlements, credits and prices.
+import { q, one } from './db.mjs';
+import { monthKey, addMonths, HttpError } from './util.mjs';
+
+export async function settings() {
+  const rows = await q('select key, value from kms.settings');
+  const o = {};
+  for (const r of rows) o[r.key] = typeof r.value === 'string' ? JSON.parse(r.value) : r.value;
+  return o;
+}
+export async function plans() {
+  return q('select * from kms.plans order by sort');
+}
+export async function subjects() {
+  return q('select * from kms.subjects order by sort');
+}
+export const parseJ = (v, d) => (v == null ? d : typeof v === 'string' ? JSON.parse(v) : v);
+
+// Effective entitlement for an identity (account or legacy device).
+export async function effective(ident) {
+  if (!ident) return null;
+  if (ident.kind === 'legacy') {
+    const L = ident.legacy;
+    return { kind: 'legacy', plan: 'legacy', role: L.role, subjects: ['maths'], ai: L.type === 'full', aiMode: 'own-key', active: true, expires_at: null, legacyId: L.id };
+  }
+  const u = ident.user;
+  const e = await one('select * from kms.entitlements where user_id=$1', [u.id]) || { plan: 'free', subjects: [], ai: false, role: 'student' };
+  const now = Date.now();
+  const expired = !!(e.expires_at && new Date(e.expires_at).getTime() < now);
+  const paid = e.plan !== 'free' && !expired;
+  let subs = parseJ(e.subjects, []);
+  if (paid && (subs.includes('*') || e.plan === 'all' || e.plan === 'tutor')) subs = (await subjects()).map(s => s.id);
+  const plan = paid ? await one('select * from kms.plans where id=$1', [e.plan]) : null;
+  const ai = paid && !!e.ai;
+  const out = {
+    kind: 'account', plan: paid ? e.plan : 'free', storedPlan: e.plan, planName: plan ? plan.name : 'Free',
+    role: paid ? e.role : (e.role === 'tutor' && !e.expires_at ? 'tutor' : 'student'),
+    subjects: paid ? subs : [], ai, aiMode: ai ? 'server' : 'none', active: paid, expired, expires_at: e.expires_at,
+    group_discount: !!e.group_discount, chosenSubjects: parseJ(e.subjects, []), storedAi: !!e.ai,
+  };
+  if (ai) {
+    const used = await one('select coalesce(sum(credits),0)::int as c, coalesce(sum(cost_usd),0)::float as usd from kms.ai_usage where user_id=$1 and month=$2', [u.id, monthKey()]);
+    out.credits_total = (plan ? plan.ai_credits : 0) + (e.bonus_credits || 0);
+    out.credits_used = used.c;
+    out.credits_left = Math.max(0, out.credits_total - used.c);
+    out.cost_usd_month = used.usd;
+  }
+  return out;
+}
+export const hasSubject = (ent, s) => !!ent && (ent.subjects || []).includes(s);
+
+// Price for a plan (+AI), with group discount; and the upgrade difference against the current plan.
+export async function quote(user, { plan, ai, subjects: subs = [] }) {
+  const p = await one('select * from kms.plans where id=$1 and active', [plan]);
+  if (!p || p.id === 'free' || p.id === 'tutor') throw new HttpError(400, 'PLAN', 'Please choose a plan.');
+  const all = (await subjects()).map(s => s.id);
+  subs = [...new Set(subs)].filter(s => all.includes(s));
+  if (p.subjects_count < 999 && subs.length !== p.subjects_count) throw new HttpError(400, 'SUBJECTS', `Please choose exactly ${p.subjects_count} subject${p.subjects_count > 1 ? 's' : ''}.`);
+  if (p.subjects_count >= 999) subs = ['*'];
+  const st = await settings();
+  const e = await one('select * from kms.entitlements where user_id=$1', [user.id]);
+  const disc = e && e.group_discount ? Number(st.group_discount_pct || 0) : 0;
+  const price = (pl, withAi) => Math.round((withAi ? pl.ai_price_pkr : pl.price_pkr) * (100 - disc) / 100);
+  const full = price(p, ai);
+  let kind = 'new', amount = full, keepExpiry = null;
+  const active = e && e.plan !== 'free' && e.plan !== 'tutor' && (!e.expires_at || new Date(e.expires_at) > new Date());
+  if (active) {
+    const cur = await one('select * from kms.plans where id=$1', [e.plan]);
+    const curPrice = cur ? price(cur, !!e.ai) : 0;
+    const sameSubs = JSON.stringify([...parseJ(e.subjects, [])].sort()) === JSON.stringify([...subs].sort());
+    if (cur && cur.id === p.id && !!e.ai === !!ai && sameSubs) kind = 'renew';
+    else if (cur && full >= curPrice && cur.subjects_count <= p.subjects_count) { kind = 'upgrade'; amount = Math.max(0, full - curPrice); keepExpiry = e.expires_at; }
+    else kind = 'change'; // downgrade / different subjects: starts as a new month at full price
+  }
+  return { plan: p.id, planName: p.name, ai: !!ai, subjects: subs, full, amount, discount_pct: disc, kind, keepExpiry };
+}
+
+// Grant a plan (payment confirmed or unlock code redeemed).
+export async function grant(userId, { plan, subjects: subs, ai, role = 'student', months = 1, kind = 'new' }) {
+  const e = await one('select * from kms.entitlements where user_id=$1', [userId]);
+  const now = new Date();
+  let expires;
+  const curActive = e && e.expires_at && new Date(e.expires_at) > now;
+  if (kind === 'upgrade' && curActive) expires = new Date(e.expires_at);
+  else if (kind === 'renew' && curActive) expires = addMonths(e.expires_at, months);
+  else expires = months ? addMonths(now, months) : null;
+  await q(`insert into kms.entitlements(user_id,plan,subjects,ai,role,expires_at,updated_at) values($1,$2,$3::jsonb,$4,$5,$6,now())
+           on conflict (user_id) do update set plan=excluded.plan, subjects=excluded.subjects, ai=excluded.ai, role=excluded.role, expires_at=excluded.expires_at, updated_at=now()`,
+    [userId, plan, JSON.stringify(subs || []), !!ai, role, expires]);
+  return expires;
+}
