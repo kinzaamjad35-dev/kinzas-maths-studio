@@ -7,7 +7,23 @@ import { readFileSync } from 'node:fs';
 let BASE = process.env.BASE;
 const ADMIN = (process.env.ADMIN_EMAILS || 'admin1@demo.test').split(',')[0];
 const ADMIN_PW = process.env.DEMO_ADMIN_PASSWORD || (process.env.DEMO_ADMIN_PASSWORD = crypto.randomBytes(12).toString('hex'));
-let srv;
+let srv, srv2, BASES = null;
+if (!BASE && process.env.MULTI) {
+  // two server processes sharing one snapshot folder = two Vercel instances sharing the Blob
+  const dir = '/tmp/kms-multi-' + crypto.randomBytes(3).toString('hex');
+  const env = { ...process.env, ADMIN_EMAILS: process.env.ADMIN_EMAILS || 'admin1@demo.test,admin2@demo.test', AI_MONTHLY_CAP_USD: '5', AI_PROVIDER: 'mock', DEMO_BLOB_DIR: dir, DEMO_SYNC_MS: '0', SERVER_SECRET: crypto.randomBytes(32).toString('hex') };
+  delete env.GEMINI_API_KEY; delete env.XAI_API_KEY;
+  BASES = [];
+  for (const k of [0, 1]) {
+    const port = 8700 + k + Math.floor(Math.random() * 100) * 2;
+    const s = spawn('node', ['dev/serve.mjs'], { env: { ...env, PORT: String(port) }, stdio: ['ignore', 'pipe', 'inherit'] });
+    await new Promise(r => s.stdout.on('data', d => /dev server/.test(d) && r()));
+    BASES.push('http://127.0.0.1:' + port);
+    if (k) srv2 = s; else srv = s;
+  }
+  BASE = BASES[0];
+  console.log('multi-instance mode: alternating between 2 servers');
+}
 if (!BASE) {
   const port = 8100 + Math.floor(Math.random() * 500);
   BASE = 'http://127.0.0.1:' + port;
@@ -22,6 +38,7 @@ async function call(path, { token, body, method, legacy, headers = {} } = {}) {
   if (token) h.Authorization = 'Bearer ' + token;
   if (legacy) h['X-Legacy-Access'] = legacy;
   if (body) h['Content-Type'] = 'application/json';
+  if (BASES) BASE = BASES[(call.n = (call.n || 0) + 1) % 2];
   const r = await fetch(BASE + path, { method: method || (body ? 'POST' : 'GET'), headers: h, body: body ? JSON.stringify(body) : undefined, redirect: 'manual' });
   let j = null; try { j = await r.json(); } catch {}
   return { status: r.status, j, headers: r.headers };
@@ -165,4 +182,5 @@ try {
 } catch (e) { fail++; console.log('FAIL exception', e.stack); }
 console.log(`\n${pass} passed, ${fail} failed`);
 if (srv) srv.kill();
+if (srv2) srv2.kill();
 process.exit(fail ? 1 : 0);

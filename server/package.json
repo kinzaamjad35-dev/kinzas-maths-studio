@@ -4,6 +4,7 @@
   "type": "module",
   "dependencies": {
     "@electric-sql/pglite": "0.3.16",
+    "@vercel/blob": "^2.9.0",
     "postgres": "3.4.11"
   }
 }

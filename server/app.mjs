@@ -1,5 +1,5 @@
 // One HTTP handler for every /api/* route (Vercel function + local dev server).
-import { q, one } from './db.mjs';
+import { q, one, beforeRequest, afterRequest } from './db.mjs';
 import { identify, authMode, adminEmails, demoSignup, demoLogin, ensureDemoAdmins, legacyEntry, legacyHashForCode } from './auth.mjs';
 import { settings, plans, subjects, effective, quote, grant, parseJ } from './ent.mjs';
 import { content, fileCheck, fileUrl } from './content.mjs';
@@ -136,6 +136,14 @@ async function adminOverview() {
 const SETTING_KEYS = ['payment_instructions', 'group_discount_pct', 'free_per_topic', 'free_mock_sets', 'usd_to_pkr', 'margin_warn_pct', 'user_cost_ceiling_pct', 'ai_cap_usd', 'photo_credits', 'legacy_student_months', 'renew_warn_days', 'ai_model_prices'];
 
 export default async function handler(req, res) {
+  try { await beforeRequest(); } catch (e) { console.error('[persist]', e.message); }
+  const end = res.end.bind(res);
+  let flushed = false;
+  // save demo changes before the response finishes (serverless instances may freeze right after)
+  res.end = (...a) => { if (flushed) return end(...a); flushed = true; afterRequest().catch(() => {}).finally(() => end(...a)); return res; };
+  return route(req, res);
+}
+async function route(req, res) {
   const url = new URL(req.url, 'http://x');
   const p = url.pathname.replace(/\/+$/, '');
   const m = req.method;

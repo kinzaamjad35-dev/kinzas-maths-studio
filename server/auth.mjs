@@ -48,8 +48,8 @@ async function supabaseUser(token) {
 }
 
 export async function ensureUser(u) {
-  await q(`insert into kms.users(id,email,name,provider,last_seen) values($1,$2,$3,$4,now())
-           on conflict (id) do update set last_seen=now(), name=coalesce(nullif(excluded.name,''), kms.users.name)`, [u.id, u.email, u.name || '', u.provider || '']);
+  await q(`insert into kms.users(id,email,name,provider,last_seen) values($1,$2,$3,$4,now()) on conflict (id) do nothing`, [u.id, u.email, u.name || '', u.provider || '']);
+  await q(`update kms.users set last_seen=now() where id=$1 and (last_seen is null or last_seen < now() - interval '6 hours')`, [u.id]);
   const isAdmin = u.verified !== false && adminEmails().includes(u.email);
   const ent = await one('select user_id from kms.entitlements where user_id=$1', [u.id]);
   if (!ent) {
