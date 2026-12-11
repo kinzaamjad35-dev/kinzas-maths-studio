@@ -1,0 +1,305 @@
+{
+"subject": "physical-education",
+"board": "AQA",
+"spec_code": "8582",
+"created": 2026,
+"tiered": false,
+"group": "practical",
+"layout": "parts",
+"unit_label": "Topic",
+"source_note": "All questions, performers, scenarios, data and figures are original and fictional; every calculation (heart-rate zones, cardiac output, minute ventilation, mechanical advantage, BMI, energy balance and data analysis) and every figure has been checked automatically.",
+"units": {
+"ASK": "Anatomy: bones, functions of the skeleton and synovial joints",
+"AMU": "Anatomy: muscles, antagonistic pairs and types of contraction",
+"ACR": "Physiology: the cardio-respiratory system, cardiac output and breathing",
+"AAE": "Physiology: aerobic and anaerobic exercise, EPOC and recovery",
+"AEF": "Physiology: immediate, short-term and long-term effects of exercise",
+"MLV": "Movement analysis: lever systems and mechanical advantage",
+"MPA": "Movement analysis: types of movement, planes and axes",
+"THF": "Physical training: health, fitness, components of fitness and fitness testing",
+"TPM": "Physical training: principles of training and training methods",
+"TOP": "Physical training: training intensities, injury prevention, seasons, warm-up and cool-down",
+"DT1": "Use of data: collecting, presenting and analysing data (Paper 1)",
+"PSG": "Sports psychology: skill, ability, skill classification and goal setting",
+"PIF": "Sports psychology: information processing, guidance and feedback",
+"PMP": "Sports psychology: arousal, stress management, aggression, personality and motivation",
+"SEP": "Socio-cultural influences: engagement patterns in physical activity and sport",
+"SCM": "Socio-cultural influences: commercialisation, sponsorship, the media and technology",
+"SEI": "Socio-cultural influences: conduct of performers, PEDs and spectator behaviour",
+"HHW": "Health and well-being: physical, emotional and social health, sedentary lifestyle and obesity",
+"HDN": "Health and well-being: somatotypes, energy use, diet, nutrition and hydration",
+"DT2": "Use of data: collecting, presenting and analysing data (Paper 2)"
+},
+"extra": "every question has a hint, worked explanation and mark scheme; calculations have worked solutions; longer short-answer questions have full-mark answers, and every 6- and 9-mark question has AO1/AO2/AO3 levels of response, indicative content and a Grade 8–9 model answer.",
+"ext_label": "6- and 9-mark extended questions only",
+"papers": [
+{
+"id": "pe-s01-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Untiered",
+"component": "The human body and movement in physical activity and sport",
+"title": "The human body and movement in physical activity and sport",
+"calculator": true,
+"files": {
+"QP": "practical/physical-education/pdfs/pe-s01-p1-QP.pdf",
+"MS": "practical/physical-education/pdfs/pe-s01-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 8,
+"total_marks": 78,
+"label": "Original Mock Set 1 · Paper 1 (2026)",
+"subject": "physical-education",
+"time": "1 hour 15 minutes",
+"spag": 0,
+"units": [
+"ASK",
+"AMU",
+"ACR",
+"AAE",
+"AEF",
+"MLV",
+"MPA",
+"THF",
+"TPM",
+"TOP",
+"DT1"
+],
+"sections": [
+{
+"name": "Multiple choice",
+"marks": 6,
+"spag": 0
+},
+{
+"name": "Applied anatomy and physiology",
+"marks": 20,
+"spag": 0
+},
+{
+"name": "Movement analysis",
+"marks": 9,
+"spag": 0
+},
+{
+"name": "Physical training",
+"marks": 25,
+"spag": 0
+},
+{
+"name": "Extended response",
+"marks": 18,
+"spag": 0
+}
+],
+"cases": []
+},
+{
+"id": "pe-s01-p2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "2",
+"tier": "Untiered",
+"component": "Socio-cultural influences and well-being in physical activity and sport",
+"title": "Socio-cultural influences and well-being in physical activity and sport",
+"calculator": true,
+"files": {
+"QP": "practical/physical-education/pdfs/pe-s01-p2-QP.pdf",
+"MS": "practical/physical-education/pdfs/pe-s01-p2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 8,
+"total_marks": 78,
+"label": "Original Mock Set 1 · Paper 2 (2026)",
+"subject": "physical-education",
+"time": "1 hour 15 minutes",
+"spag": 0,
+"units": [
+"PSG",
+"PIF",
+"PMP",
+"SEP",
+"SCM",
+"SEI",
+"HHW",
+"HDN",
+"DT2"
+],
+"sections": [
+{
+"name": "Multiple choice",
+"marks": 6,
+"spag": 0
+},
+{
+"name": "Sports psychology",
+"marks": 20,
+"spag": 0
+},
+{
+"name": "Socio-cultural influences",
+"marks": 19,
+"spag": 0
+},
+{
+"name": "Health, fitness and well-being",
+"marks": 15,
+"spag": 0
+},
+{
+"name": "Extended response",
+"marks": 18,
+"spag": 0
+}
+],
+"cases": []
+},
+{
+"id": "pe-s02-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Untiered",
+"component": "The human body and movement in physical activity and sport",
+"title": "The human body and movement in physical activity and sport",
+"calculator": true,
+"files": {
+"QP": "practical/physical-education/pdfs/pe-s02-p1-QP.pdf",
+"MS": "practical/physical-education/pdfs/pe-s02-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 8,
+"total_marks": 78,
+"label": "Original Mock Set 2 · Paper 1 (2026)",
+"subject": "physical-education",
+"time": "1 hour 15 minutes",
+"spag": 0,
+"units": [
+"ASK",
+"AMU",
+"ACR",
+"AAE",
+"AEF",
+"MLV",
+"MPA",
+"THF",
+"TPM",
+"TOP",
+"DT1"
+],
+"sections": [
+{
+"name": "Multiple choice",
+"marks": 6,
+"spag": 0
+},
+{
+"name": "Applied anatomy and physiology",
+"marks": 20,
+"spag": 0
+},
+{
+"name": "Movement analysis",
+"marks": 9,
+"spag": 0
+},
+{
+"name": "Physical training",
+"marks": 25,
+"spag": 0
+},
+{
+"name": "Extended response",
+"marks": 18,
+"spag": 0
+}
+],
+"cases": []
+},
+{
+"id": "pe-s02-p2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "2",
+"tier": "Untiered",
+"component": "Socio-cultural influences and well-being in physical activity and sport",
+"title": "Socio-cultural influences and well-being in physical activity and sport",
+"calculator": true,
+"files": {
+"QP": "practical/physical-education/pdfs/pe-s02-p2-QP.pdf",
+"MS": "practical/physical-education/pdfs/pe-s02-p2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 8,
+"total_marks": 78,
+"label": "Original Mock Set 2 · Paper 2 (2026)",
+"subject": "physical-education",
+"time": "1 hour 15 minutes",
+"spag": 0,
+"units": [
+"PSG",
+"PIF",
+"PMP",
+"SEP",
+"SCM",
+"SEI",
+"HHW",
+"HDN",
+"DT2"
+],
+"sections": [
+{
+"name": "Multiple choice",
+"marks": 6,
+"spag": 0
+},
+{
+"name": "Sports psychology",
+"marks": 20,
+"spag": 0
+},
+{
+"name": "Socio-cultural influences",
+"marks": 19,
+"spag": 0
+},
+{
+"name": "Health, fitness and well-being",
+"marks": 15,
+"spag": 0
+},
+{
+"name": "Extended response",
+"marks": 18,
+"spag": 0
+}
+],
+"cases": []
+}
+]
+}

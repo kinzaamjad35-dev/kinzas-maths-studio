@@ -19,6 +19,8 @@ const Banks = (() => {
       subjects: { psychology: ["Psychology", "🧠"], sociology: ["Sociology", "👥"], citizenship: ["Citizenship Studies", "🏛️"] } },
     statistics: { title: "Statistics", ico: "📊", blurb: "Original AQA-style GCSE Statistics (8382) mock papers — Paper 1 (collecting, processing, representing and analysing data; probability; the statistical enquiry cycle) and Paper 2 (time series, index numbers, rates, correlation, the binomial and Normal distributions, quality assurance and estimation), Foundation and Higher, calculator allowed, 80 marks each — with M/A/B mark schemes, worked solutions and Grade 8–9 stretch solutions on Higher.",
       subjects: { statistics: ["Statistics", "📊"] } },
+    practical: { title: "Practical & PE", ico: "🏃", blurb: "Original AQA-style GCSE Physical Education (8582) mock papers — Paper 1 (the human body and movement in physical activity and sport: applied anatomy and physiology, movement analysis, physical training and use of data) and Paper 2 (socio-cultural influences and well-being: sports psychology, socio-cultural influences, health, fitness and well-being and use of data), 78 marks and 1 hour 15 minutes each — with fictional performers and data, original lever, muscle, spirometer, heart-rate, inverted-U and participation figures, worked heart-rate-zone, cardiac-output, BMI and data calculations, AO1/AO2/AO3 levels for every 6- and 9-mark question and Grade 8–9 model answers.",
+      subjects: { "physical-education": ["Physical Education", "🏃"] } },
   };
   const GROUP_OF = {}, NAMES = {}, ICON = {};
   for (const [g, G] of Object.entries(GROUPS)) for (const [s, [n, i]] of Object.entries(G.subjects)) { GROUP_OF[s] = g; NAMES[s] = n; ICON[s] = i; }
@@ -167,7 +169,7 @@ const Banks = (() => {
         : sel("sci-paper", "Paper", (() => { const ps = [...new Set(d.papers.map((p) => p.paper))].sort(); return [["", ps.length > 2 ? "All papers" : "Both papers"], ...ps.map((p) => [p, "Paper " + p])]; })(), "paper"),
       sel("sci-band", "Grade", [["", "All grades"], ...bands.map((b) => [b, "Grade " + b])], "band"),
       d.tiered ? h("label", { class: "small" }, (() => { const cb = h("input", { type: "checkbox", id: "sci-ext", onchange: (e) => { f.ext = e.target.checked; st.limit = 20; render(); } }); cb.checked = f.ext; return cb; })(), " " + (d.meta.ext_label || "6-mark questions only")) : null,
-      d.parts && !hasCode ? h("label", { class: "small" }, (() => { const cb = h("input", { type: "checkbox", id: "sci-ext", onchange: (e) => { f.ext = e.target.checked; st.limit = 20; render(); } }); cb.checked = f.ext; return cb; })(), " Extended-writing (6-mark and longer) questions only") : null,
+      d.parts && !hasCode ? h("label", { class: "small" }, (() => { const cb = h("input", { type: "checkbox", id: "sci-ext", onchange: (e) => { f.ext = e.target.checked; st.limit = 20; render(); } }); cb.checked = f.ext; return cb; })(), " " + (d.meta.ext_label || "Extended-writing (6-mark and longer) questions only")) : null,
       d.parts && hasCode ? h("label", { class: "small" }, (() => { const cb = h("input", { type: "checkbox", id: "sci-code", onchange: (e) => { f.code = e.target.checked; st.limit = 20; render(); } }); cb.checked = f.code; return cb; })(), " Write-code questions only") : null);
     const list = h("div", { id: "sci-list" });
     root.append(bar, list);
