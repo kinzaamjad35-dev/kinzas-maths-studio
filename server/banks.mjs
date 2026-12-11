@@ -1,5 +1,5 @@
 // Original subject banks present in the content folder: data/<group>/<subject>/original_papers.json.
-// Each bank belongs to a group (a screen in the app): science (Biology, Chemistry, Physics), english (English Language, English Literature), computing (Computer Science), business (Business, Economics), humanities (Geography), …
+// Each bank belongs to a group (a screen in the app): science (Biology, Chemistry, Physics), english (English Language, English Literature), computing (Computer Science), business (Business, Economics), humanities (History, Geography), …
 // Adding a subject = add one line here + drop its exported folder into data/<group>/<subject>/.
 import { existsSync } from 'node:fs';
 import path from 'node:path';
@@ -15,6 +15,7 @@ export const BANKS = {
   'computer-science': { group: 'computing', name: 'Computer Science' },
   business: { group: 'business', name: 'Business' },
   economics: { group: 'business', name: 'Economics' },
+  history: { group: 'humanities', name: 'History' },
   geography: { group: 'humanities', name: 'Geography' },
 };
 export const GROUPS = [...new Set(Object.values(BANKS).map((b) => b.group))];

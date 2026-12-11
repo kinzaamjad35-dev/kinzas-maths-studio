@@ -1,0 +1,102 @@
+// History (8145) bank — API test (🌍 Humanities, alongside Geography): catalogue, free sample, locks, plan entitlement, tutor access, paper structure as served. No browser.
+import { spawn } from 'node:child_process';
+import crypto from 'node:crypto';
+import { readFileSync } from 'node:fs';
+const port = 8900 + Math.floor(Math.random() * 300), BASE = 'http://127.0.0.1:' + port;
+const ADMIN = 'admin1@demo.test', ADMIN_PW = process.env.DEMO_ADMIN_PASSWORD || (process.env.DEMO_ADMIN_PASSWORD = crypto.randomBytes(12).toString('hex'));
+const env = { ...process.env }; delete env.GEMINI_API_KEY; delete env.XAI_API_KEY;
+const srv = spawn('node', ['dev/serve.mjs'], { env: { ...env, AI_PROVIDER: 'mock', PORT: String(port), ADMIN_EMAILS: ADMIN }, stdio: ['ignore', 'pipe', 'inherit'] });
+await new Promise(r => srv.stdout.on('data', d => /dev server/.test(d) && r()));
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) { pass++; console.log('PASS', m); } else { fail++; console.log('FAIL', m); } };
+async function call(path, { token, body } = {}) {
+  const h = {}; if (token) h.Authorization = 'Bearer ' + token; if (body) h['Content-Type'] = 'application/json';
+  const r = await fetch(BASE + path, { method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(body) : undefined, redirect: 'manual' });
+  let j = null; try { j = await r.json(); } catch {}
+  return { status: r.status, j };
+}
+const rnd = crypto.randomBytes(3).toString('hex');
+const CQ = '/api/content/humanities/history/original_questions.json', CP = '/api/content/humanities/history/original_papers.json';
+const GQ = '/api/content/humanities/geography/original_questions.json';
+try {
+  const FULL = JSON.parse(readFileSync('data/humanities/history/original_questions.json', 'utf8'));
+  const PAPERS = JSON.parse(readFileSync('data/humanities/history/original_papers.json', 'utf8')).papers;
+  const GEO = JSON.parse(readFileSync('data/humanities/geography/original_questions.json', 'utf8'));
+  const SEC = { 1: '40,44', 2: '44,40' }, SPS = { 1: '0,4', 2: '4,0' };
+  ok(PAPERS.length === 4 && PAPERS.every(p => p.total_marks === 84) && PAPERS.reduce((a, p) => a + p.total_marks, 0) === 336 && FULL.length === 30, 'History bank: 4 papers (84 + 84 per set, 336 marks), 30 question groups');
+  const cat = (await call('/api/catalog')).j;
+  const hs = cat.subjects.find(s => s.id === 'history');
+  ok(hs && hs.available === true && hs.spec === '8145', 'catalogue: History (8145) is available');
+  ok(['geography', 'business', 'economics', 'english-lang', 'english-lit', 'biology', 'chemistry', 'physics', 'maths', 'computer-science'].every(s => cat.subjects.find(x => x.id === s).available === true), 'catalogue: Geography, Business, Economics, Maths, English, sciences and CS still available');
+  const pw = crypto.randomBytes(9).toString('hex');
+  const su = async (n) => (await call('/api/auth/signup', { body: { email: `his-${n}-${rnd}@demo.test`, password: pw, name: n } })).j.token;
+  const T = await su('free');
+  ok((await call(CP)).status === 401, 'History content needs sign-in');
+  const sq = (await call(CQ, { token: T })).j, sp = (await call(CP, { token: T })).j;
+  const set1 = FULL.filter(q => q.set === 1);
+  ok(sq.length === set1.length && set1.length === 15 && sq.every(q => q.set === 1), `free tier: History sample is Mock Set 1 (${sq.length} of ${FULL.length} question groups)`);
+  ok(sp.papers.filter(p => !p.locked).length === 2 && sp.papers.filter(p => p.locked).length === 2, 'free tier: Set 1 papers (2) open, Set 2 (2) locked');
+  ok(sp.tiered === false && sp.layout === 'parts' && sp.group === 'humanities' && sp.spec_code === '8145' && sp.unit_label === 'Topic', 'papers file: untiered, multi-part History bank in the humanities group, browsed by topic');
+  ok(Object.keys(sp.units).length === 14, 'all 14 topic areas listed (Germany ×3, Conflict ×3, Health ×4, Elizabethan ×4)');
+  ok(sp.papers.every(p => p.time === '2 hours' && p.spag === 4 && p.calculator === false), 'every paper: 2 hours, 4 SPaG marks, no calculator');
+  ok(sp.papers.every(p => p.sections.map(x => x.marks).join() === SEC[p.paper] && p.sections.map(x => x.spag).join() === SPS[p.paper]), 'sections: P1 40/44 (SPaG in B), P2 44/40 (SPaG in A)');
+  const comp = Object.fromEntries(sp.papers.map(p => [p.paper, p.component]));
+  ok(comp[1] === 'Understanding the modern world' && comp[2] === 'Shaping the nation', 'Paper 1/2 titles match the specification');
+  ok(sp.papers.every(p => p.sections[0].name.startsWith('Section A') && p.sections[1].name.startsWith('Section B')) && /Germany, 1890–1945/.test(sp.papers.find(p => p.paper === '1').sections[0].name) && /Elizabethan England/.test(sp.papers.find(p => p.paper === '2').sections[1].name), 'options named: AB Germany, BB Conflict and tension, AA Health, BC Elizabethan England');
+  ok(new Set(sp.papers.flatMap(p => p.cases)).size === sp.papers.reduce((a, p) => a + p.cases.length, 0) && sp.papers.every(p => p.cases.length === 2), 'each paper has its own interpretations and sources (8 distinct)');
+  const free1 = sp.papers.find(p => !p.locked && p.paper === '1'), locked = sp.papers.find(p => p.locked);
+  ok((await call('/api/file-url?path=' + encodeURIComponent(free1.files.QP), { token: T })).status === 200, 'free History question paper opens');
+  ok((await call('/api/file-url?path=' + encodeURIComponent(free1.files.MS), { token: T })).status === 200, 'free History mark scheme opens');
+  ok((await call('/api/file-url?path=' + encodeURIComponent(sq[0].images[0]), { token: T })).status === 200, 'free question image opens');
+  const lk = await call('/api/file-url?path=' + encodeURIComponent(locked.files.QP), { token: T });
+  ok(lk.status === 402 && lk.j.code === 'LOCKED' && lk.j.subject === 'history' && /History/.test(lk.j.error), 'locked History paper → 402 LOCKED (subject history)');
+  const lockedQ = FULL.find(q => q.paper === locked.id);
+  ok((await call('/api/file-url?path=' + encodeURIComponent(lockedQ.images[0]), { token: T })).status === 402, 'locked History question image refused');
+  ok((await call('/api/content/business/history/original_papers.json', { token: T })).status === 404, 'History bank is not served under another group');
+  ok((await call('/api/file-url?path=humanities/history/pdfs/../../../codes.json', { token: T })).status === 400, 'file path traversal refused');
+  const AT = (await call('/api/auth/login', { body: { email: ADMIN, password: ADMIN_PW } })).j.token;
+  const pay = async (tok, subjects, plan = 's1') => {
+    const p = await call('/api/payments', { token: tok, body: { plan, ai: false, subjects, method: 'bank', txn_id: 'TXN' + crypto.randomBytes(3).toString('hex') } });
+    const ov = (await call('/api/admin/overview', { token: AT })).j;
+    return (await call(`/api/admin/payments/${ov.payments.find(x => x.ref === p.j.ref).id}/confirm`, { token: AT, body: { mode: 'activate' } })).j;
+  };
+  const Hh = await su('his');
+  ok((await pay(Hh, ['history'])).activated, 'History plan activated');
+  const hq = (await call(CQ, { token: Hh })).j, hp = (await call(CP, { token: Hh })).j;
+  ok(hq.length === FULL.length && hp.papers.every(p => !p.locked), `History plan: all ${hq.length} question groups and 4 papers open`);
+  ok((await call('/api/file-url?path=' + encodeURIComponent(locked.files.MS), { token: Hh })).status === 200, 'History plan opens a previously locked mark scheme');
+  ok((await call(GQ, { token: Hh })).j.length === GEO.filter(q => q.set === 1).length, 'History plan does NOT unlock Geography');
+  const G = await su('geo');
+  await pay(G, ['geography']);
+  ok((await call(CQ, { token: G })).j.length === set1.length, 'Geography plan does NOT unlock History');
+  const S5 = await su('five');
+  ok((await pay(S5, ['maths', 'english-lang', 'history', 'geography', 'biology'], 's5')).activated, 'five-subject plan with History and Geography activated');
+  ok((await call(CQ, { token: S5 })).j.length === FULL.length && (await call(GQ, { token: S5 })).j.length === GEO.length, 'five-subject plan opens History and Geography');
+  const ALL = await su('all');
+  ok((await pay(ALL, [], 'all')).activated && (await call(CQ, { token: ALL })).j.length === FULL.length, 'All-subjects plan has History');
+  ok((await call(CQ, { token: AT })).j.length === FULL.length, 'tutor/admin sees the full History bank');
+  for (const p of hp.papers) {
+    const qs = hq.filter(q => q.paper === p.id), parts = qs.flatMap(q => q.parts);
+    ok(qs.reduce((a, q) => a + q.marks, 0) === 84 && qs.every(q => q.parts.reduce((a, x) => a + x.marks, 0) === q.marks), `${p.id}: questions and parts add up to exactly 84`);
+    ok(['A', 'B'].map(s => qs.filter(q => q.section === s).reduce((a, q) => a + q.marks, 0)).join() === SEC[p.paper], `${p.id}: section sums ${SEC[p.paper]}`);
+    ok(parts.map(x => x.label).join() === (p.paper === '1' ? '01,02,03,04,05,06,07,08,09,10' : '01,02,03,04,05,06,07,08'), `${p.id}: questions numbered 01–${p.paper === '1' ? 10 : '08'}`);
+    const sp4 = parts.filter(x => x.spag);
+    ok(sp4.length === 1 && sp4[0].spag === 4 && sp4[0].marks === 20 && sp4[0].label === (p.paper === '1' ? '10' : '04') && sp4[0].grids.length === 2 && sp4[0].grids[1].marks === 4, `${p.id}: 4 SPaG marks on Question ${p.paper === '1' ? 10 : '04'} (16 + 4), with a 4-mark SPaG grid`);
+    const content = parts.map(x => x.marks - (x.spag || 0)).join();
+    ok(content === (p.paper === '1' ? '4,4,8,4,8,12,4,12,8,16' : '8,8,8,16,8,8,8,16'), `${p.id}: AQA 8145 mark pattern (${content})`);
+    ok(qs.every(q => q.units.every(u => p.units.includes(u))), `${p.id}: every question is on this paper's content`);
+  }
+  const lvParts = hq.flatMap(q => q.parts.filter(x => x.levels));
+  const bands = { 4: '1-2,3-4', 8: '1-2,3-4,5-6,7-8', 12: '1-3,4-6,7-9,10-12', 16: '1-4,5-8,9-12,13-16' };
+  ok(lvParts.length === 34 && lvParts.every(x => x.levels.map(l => l.min + '-' + l.max).sort((a, b) => parseInt(a) - parseInt(b)).join() === bands[x.marks - (x.spag || 0)]), `every level-marked part has the AQA-style bands: 2 levels for 4 marks, 4 levels for 8/12/16 (${lvParts.length})`);
+  const big = lvParts.filter(x => x.marks - (x.spag || 0) >= 8);
+  ok(big.length === 28 && big.every(x => x.model_answer.length >= 3 && x.indicative.length >= 4 && x.stretch && x.grade >= 8), `every 8/12/16-mark part: indicative content and a Grade 8–9 model answer (${big.length})`);
+  ok(hq.every(q => q.hint && q.mistakes.length >= 2 && q.solution.length === q.parts.length && q.images.length >= 1 && q.parts.every(x => x.levels || x.markscheme.length)), 'every question: hint, mistakes, worked explanation per part, mark scheme, images');
+  ok(hq.flatMap(q => q.parts).filter(x => x.ms_svg && /data-kind="timeline"/.test(x.ms_svg)).length === 10, 'mark schemes include 10 revision chronologies (timelines)');
+  const txt = JSON.stringify(hq);
+  ok(/fictional historian/.test(txt) && /illustrative/.test(txt) && /Not a real/.test(txt), 'interpretations are by fictional historians; sources are labelled as illustrative reconstructions');
+  ok(/Hardwick Hall/.test(txt) && /Armada/.test(txt) && /Treaty of Versailles/.test(txt) && /penicillin/i.test(txt) && /Jenner/.test(txt) && /Night of the Long Knives/.test(txt), 'content coverage: Versailles, Night of the Long Knives, Jenner, penicillin, the Armada, Hardwick Hall');
+  ok(!/\bAQA Education\b|© AQA|8145\/1|AIza|sk-[A-Za-z0-9]{20}/.test(JSON.stringify([hq, hp])), 'no AQA copyright text, paper codes or keys in served History data');
+} catch (e) { fail++; console.log('FAIL exception', e.stack); }
+console.log(`\n${pass} passed, ${fail} failed`);
+srv.kill(); process.exit(fail ? 1 : 0);

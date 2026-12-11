@@ -1,0 +1,238 @@
+{
+"subject": "history",
+"board": "AQA",
+"spec_code": "8145",
+"created": 2026,
+"tiered": false,
+"group": "humanities",
+"layout": "parts",
+"unit_label": "Topic",
+"source_note": "All questions, interpretations and sources are original: interpretations are attributed to fictional historians and sources are illustrative reconstructions created for this paper.",
+"units": {
+"GDM": "Germany: the growth of democracy (1890–1929)",
+"GDP": "Germany and the Depression (1929–1934)",
+"GNZ": "The experiences of Germans under the Nazis (1933–1945)",
+"PCE": "Peace-making, 1918–1919",
+"LON": "The League of Nations and international peace",
+"OWW": "The origins and outbreak of the Second World War",
+"HMS": "Health: medicine stands still (medieval)",
+"HBC": "Health: the beginnings of change (Renaissance)",
+"HRV": "Health: a revolution in medicine (18th–19th centuries)",
+"HMD": "Health: modern medicine (20th–21st centuries)",
+"ECT": "Elizabeth's court and Parliament",
+"ELF": "Life in Elizabethan times",
+"ETR": "Troubles at home and abroad",
+"EHE": "The historic environment of Elizabethan England"
+},
+"extra": "every question has a hint, worked explanation, levels-of-response mark scheme (with the 4-mark SPaG grid on the 16-mark essays), indicative content with accurate dates, a Grade 8–9 model answer and common mistakes — every date in the answers, timelines and sources has been checked against an independent chronology.",
+"papers": [
+{
+"id": "his-s01-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Untiered",
+"component": "Understanding the modern world",
+"title": "Understanding the modern world",
+"calculator": false,
+"files": {
+"QP": "humanities/history/pdfs/his-s01-p1-QP.pdf",
+"MS": "humanities/history/pdfs/his-s01-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 7,
+"total_marks": 84,
+"label": "Original Mock Set 1 · Paper 1 (2026)",
+"subject": "history",
+"time": "2 hours",
+"spag": 4,
+"units": [
+"GDM",
+"GDP",
+"GNZ",
+"PCE",
+"LON",
+"OWW"
+],
+"sections": [
+{
+"name": "Section A: Period study – AB Germany, 1890–1945: Democracy and dictatorship",
+"marks": 40,
+"spag": 0
+},
+{
+"name": "Section B: Wider world depth study – BB Conflict and tension: the inter-war years, 1918–1939",
+"marks": 44,
+"spag": 4
+}
+],
+"cases": [
+"Interpretations A and B: the Stresemann years",
+"Sources A–C: Versailles and Abyssinia"
+]
+},
+{
+"id": "his-s01-p2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "2",
+"tier": "Untiered",
+"component": "Shaping the nation",
+"title": "Shaping the nation",
+"calculator": false,
+"files": {
+"QP": "humanities/history/pdfs/his-s01-p2-QP.pdf",
+"MS": "humanities/history/pdfs/his-s01-p2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 8,
+"total_marks": 84,
+"label": "Original Mock Set 1 · Paper 2 (2026)",
+"subject": "history",
+"time": "2 hours",
+"spag": 4,
+"units": [
+"HMS",
+"HBC",
+"HRV",
+"HMD",
+"ECT",
+"ELF",
+"ETR",
+"EHE"
+],
+"sections": [
+{
+"name": "Section A: Thematic study – AA Britain: Health and the people: c1000 to the present day",
+"marks": 44,
+"spag": 4
+},
+{
+"name": "Section B: British depth study – BC Elizabethan England, c1568–1603",
+"marks": 40,
+"spag": 0
+}
+],
+"cases": [
+"Source A: plague orders, 1665",
+"Interpretation A: Mary, Queen of Scots"
+]
+},
+{
+"id": "his-s02-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Untiered",
+"component": "Understanding the modern world",
+"title": "Understanding the modern world",
+"calculator": false,
+"files": {
+"QP": "humanities/history/pdfs/his-s02-p1-QP.pdf",
+"MS": "humanities/history/pdfs/his-s02-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 7,
+"total_marks": 84,
+"label": "Original Mock Set 2 · Paper 1 (2026)",
+"subject": "history",
+"time": "2 hours",
+"spag": 4,
+"units": [
+"GDM",
+"GDP",
+"GNZ",
+"PCE",
+"LON",
+"OWW"
+],
+"sections": [
+{
+"name": "Section A: Period study – AB Germany, 1890–1945: Democracy and dictatorship",
+"marks": 40,
+"spag": 0
+},
+{
+"name": "Section B: Wider world depth study – BB Conflict and tension: the inter-war years, 1918–1939",
+"marks": 44,
+"spag": 4
+}
+],
+"cases": [
+"Interpretations A and B: terror or consent?",
+"Sources A–C: Rhineland and Versailles"
+]
+},
+{
+"id": "his-s02-p2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "2",
+"tier": "Untiered",
+"component": "Shaping the nation",
+"title": "Shaping the nation",
+"calculator": false,
+"files": {
+"QP": "humanities/history/pdfs/his-s02-p2-QP.pdf",
+"MS": "humanities/history/pdfs/his-s02-p2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 8,
+"total_marks": 84,
+"label": "Original Mock Set 2 · Paper 2 (2026)",
+"subject": "history",
+"time": "2 hours",
+"spag": 4,
+"units": [
+"HMS",
+"HBC",
+"HRV",
+"HMD",
+"ECT",
+"ELF",
+"ETR",
+"EHE"
+],
+"sections": [
+{
+"name": "Section A: Thematic study – AA Britain: Health and the people: c1000 to the present day",
+"marks": 44,
+"spag": 4
+},
+{
+"name": "Section B: British depth study – BC Elizabethan England, c1568–1603",
+"marks": 40,
+"spag": 0
+}
+],
+"cases": [
+"Source A: the Great Stink, 1858",
+"Interpretation A: poverty in Elizabethan England"
+]
+}
+]
+}

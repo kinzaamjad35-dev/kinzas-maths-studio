@@ -46,7 +46,7 @@ async function sample(prefix = '') {
   return out;
 }
 
-// ---- Original subject banks (science: Biology 8461, Chemistry 8462, Physics 8463; english: English Language 8700, English Literature 8702; computing: Computer Science 8525; business: Business 8132, Economics 8136; humanities: Geography 8035): data/<group>/<subject>/...
+// ---- Original subject banks (science: Biology 8461, Chemistry 8462, Physics 8463; english: English Language 8700, English Literature 8702; computing: Computer Science 8525; business: Business 8132, Economics 8136; humanities: History 8145, Geography 8035): data/<group>/<subject>/...
 const sciFull = (ent, s) => isTutor(ent) || hasSubject(ent, s);
 // a locked paper keeps its listing but never its reading sources
 const lockPaper = (p) => { const { sources, source_images, ...rest } = p; return { ...rest, locked: true, label: '🔒 ' + p.label }; };
