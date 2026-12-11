@@ -28,7 +28,7 @@ try {
   const cat = (await call('/api/catalog')).j;
   const bs = cat.subjects.find(s => s.id === 'business');
   ok(bs && bs.available === true && bs.spec === '8132', 'catalogue: Business (8132) is available');
-  ok(cat.subjects.find(s => s.id === 'economics') && cat.subjects.find(s => s.id === 'economics').available !== true, 'catalogue: Economics (8136) listed but not yet available');
+  ok(cat.subjects.find(s => s.id === 'economics') && cat.subjects.find(s => s.id === 'economics').available === true, 'catalogue: Economics (8136) now available alongside Business');
   ok(['english-lang', 'english-lit', 'biology', 'chemistry', 'physics', 'maths', 'computer-science'].every(s => cat.subjects.find(x => x.id === s).available === true), 'catalogue: Maths, English, sciences and Computer Science still available');
   const pw = crypto.randomBytes(9).toString('hex');
   const su = async (n) => (await call('/api/auth/signup', { body: { email: `bus-${n}-${rnd}@demo.test`, password: pw, name: n } })).j.token;

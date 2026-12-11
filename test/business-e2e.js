@@ -1,4 +1,4 @@
-// Browser test: Business & Economics screen (Business 8132) for a free student and a Business-plan student. Never prints codes/passwords/keys.
+// Browser test: Business & Economics screen (Business 8132; Economics has its own test) for a free student and a Business-plan student. Never prints codes/passwords/keys.
 const puppeteer = require('puppeteer-core'); const { spawn } = require('child_process'); const crypto = require('crypto'); const fs = require('fs'); const path = require('path');
 const SHOTS = process.env.SHOTS || '/workspace/nms-accounts-shots'; fs.mkdirSync(SHOTS, { recursive: true });
 const ADMIN = 'admin1@demo.test', ADMIN_PW = crypto.randomBytes(12).toString('hex'), PW = crypto.randomBytes(9).toString('hex'), rnd = crypto.randomBytes(3).toString('hex');
@@ -29,7 +29,7 @@ const cardIdx = (page, id) => page.$$eval('.sci-q', (c, id) => c.findIndex((x) =
     ok(await page.$eval('#nav-business', (e) => /💼/.test(e.textContent) && /Business & Economics/.test(e.textContent)), 'nav: 💼 Business & Economics button');
     ok(await page.$('#nav-computing') && await page.$('#nav-english') && await page.$('#nav-science'), 'nav: Science, English and Computer Science buttons still present');
     await openBus(page);
-    ok((await page.$$('#sci-subjects .chip')).length === 1 && await page.$eval('#sci-subjects .chip.on', (e) => /Business \(8132\)/.test(e.textContent)), 'Business & Economics screen: Business (8132) chip selected (Economics not yet listed)');
+    ok((await page.$$('#sci-subjects .chip')).length === 2 && await page.$eval('#sci-subjects .chip.on', (e) => /Business \(8132\)/.test(e.textContent)) && await page.$('#sci-subjects .chip[data-subject="economics"]'), 'Business & Economics screen: Business (8132) chip selected, Economics chip alongside');
     await page.click('#sci-tab-papers'); await page.waitForSelector('#sci-papers tr[data-paper]');
     ok(await page.$('#sci-free') && await page.$eval('#sci-free', (e) => /Business/.test(e.textContent)), 'free student: Free sample banner for Business');
     ok((await page.$$('#sci-papers tr[data-paper^="bus-"]')).length === 4, 'papers table lists the 4 Business papers');
@@ -87,7 +87,7 @@ const cardIdx = (page, id) => page.$$eval('.sci-q', (c, id) => c.findIndex((x) =
     ok(await cards[ih].$eval('.opanel:not(.hidden) table.mst', (t) => /£111,600/.test(t.textContent) && /7\.5%/.test(t.textContent) && /£21,500/.test(t.textContent)).catch(() => false), 'Business plan: Set 2 delayering / wage-bill answers open');
     await page.click('#nav button[data-go="account"]'); await page.waitForSelector('#subjects'); await sleep(300);
     ok(await page.$eval('.subj[data-subject="business"]', (e) => !e.classList.contains('soon')), 'My plan: Business listed as available');
-    ok(await page.$eval('.subj[data-subject="economics"]', (e) => e.classList.contains('soon')).catch(() => true), 'My plan: Economics still coming soon');
+    ok(await page.$eval('.subj[data-subject="economics"]', (e) => !e.classList.contains('soon')).catch(() => false), 'My plan: Economics listed as available');
     const phone = await mk(390, 844); await signUp(phone, `bus-ph-${rnd}@preview.kms`);
     await phone.evaluate(() => go('business')); await phone.waitForSelector('#sci-tab-questions');
     await phone.click('#sci-tab-questions'); await phone.waitForSelector('.sci-q'); await sleep(400);

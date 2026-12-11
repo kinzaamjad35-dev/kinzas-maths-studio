@@ -11,8 +11,8 @@ const Banks = (() => {
       subjects: { "english-lang": ["English Language", "✍️"], "english-lit": ["English Literature", "📖"] } },
     computing: { title: "Computer Science", ico: "💻", blurb: "Original AQA-style GCSE Computer Science mock papers — Paper 1 (computational thinking and Python programming) and Paper 2 (computing concepts), 90 marks each — with point-based mark schemes, model code, worked explanations and Grade 8–9 stretch parts.",
       subjects: { "computer-science": ["Computer Science", "💻"] } },
-    business: { title: "Business & Economics", ico: "💼", blurb: "Original AQA-style GCSE Business mock papers — Paper 1 (operations and human resources) and Paper 2 (marketing and finance), 90 marks each, with two case studies per paper — with mark schemes, levels of response, Grade 8–9 model answers and fully checked calculations.",
-      subjects: { business: ["Business", "💼"] } },
+    business: { title: "Business & Economics", ico: "💼", blurb: "Original AQA-style GCSE Business (8132) and Economics (8136) mock papers — Business: operations, HR, marketing and finance (90 marks, two case studies per paper); Economics: how markets work and how the economy works (80 marks, data-response extract per paper) — with mark schemes, levels of response, Grade 8–9 model answers, supply-and-demand diagrams and fully checked calculations.",
+      subjects: { business: ["Business", "💼"], economics: ["Economics", "📈"] } },
   };
   const GROUP_OF = {}, NAMES = {}, ICON = {};
   for (const [g, G] of Object.entries(GROUPS)) for (const [s, [n, i]] of Object.entries(G.subjects)) { GROUP_OF[s] = g; NAMES[s] = n; ICON[s] = i; }
@@ -67,6 +67,7 @@ const Banks = (() => {
       if (pt.ms_note) t.append(h("tr", {}, h("td", {}, lab), h("td", { colspan: 3, class: "small", html: html(pt.ms_note) })));
       pt.markscheme.forEach((r, i) => t.append(h("tr", {}, h("td", {}, lab), h("td", { html: html(r.answer) }), h("td", { class: "mk" }, String((/\d+/.exec(r.mark) || [""])[0])),
         h("td", { class: "muted small" }, i === 0 && pt.stretch ? h("span", { class: "tag H stretch" }, "Stretch · Grade 8–9") : null, h("span", { html: html(r.comment || "") })))));
+      if (pt.ms_svg) t.append(h("tr", { class: "ms-fig" }, h("td", {}, lab), h("td", { colspan: 3 }, h("div", { class: "small", style: { fontWeight: "bold" } }, "Model diagram"), h("img", { class: "ms-diagram", alt: "Model supply and demand diagram", src: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(pt.ms_svg), style: { maxWidth: "100%", background: "#fff" } }))));
       if (pt.model) t.append(h("tr", { class: "model-code" }, h("td", {}, lab), h("td", { colspan: 3 }, h("div", { class: "small", style: { fontWeight: "bold" } }, "Model answer (one possible solution)"), h("pre", { class: "code" }, pt.model))));
     }
     return t;

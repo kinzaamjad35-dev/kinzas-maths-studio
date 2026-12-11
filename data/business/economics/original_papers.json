@@ -1,0 +1,213 @@
+{
+"subject": "economics",
+"board": "AQA",
+"spec_code": "8136",
+"created": 2026,
+"tiered": false,
+"group": "business",
+"layout": "parts",
+"unit_label": "Topic",
+"source_note": "All questions, extracts, diagrams and data are original; countries, firms and figures in the extracts are fictional.",
+"units": {
+"ECF": "Economic foundations",
+"RES": "Resource allocation",
+"PRI": "How prices are determined",
+"PCR": "Production, costs, revenue and profit",
+"MKS": "Competitive and concentrated markets",
+"MF": "Market failure",
+"NAT": "Introduction to the national economy",
+"OBJ": "Government objectives",
+"POL": "How the government manages the economy",
+"INT": "International trade and the global economy",
+"MON": "The role of money and financial markets"
+},
+"extra": "every question has a hint, worked explanation, point-based or levels-of-response mark scheme, a Grade 8–9 model answer for every 6, 9 and 15-mark question and common mistakes — every calculation (PED, costs, revenue, inflation, GDP, unemployment, trade, exchange rates, tax and interest) and every supply-and-demand diagram has been checked by recalculating it.",
+"papers": [
+{
+"id": "eco-s01-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Untiered",
+"component": "How markets work",
+"title": "How markets work",
+"calculator": true,
+"files": {
+"QP": "business/economics/pdfs/eco-s01-p1-QP.pdf",
+"MS": "business/economics/pdfs/eco-s01-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 6,
+"total_marks": 80,
+"label": "Original Mock Set 1 · Paper 1 (2026)",
+"subject": "economics",
+"time": "1 hour 45 minutes",
+"units": [
+"ECF",
+"RES",
+"PRI",
+"PCR",
+"MKS",
+"MF"
+],
+"sections": [
+{
+"name": "Section A: multiple choice, short answer, calculations and diagrams",
+"marks": 47
+},
+{
+"name": "Section B: extended data-response",
+"marks": 33
+}
+],
+"cases": [
+"Strawberries"
+]
+},
+{
+"id": "eco-s01-p2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "2",
+"tier": "Untiered",
+"component": "How the economy works",
+"title": "How the economy works",
+"calculator": true,
+"files": {
+"QP": "business/economics/pdfs/eco-s01-p2-QP.pdf",
+"MS": "business/economics/pdfs/eco-s01-p2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 6,
+"total_marks": 80,
+"label": "Original Mock Set 1 · Paper 2 (2026)",
+"subject": "economics",
+"time": "1 hour 45 minutes",
+"units": [
+"NAT",
+"OBJ",
+"POL",
+"INT",
+"MON"
+],
+"sections": [
+{
+"name": "Section A: multiple choice, short answer, calculations and diagrams",
+"marks": 47
+},
+{
+"name": "Section B: extended data-response",
+"marks": 33
+}
+],
+"cases": [
+"Northland"
+]
+},
+{
+"id": "eco-s02-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Untiered",
+"component": "How markets work",
+"title": "How markets work",
+"calculator": true,
+"files": {
+"QP": "business/economics/pdfs/eco-s02-p1-QP.pdf",
+"MS": "business/economics/pdfs/eco-s02-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 6,
+"total_marks": 80,
+"label": "Original Mock Set 2 · Paper 1 (2026)",
+"subject": "economics",
+"time": "1 hour 45 minutes",
+"units": [
+"ECF",
+"RES",
+"PRI",
+"PCR",
+"MKS",
+"MF"
+],
+"sections": [
+{
+"name": "Section A: multiple choice, short answer, calculations and diagrams",
+"marks": 47
+},
+{
+"name": "Section B: extended data-response",
+"marks": 33
+}
+],
+"cases": [
+"Valebridge buses"
+]
+},
+{
+"id": "eco-s02-p2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "2",
+"tier": "Untiered",
+"component": "How the economy works",
+"title": "How the economy works",
+"calculator": true,
+"files": {
+"QP": "business/economics/pdfs/eco-s02-p2-QP.pdf",
+"MS": "business/economics/pdfs/eco-s02-p2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 6,
+"total_marks": 80,
+"label": "Original Mock Set 2 · Paper 2 (2026)",
+"subject": "economics",
+"time": "1 hour 45 minutes",
+"units": [
+"NAT",
+"OBJ",
+"POL",
+"INT",
+"MON"
+],
+"sections": [
+{
+"name": "Section A: multiple choice, short answer, calculations and diagrams",
+"marks": 47
+},
+{
+"name": "Section B: extended data-response",
+"marks": 33
+}
+],
+"cases": [
+"Westmere"
+]
+}
+]
+}
