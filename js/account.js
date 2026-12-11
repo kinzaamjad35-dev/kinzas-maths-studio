@@ -174,6 +174,12 @@ const Account = (() => {
 
   // ---------- nav, banners, AI pill ----------
   function decorateNav(nav) {
+    // original science banks (accounts site only): signed-in accounts and tutor devices
+    if (typeof Science !== "undefined" && (signedIn() || (usesApi() && Access.isTutor()))) {
+      const after = nav.querySelector('button[data-go="originals"]');
+      const b = h("button", { "data-go": "science", id: "nav-science", onclick: () => go("science") }, h("span", { class: "ico" }, "🔬"), "Science");
+      if (after) after.after(b); else nav.append(b);
+    }
     if (!signedIn()) return;
     nav.append(h("div", { class: "sep" }, "Account"));
     nav.append(h("button", { "data-go": "account", onclick: () => go("account") }, h("span", { class: "ico" }, "⭐"), "My plan"));
@@ -199,7 +205,7 @@ const Account = (() => {
     return h("div", { class: "banner warn" }, h("div", {}, h("b", {}, "🔒 AI tools"), h("div", {}, text)), h("button", { class: "btn line", onclick: () => go("plans") }, "See plans"));
   }
   function showUnlockPrompt(subject) {
-    modal(h("div", { class: "unlock-modal" }, h("h2", {}, "🔒 This is part of the full plan"), h("p", {}, "Unlock " + (subject === "maths" ? "Maths" : "this subject") + " to open every mock paper, mark scheme and question."), h("div", { class: "row" }, h("button", { class: "btn", id: "unlock-go", onclick: () => { closeModal(); go("plans"); } }, "🔓 Unlock"), h("button", { class: "btn ghost", onclick: closeModal }, "Not now"))));
+    modal(h("div", { class: "unlock-modal" }, h("h2", {}, "🔒 This is part of the full plan"), h("p", {}, "Unlock " + ({ maths: "Maths", biology: "Biology", chemistry: "Chemistry", physics: "Physics" }[subject] || "this subject") + " to open every mock paper, mark scheme and question."), h("div", { class: "row" }, h("button", { class: "btn", id: "unlock-go", onclick: () => { closeModal(); Account._pre = subject === "maths" ? null : subject; go("plans"); } }, "🔓 Unlock"), h("button", { class: "btn ghost", onclick: closeModal }, "Not now"))));
   }
 
   // ---------- wrap the existing app (only when the site has accounts) ----------
@@ -216,14 +222,14 @@ const Account = (() => {
     };
     api.openPdf = function (name, page) {
       if (!usesApi() || /^import-/.test(name)) return _open.apply(this, arguments);
-      const orig = /^original\//.test(name);
+      const orig = /^(original|science)\//.test(name);
       if (!orig && !Access.isTutor()) return Promise.resolve({ ok: false });
       const w = window.open("", "_blank");
       return apiFetch("file-url?path=" + encodeURIComponent(orig ? name : "pdfs/" + name)).then(async (r) => {
         const j = await r.json().catch(() => ({}));
         if (r.ok) { const u = j.url + (page ? "#page=" + page : ""); if (w) w.location.href = u; else location.href = u; return { ok: true }; }
         if (w) w.close();
-        if (j.code === "LOCKED") showUnlockPrompt("maths"); else toast(j.error || "Could not open the file.", "bad");
+        if (j.code === "LOCKED") showUnlockPrompt(j.subject || "maths"); else toast(j.error || "Could not open the file.", "bad");
         return { ok: false, code: j.code };
       });
     };
@@ -241,7 +247,7 @@ const Account = (() => {
     const _imgSrc = imgSrc;
     imgSrc = function (f) {
       if (!usesApi() || /^file:|^data:|^blob:/.test(f)) return _imgSrc(f);
-      return "api/file?path=" + encodeURIComponent(/^original\//.test(f) ? f : "qimg/" + f) + "&t=" + encodeURIComponent(me.fileToken);
+      return "api/file?path=" + encodeURIComponent(/^(original|science)\//.test(f) ? f : "qimg/" + f) + "&t=" + encodeURIComponent(me.fileToken);
     };
     const _aiReady = aiReady;
     aiReady = function () { return signedIn() ? !!me.ent.ai : _aiReady(); };
@@ -316,7 +322,8 @@ const Account = (() => {
       const state = has ? "unlocked" : s.id === "maths" ? "sample" : s.available ? "locked" : "soon";
       grid.append(h("div", { class: "subj " + state, "data-subject": s.id }, h("b", {}, s.name), h("span", { class: "muted small" }, "AQA " + (s.spec || "")),
         state === "unlocked" ? h("span", { class: "tag ok" }, "✓ Unlocked") : state === "sample" ? h("span", { class: "tag" }, "Free sample") : state === "soon" ? h("span", { class: "tag muted" }, "Coming soon") : null,
-        state === "sample" || state === "locked" ? h("button", { class: "btn sm unlock-btn", onclick: () => { Account._pre = s.id; go("plans"); } }, "🔓 Unlock") : null));
+        state === "sample" || state === "locked" ? h("button", { class: "btn sm unlock-btn", onclick: () => { Account._pre = s.id; go("plans"); } }, "🔓 Unlock") : null,
+        typeof Science !== "undefined" && Science.NAMES[s.id] && s.available ? h("button", { class: "btn line sm open-subj", onclick: () => Science.open(s.id) }, state === "unlocked" ? "Open" : "Free sample") : null));
     }
     root.append(grid, h("p", { class: "muted small" }, "More AQA GCSE subjects are on the way. Subjects you choose now unlock automatically as they arrive."));
     root.append(h("div", { style: { marginTop: "16px" } }, h("button", { class: "btn ghost", onclick: signOut }, "Sign out")));
@@ -417,7 +424,7 @@ const Account = (() => {
     SCREENS.plans = (root) => { plansScreen(root).catch((e) => root.append(h("div", { class: "err" }, e.message))); };
   }
   return {
-    init, refresh, applyToAccess, recheck, showGate, decorateNav, afterStart, signOut, apiJson, wrapApp, pkr,
+    init, refresh, applyToAccess, recheck, showGate, decorateNav, afterStart, signOut, apiJson, apiFetch, wrapApp, pkr,
     get enabled() { return enabled; }, get signedIn() { return signedIn(); }, get me() { return me; }, get cfg() { return cfg; }, _pre: null,
   };
 })();

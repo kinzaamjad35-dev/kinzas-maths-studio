@@ -1,0 +1,261 @@
+{
+"subject": "biology",
+"board": "AQA",
+"spec_code": "8461",
+"created": 2026,
+"units": {
+"B1": "Cell biology",
+"B2": "Organisation",
+"B3": "Infection and response",
+"B4": "Bioenergetics",
+"B5": "Homeostasis and response",
+"B6": "Inheritance, variation and evolution",
+"B7": "Ecology"
+},
+"papers": [
+{
+"id": "bio-s01-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": true,
+"files": {
+"QP": "science/biology/pdfs/bio-s01-1F-QP.pdf",
+"MS": "science/biology/pdfs/bio-s01-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 10,
+"total_marks": 100,
+"label": "Original Mock Set 1 · Paper 1F (2026)",
+"subject": "biology",
+"time": "1 hour 45 minutes",
+"units": [
+"B1",
+"B2",
+"B3",
+"B4"
+]
+},
+{
+"id": "bio-s01-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": true,
+"files": {
+"QP": "science/biology/pdfs/bio-s01-1H-QP.pdf",
+"MS": "science/biology/pdfs/bio-s01-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 10,
+"total_marks": 100,
+"label": "Original Mock Set 1 · Paper 1H (2026)",
+"subject": "biology",
+"time": "1 hour 45 minutes",
+"units": [
+"B1",
+"B2",
+"B3",
+"B4"
+]
+},
+{
+"id": "bio-s01-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "science/biology/pdfs/bio-s01-2F-QP.pdf",
+"MS": "science/biology/pdfs/bio-s01-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 10,
+"total_marks": 100,
+"label": "Original Mock Set 1 · Paper 2F (2026)",
+"subject": "biology",
+"time": "1 hour 45 minutes",
+"units": [
+"B5",
+"B6",
+"B7"
+]
+},
+{
+"id": "bio-s01-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "science/biology/pdfs/bio-s01-2H-QP.pdf",
+"MS": "science/biology/pdfs/bio-s01-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 9,
+"total_marks": 100,
+"label": "Original Mock Set 1 · Paper 2H (2026)",
+"subject": "biology",
+"time": "1 hour 45 minutes",
+"units": [
+"B5",
+"B6",
+"B7"
+]
+},
+{
+"id": "bio-s02-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": true,
+"files": {
+"QP": "science/biology/pdfs/bio-s02-1F-QP.pdf",
+"MS": "science/biology/pdfs/bio-s02-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 10,
+"total_marks": 100,
+"label": "Original Mock Set 2 · Paper 1F (2026)",
+"subject": "biology",
+"time": "1 hour 45 minutes",
+"units": [
+"B1",
+"B2",
+"B3",
+"B4"
+]
+},
+{
+"id": "bio-s02-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": true,
+"files": {
+"QP": "science/biology/pdfs/bio-s02-1H-QP.pdf",
+"MS": "science/biology/pdfs/bio-s02-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 10,
+"total_marks": 100,
+"label": "Original Mock Set 2 · Paper 1H (2026)",
+"subject": "biology",
+"time": "1 hour 45 minutes",
+"units": [
+"B1",
+"B2",
+"B3",
+"B4"
+]
+},
+{
+"id": "bio-s02-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "science/biology/pdfs/bio-s02-2F-QP.pdf",
+"MS": "science/biology/pdfs/bio-s02-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 9,
+"total_marks": 100,
+"label": "Original Mock Set 2 · Paper 2F (2026)",
+"subject": "biology",
+"time": "1 hour 45 minutes",
+"units": [
+"B5",
+"B6",
+"B7"
+]
+},
+{
+"id": "bio-s02-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "science/biology/pdfs/bio-s02-2H-QP.pdf",
+"MS": "science/biology/pdfs/bio-s02-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 10,
+"total_marks": 100,
+"label": "Original Mock Set 2 · Paper 2H (2026)",
+"subject": "biology",
+"time": "1 hour 45 minutes",
+"units": [
+"B5",
+"B6",
+"B7"
+]
+}
+]
+}

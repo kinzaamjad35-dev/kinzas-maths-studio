@@ -1,6 +1,7 @@
 // Plans, entitlements, credits and prices.
 import { q, one } from './db.mjs';
 import { monthKey, addMonths, HttpError } from './util.mjs';
+import { scienceReady } from './banks.mjs';
 
 export async function settings() {
   const rows = await q('select key, value from kms.settings');
@@ -12,7 +13,9 @@ export async function plans() {
   return q('select * from kms.plans order by sort');
 }
 export async function subjects() {
-  return q('select * from kms.subjects order by sort');
+  // a subject whose original bank is in the content folder is available even if the stored catalogue row predates it
+  const ready = scienceReady();
+  return (await q('select * from kms.subjects order by sort')).map(s => (ready.includes(s.id) ? { ...s, available: true } : s));
 }
 export const parseJ = (v, d) => (v == null ? d : typeof v === 'string' ? JSON.parse(v) : v);
 

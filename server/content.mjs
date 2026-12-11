@@ -1,5 +1,6 @@
 // Content served by entitlement. AQA material (papers/questions/spec, pdfs/, qimg/) only ever goes to tutors.
 import { readFileSync } from 'node:fs';
+import { scienceReady } from './banks.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { settings, hasSubject } from './ent.mjs';
@@ -18,17 +19,20 @@ const isTutor = (ent) => ent && ent.role === 'tutor';
 const mathsFull = (ent) => hasSubject(ent, 'maths');
 
 // Free sample: every question of the first N mock sets + the first few questions of each topic.
-let sampleCache = null;
-async function sample() {
+const sampleCache = new Map();
+async function sample(prefix = '') {
   const st = await settings();
   const key = st.free_per_topic + ':' + st.free_mock_sets;
-  if (sampleCache && sampleCache.key === key) return sampleCache;
-  const qs = load('original_questions.json'), papers = load('original_papers.json').papers || [];
+  const hit = sampleCache.get(prefix);
+  if (hit && hit.key === key) return hit;
+  const qs = load(prefix + 'original_questions.json'), papers = load(prefix + 'original_papers.json').papers || [];
   const setOf = new Map(papers.map(p => [p.id, p.set]));
   const freeSet = (pid) => (setOf.get(pid) || 99) <= Number(st.free_mock_sets || 0);
   const perUnit = new Map(), ids = new Set();
+  const topicExtras = prefix === '';   // science banks: the free sample is the free mock set(s) only
   for (const x of qs) {
     if (freeSet(x.paper)) { ids.add(x.id); continue; }
+    if (!topicExtras) continue;
     const u = (x.units || [])[0] || 'other';
     const n = perUnit.get(u) || 0;
     if (n < Number(st.free_per_topic || 0)) { perUnit.set(u, n + 1); ids.add(x.id); }
@@ -36,11 +40,30 @@ async function sample() {
   const files = new Set();
   for (const x of qs) if (ids.has(x.id)) for (const im of x.images || []) files.add(im);
   for (const p of papers) if (freeSet(p.id)) for (const f of Object.values(p.files || {})) files.add(f);
-  sampleCache = { key, ids, files, freeSet };
-  return sampleCache;
+  const out = { key, ids, files, freeSet };
+  sampleCache.set(prefix, out);
+  return out;
+}
+
+// ---- Original science banks (Biology 8461, Chemistry 8462, Physics 8463): data/science/<subject>/...
+const sciFull = (ent, s) => isTutor(ent) || hasSubject(ent, s);
+async function scienceContent(subject, file, ent) {
+  if (!scienceReady().includes(subject)) throw new HttpError(404, 'NOT_FOUND', 'Not found');
+  const prefix = `science/${subject}/`;
+  if (file === 'original_questions.json') {
+    if (sciFull(ent, subject)) return load(prefix + file);
+    const s = await sample(prefix);
+    return load(prefix + file).filter(x => s.ids.has(x.id));
+  }
+  const d = load(prefix + file);
+  if (sciFull(ent, subject)) return d;
+  const s = await sample(prefix);
+  return { ...d, papers: (d.papers || []).map(p => (s.freeSet(p.id) ? p : { ...p, locked: true, label: '🔒 ' + p.label })) };
 }
 
 export async function content(file, ent) {
+  const sm = /^science\/([a-z]+)\/(original_questions|original_papers)\.json$/.exec(file);
+  if (sm) return scienceContent(sm[1], sm[2] + '.json', ent);
   if (!/^[a-z_]+\.json$/.test(file)) throw new HttpError(404, 'NOT_FOUND', 'Not found');
   if (OPEN.has(file)) return load(file);
   if (TUTOR_ONLY.has(file)) {
@@ -71,6 +94,15 @@ export async function fileCheck(p, ent) {
     if (s.files.has(p)) return p;
     throw new HttpError(402, 'LOCKED', 'This is part of the full Maths plan. Unlock Maths to open it.', { subject: 'maths' });
   }
+  const sm = /^science\/([a-z]+)\/(pdfs|qimg)\/[A-Za-z0-9_.-]+$/.exec(p);
+  if (sm) {
+    if (!scienceReady().includes(sm[1])) throw new HttpError(404, 'NOT_FOUND', 'Not found');
+    if (sciFull(ent, sm[1])) return p;
+    const s = await sample(`science/${sm[1]}/`);
+    if (s.files.has(p)) return p;
+    const name = sm[1][0].toUpperCase() + sm[1].slice(1);
+    throw new HttpError(402, 'LOCKED', `This is part of the full ${name} plan. Unlock ${name} to open it.`, { subject: sm[1] });
+  }
   if (/^(pdfs|qimg)\//.test(p)) {
     if (isTutor(ent)) return p;
     throw new HttpError(403, 'TUTOR_ONLY', 'This is only available to tutor accounts.');
@@ -94,4 +126,4 @@ export async function fileUrl(p) {
   if (!base) throw new HttpError(500, 'CONFIG', 'Content storage is not configured.');
   return base + '/data/' + p;
 }
-export function _resetContent() { cache.clear(); sampleCache = null; }
+export function _resetContent() { cache.clear(); sampleCache.clear(); }

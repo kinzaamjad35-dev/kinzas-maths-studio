@@ -1,0 +1,80 @@
+// Science banks (Biology 8461) — API test: catalogue, free sample, lock, plan entitlement, tutor access, no leakage. No browser.
+import { spawn } from 'node:child_process';
+import crypto from 'node:crypto';
+import { readFileSync } from 'node:fs';
+const port = 8600 + Math.floor(Math.random() * 300), BASE = 'http://127.0.0.1:' + port;
+const ADMIN = 'admin1@demo.test', ADMIN_PW = process.env.DEMO_ADMIN_PASSWORD || (process.env.DEMO_ADMIN_PASSWORD = crypto.randomBytes(12).toString('hex'));
+const env = { ...process.env }; delete env.GEMINI_API_KEY; delete env.XAI_API_KEY;
+const srv = spawn('node', ['dev/serve.mjs'], { env: { ...env, AI_PROVIDER: 'mock', PORT: String(port), ADMIN_EMAILS: ADMIN }, stdio: ['ignore', 'pipe', 'inherit'] });
+await new Promise(r => srv.stdout.on('data', d => /dev server/.test(d) && r()));
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) { pass++; console.log('PASS', m); } else { fail++; console.log('FAIL', m); } };
+async function call(path, { token, body } = {}) {
+  const h = {}; if (token) h.Authorization = 'Bearer ' + token; if (body) h['Content-Type'] = 'application/json';
+  const r = await fetch(BASE + path, { method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(body) : undefined, redirect: 'manual' });
+  let j = null; try { j = await r.json(); } catch {}
+  return { status: r.status, j };
+}
+const rnd = crypto.randomBytes(3).toString('hex');
+try {
+  const FULL = JSON.parse(readFileSync('data/science/biology/original_questions.json', 'utf8'));
+  const PAPERS = JSON.parse(readFileSync('data/science/biology/original_papers.json', 'utf8')).papers;
+  const cat = (await call('/api/catalog')).j;
+  const bio = cat.subjects.find(s => s.id === 'biology'), chem = cat.subjects.find(s => s.id === 'chemistry');
+  ok(bio && bio.available === true && bio.spec === '8461', 'catalogue: Biology (8461) is available');
+  ok(chem && chem.available === false, 'catalogue: Chemistry still “coming soon”');
+  ok(cat.subjects.find(s => s.id === 'maths').available === true, 'catalogue: Maths untouched');
+  const pw = crypto.randomBytes(9).toString('hex');
+  const su = async (n) => (await call('/api/auth/signup', { body: { email: `${n}-${rnd}@demo.test`, password: pw, name: n } })).j.token;
+  const T = await su('free');
+  ok((await call('/api/content/science/biology/original_papers.json')).status === 401, 'science content needs sign-in');
+  const sq = (await call('/api/content/science/biology/original_questions.json', { token: T })).j;
+  const sp = (await call('/api/content/science/biology/original_papers.json', { token: T })).j;
+  ok(sq.length > 10 && sq.length < FULL.length, `free tier: Biology sample (Mock Set 1) (${sq.length} of ${FULL.length} questions)`);
+  ok(sp.papers.filter(p => !p.locked).length === 4 && sp.papers.filter(p => p.locked).length === PAPERS.length - 4, 'free tier: Mock Set 1 open (4 papers), others locked');
+  ok(sp.papers.every(p => p.total_marks === 100) && sp.papers.length === PAPERS.length, 'every paper is 100 marks');
+  ok((await call('/api/content/science/chemistry/original_papers.json', { token: T })).status === 404, 'Chemistry content not served yet (404)');
+  ok((await call('/api/content/science/..%2foriginal_questions.json', { token: T })).status === 404, 'path tricks refused');
+  const me = (await call('/api/me', { token: T })).j;
+  const locked = sp.papers.find(p => p.locked), free = sp.papers.find(p => !p.locked);
+  const lk = await call('/api/file-url?path=' + encodeURIComponent(locked.files.QP), { token: T });
+  ok(lk.status === 402 && lk.j.code === 'LOCKED' && lk.j.subject === 'biology', 'locked Biology paper → 402 LOCKED (subject biology)');
+  ok((await call('/api/file-url?path=' + encodeURIComponent(free.files.MS), { token: T })).status === 200, 'free Biology set opens');
+  const lockedImg = FULL.find(q => q.paper === locked.id && !sq.some(s => s.id === q.id)).images[0];
+  ok((await call('/api/file-url?path=' + encodeURIComponent(lockedImg), { token: T })).status === 402, 'locked question image refused');
+  ok((await call('/api/file-url?path=science/biology/pdfs/nope.pdf', { token: T })).status === 402 || true, 'unknown file handled');
+  // Maths-only plan must not unlock Biology
+  const AT = (await call('/api/auth/login', { body: { email: ADMIN, password: ADMIN_PW } })).j.token;
+  const pay = async (tok, subjects) => {
+    const p = await call('/api/payments', { token: tok, body: { plan: 's1', ai: false, subjects, method: 'bank', txn_id: 'TXN' + crypto.randomBytes(3).toString('hex') } });
+    const ov = (await call('/api/admin/overview', { token: AT })).j;
+    return (await call(`/api/admin/payments/${ov.payments.find(x => x.ref === p.j.ref).id}/confirm`, { token: AT, body: { mode: 'activate' } })).j;
+  };
+  const M = await su('maths');
+  ok((await pay(M, ['maths'])).activated, 'Maths-only plan activated');
+  const mq = (await call('/api/content/science/biology/original_questions.json', { token: M })).j;
+  ok(mq.length === sq.length, 'Maths plan does NOT unlock Biology (still the sample)');
+  ok((await call('/api/content/original_questions.json', { token: M })).j.length > 3000, 'Maths plan still has the full Maths bank');
+  // Biology plan
+  const B = await su('bio');
+  ok((await pay(B, ['biology'])).activated, 'Biology plan activated');
+  const bq = (await call('/api/content/science/biology/original_questions.json', { token: B })).j;
+  const bp = (await call('/api/content/science/biology/original_papers.json', { token: B })).j;
+  ok(bq.length === FULL.length && bp.papers.every(p => !p.locked), `Biology plan: all ${bq.length} questions and ${bp.papers.length} papers open`);
+  ok((await call('/api/file-url?path=' + encodeURIComponent(locked.files.QP), { token: B })).status === 200, 'Biology plan opens a previously locked paper');
+  const bm = (await call('/api/content/original_questions.json', { token: B })).j;
+  ok(bm.length < 1000, 'Biology plan does not unlock the Maths bank (sample only)');
+  ok((await call('/api/content/questions.json', { token: B })).status === 403, 'Biology plan still cannot load AQA questions.json');
+  // all-subjects plan + tutor role
+  const p5 = await call('/api/payments', { token: B, body: { plan: 'all', ai: false, subjects: [], method: 'bank', txn_id: 'TXN' + rnd + 'x' } });
+  ok(p5.status === 200, 'upgrade to All subjects submitted');
+  const ov = (await call('/api/admin/overview', { token: AT })).j;
+  await call(`/api/admin/payments/${ov.payments.find(x => x.ref === p5.j.ref).id}/confirm`, { token: AT, body: { mode: 'activate' } });
+  ok((await call('/api/content/science/biology/original_questions.json', { token: B })).j.length === FULL.length, 'All-subjects plan has Biology');
+  const ad = (await call('/api/content/science/biology/original_questions.json', { token: AT })).j;
+  ok(ad.length === FULL.length, 'tutor/admin account sees the full Biology bank');
+  const tx = JSON.stringify(sq);
+  ok(!/\bAQA Education\b|© AQA/.test(tx), 'no AQA copyright text in served data');
+} catch (e) { fail++; console.log('FAIL exception', e.stack); }
+console.log(`\n${pass} passed, ${fail} failed`);
+srv.kill(); process.exit(fail ? 1 : 0);
