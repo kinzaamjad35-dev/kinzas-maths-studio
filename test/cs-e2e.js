@@ -1,0 +1,94 @@
+// Browser test: Computer Science screen (8525) for a free student and a CS-plan student. Never prints codes/passwords/keys.
+const puppeteer = require('puppeteer-core'); const { spawn } = require('child_process'); const crypto = require('crypto'); const fs = require('fs'); const path = require('path');
+const SHOTS = process.env.SHOTS || '/workspace/nms-accounts-shots'; fs.mkdirSync(SHOTS, { recursive: true });
+const ADMIN = 'admin1@demo.test', ADMIN_PW = crypto.randomBytes(12).toString('hex'), PW = crypto.randomBytes(9).toString('hex'), rnd = crypto.randomBytes(3).toString('hex');
+const Q = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data/computing/computer-science/original_questions.json'), 'utf8'));
+const FULL = Q.length, S1 = Q.filter((q) => q.set === 1);
+let BASE, srv, pass = 0, fail = 0; const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const ok = (c, m) => { if (c) { pass++; console.log('PASS', m); } else { fail++; console.log('FAIL', m); } };
+async function ready(page) { await page.waitForFunction('window.__ready === true', { timeout: 60000 }); await sleep(400); }
+const imgLoads = (page, sel) => page.$eval(sel, (i) => new Promise((r) => (i.complete ? r(i.naturalWidth > 100) : (i.onload = () => r(i.naturalWidth > 100), i.onerror = () => r(false)))));
+const count = (page) => page.$eval('#sci-count', (e) => parseInt(e.textContent, 10));
+async function openCS(page) {
+  await page.click('#nav-computing'); await page.waitForSelector('#sci-subjects .chip[data-subject="computer-science"]', { timeout: 10000 });
+  await page.waitForFunction(() => document.querySelector('#sci-subjects .chip.on[data-subject="computer-science"]') && document.querySelector('#sci-tab-papers'), { timeout: 10000 });
+}
+(async () => {
+  const port = 8900 + Math.floor(Math.random() * 90); BASE = 'http://127.0.0.1:' + port + '/';
+  const env = { ...process.env, PORT: String(port), ADMIN_EMAILS: ADMIN, DEMO_ADMIN_PASSWORD: ADMIN_PW, AI_PROVIDER: 'mock' }; delete env.GEMINI_API_KEY; delete env.XAI_API_KEY;
+  srv = spawn('node', ['dev/serve.mjs'], { cwd: path.join(__dirname, '..'), env, stdio: ['ignore', 'pipe', 'inherit'] });
+  await new Promise((r) => srv.stdout.on('data', (d) => /dev server/.test(d) && r()));
+  const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox'] });
+  const errs = [];
+  const mk = async (w = 1400, h = 900) => { const c = await browser.createBrowserContext(); const p = await c.newPage(); await p.setViewport({ width: w, height: h }); p.on('pageerror', (e) => { errs.push(e.message); console.log('  [pageerror]', String(e.message).slice(0, 200)); }); p.on('dialog', (d) => d.accept()); return p; };
+  const signUp = async (page, email) => { await page.goto(BASE, { waitUntil: 'networkidle2' }); await page.waitForSelector('#acct-email'); await page.click('#acct-switch'); await page.type('#acct-name', 'Coder'); await page.type('#acct-email', email); await page.type('#acct-password', PW); await page.click('#acct-submit'); await ready(page); };
+  try {
+    const page = await mk();
+    await signUp(page, `cs-free-${rnd}@preview.kms`);
+    ok(await page.$eval('#nav-computing', (e) => /💻/.test(e.textContent) && /Computer Science/.test(e.textContent)), 'nav: 💻 Computer Science button');
+    await openCS(page);
+    ok((await page.$$('#sci-subjects .chip')).length === 1 && await page.$eval('#sci-subjects .chip.on', (e) => /Computer Science \(8525\)/.test(e.textContent)), 'Computer Science screen: CS (8525) chip selected');
+    await page.click('#sci-tab-papers'); await page.waitForSelector('#sci-papers tr[data-paper]');
+    ok(await page.$('#sci-free') && await page.$eval('#sci-free', (e) => /Computer Science/.test(e.textContent)), 'free student: Free sample banner for Computer Science');
+    ok((await page.$$('#sci-papers tr[data-paper^="cs-"]')).length === 4, 'papers table lists the 4 CS papers');
+    const cells = await page.$$eval('#sci-papers tr[data-paper] td', (t) => t.map((x) => x.textContent).join(' | '));
+    ok(/Computational thinking and programming skills/.test(cells) && /Computing concepts/.test(cells) && (cells.match(/\| 90 \|/g) || []).length === 4, 'paper titles and 90-mark totals shown');
+    ok(/2 hours/.test(cells) && /1 hour 45 minutes/.test(cells) && /Fundamentals of algorithms/.test(cells) && /Cyber security/.test(cells), 'paper times and topics shown');
+    ok((await page.$$eval('#sci-papers button', (b) => b.filter((x) => x.textContent.includes('🔒')).length)) === 4, 'free student: Set 2 (2 papers × 2 buttons) shows 🔒 Unlock');
+    await page.screenshot({ path: path.join(SHOTS, 'cs-01-free-papers.png') });
+    await page.click('#sci-tab-questions'); await page.waitForSelector('.sci-q');
+    ok(await count(page) === S1.length, `free sample: ${S1.length} Set 1 questions (${await count(page)})`);
+    ok(await page.$eval('label:has(#sci-unit)', (e) => /^Topic/.test(e.textContent.trim())), 'filter is by topic (spec areas 3.1–3.8)');
+    ok(await page.$eval('.sci-q .qhead', (e) => /Grade 8–9 stretch/.test(e.textContent) && /✨ Original/.test(e.textContent)), 'card tags: Original + Grade 8–9 stretch');
+    await page.select('#sci-unit', 'SQL'); await sleep(250);
+    ok(await count(page) === S1.filter((q) => q.units.includes('SQL')).length, 'topic filter: SQL');
+    ok(await imgLoads(page, '.sci-q img.qimg'), 'question image (tables + parts) loads');
+    await page.click('.sci-q .sci-ms'); await sleep(200);
+    ok(await page.$eval('.sci-q .opanel:not(.hidden) table.mst', (t) => /Stretch · Grade 8–9/.test(t.textContent) && t.querySelector('pre.code') && /SELECT/.test(t.querySelector('pre.code').textContent) && /BookID/.test(t.textContent)).catch(() => false), 'SQL mark scheme: point marks, stretch label and model query');
+    await page.screenshot({ path: path.join(SHOTS, 'cs-02-free-sql-card.png'), fullPage: true });
+    await page.select('#sci-unit', 'ALG'); await sleep(250);
+    ok(await count(page) === S1.filter((q) => q.units.includes('ALG')).length, 'topic filter: algorithms');
+    await page.click('.sci-q .sci-ms'); await sleep(200);
+    ok(await page.$eval('.sci-q .opanel:not(.hidden) table.mst', (t) => /while n > 1/.test(t.textContent) && t.querySelectorAll('table.trace, table.qt').length >= 1).catch(() => false), 'flowchart question: full trace table and model Python in the mark scheme');
+    await page.$$eval('.sci-q', (c) => c[0].querySelectorAll('button').forEach((b) => /Hint|Explanation|Mistakes/.test(b.textContent) && b.click())); await sleep(250);
+    ok(await page.$eval('.sci-q', (c) => /Hint/.test(c.textContent) && c.querySelectorAll('ol.steps li').length >= 4 && /Common mistakes/.test(c.textContent)), 'hint, worked explanation (per part) and common mistakes open');
+    await page.setViewport({ width: 1400, height: 3400 }); await sleep(300);
+    await page.screenshot({ path: path.join(SHOTS, 'cs-03-free-flowchart-card.png') });
+    await page.setViewport({ width: 1400, height: 900 });
+    await page.select('#sci-unit', ''); await page.click('#sci-code'); await sleep(250);
+    ok(await count(page) === S1.filter((q) => q.parts.some((x) => x.model)).length, 'Write-code filter');
+    await page.click('#sci-code'); await page.select('#sci-paper', '2'); await sleep(250);
+    ok(await count(page) === S1.filter((q) => q.paper.endsWith('p2')).length, 'paper filter: Paper 2');
+    // pay for Computer Science via API (admin confirms) then reload
+    const tok = await page.evaluate(() => localStorage.getItem('kms.session'));
+    const call = (p, body, t) => fetch(BASE + p, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t }, body: JSON.stringify(body) }).then((r) => r.json());
+    const AT = (await call('api/auth/login', { email: ADMIN, password: ADMIN_PW }, '')).token;
+    const pay = await call('api/payments', { plan: 's1', ai: false, subjects: ['computer-science'], method: 'bank', txn_id: 'TXN' + rnd }, tok);
+    const ov = await fetch(BASE + 'api/admin/overview', { headers: { Authorization: 'Bearer ' + AT } }).then((r) => r.json());
+    await call(`api/admin/payments/${ov.payments.find((x) => x.ref === pay.ref).id}/confirm`, { mode: 'activate' }, AT);
+    await page.reload({ waitUntil: 'networkidle2' }); await ready(page);
+    await openCS(page);
+    await page.click('#sci-tab-papers'); await page.waitForSelector('#sci-papers tr[data-paper^="cs-"]');
+    ok(!(await page.$('#sci-free')), 'CS plan: no free-sample banner');
+    ok((await page.$$eval('#sci-papers button', (b) => b.filter((x) => x.textContent.includes('🔒')).length)) === 0, 'CS plan: no locked papers');
+    await page.screenshot({ path: path.join(SHOTS, 'cs-04-plan-papers.png') });
+    await page.click('#sci-tab-questions'); await page.waitForSelector('#sci-count');
+    await page.select('#sci-unit', ''); await page.select('#sci-paper', ''); await sleep(200);
+    ok(await count(page) === FULL, `CS plan: all ${FULL} questions listed`);
+    await page.select('#sci-unit', 'PRG'); await sleep(250);
+    const i2 = await page.$$eval('.sci-q', (c) => c.findIndex((x) => x.dataset.qid === 'cs-s02-p1-q10'));
+    ok(i2 >= 0, 'CS plan: Set 2 full programming question (car park) present');
+    const cards = await page.$$('.sci-q'); await (await cards[i2].$('.sci-ms')).click(); await sleep(200);
+    ok(await cards[i2].$eval('.opanel:not(.hidden) table.mst', (t) => /Caps the fee at 10/.test(t.textContent) && /Fee: £/.test(t.querySelector('pre.code').textContent)).catch(() => false), 'CS plan: Set 2 mark points and model program open');
+    await page.click('#nav button[data-go="account"]'); await page.waitForSelector('#subjects'); await sleep(300);
+    ok(await page.$eval('.subj[data-subject="computer-science"]', (e) => !e.classList.contains('soon')), 'My plan: Computer Science listed as available');
+    const phone = await mk(390, 844); await signUp(phone, `cs-ph-${rnd}@preview.kms`);
+    await phone.evaluate(() => go('computing')); await phone.waitForSelector('#sci-tab-questions');
+    await phone.click('#sci-tab-questions'); await phone.waitForSelector('.sci-q'); await sleep(400);
+    const over = await phone.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2);
+    await phone.screenshot({ path: path.join(SHOTS, 'cs-05-phone.png') });
+    ok(over, 'phone layout: no horizontal overflow');
+    ok(errs.length === 0, 'no page errors');
+  } catch (e) { fail++; console.log('FAIL exception', e.stack); }
+  console.log(`\n${pass} passed, ${fail} failed`); await browser.close(); srv.kill(); process.exit(fail ? 1 : 0);
+})();

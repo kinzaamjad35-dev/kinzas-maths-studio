@@ -9,10 +9,12 @@ const Banks = (() => {
       subjects: { biology: ["Biology", "🧬"], chemistry: ["Chemistry", "⚗️"], physics: ["Physics", "🧲"] } },
     english: { title: "English", ico: "📚", blurb: "Original AQA-style GCSE English Language (Papers 1 and 2, 80 marks each) and English Literature (Paper 1, 64 marks; Paper 2, 96 marks) mock papers — with level-based mark schemes, indicative content and Grade 8–9 model answers.",
       subjects: { "english-lang": ["English Language", "✍️"], "english-lit": ["English Literature", "📖"] } },
+    computing: { title: "Computer Science", ico: "💻", blurb: "Original AQA-style GCSE Computer Science mock papers — Paper 1 (computational thinking and Python programming) and Paper 2 (computing concepts), 90 marks each — with point-based mark schemes, model code, worked explanations and Grade 8–9 stretch parts.",
+      subjects: { "computer-science": ["Computer Science", "💻"] } },
   };
   const GROUP_OF = {}, NAMES = {}, ICON = {};
   for (const [g, G] of Object.entries(GROUPS)) for (const [s, [n, i]] of Object.entries(G.subjects)) { GROUP_OF[s] = g; NAMES[s] = n; ICON[s] = i; }
-  const blankF = () => ({ unit: "", tier: "", band: "", ext: false, paper: "" });
+  const blankF = () => ({ unit: "", tier: "", band: "", ext: false, code: false, paper: "" });
   const st = { subject: {}, data: {}, tab: "papers", f: blankF(), limit: 20 };
   let ready = null;
   async function available(group) {
@@ -24,7 +26,7 @@ const Banks = (() => {
     if (!st.data[subject]) {
       const base = "content/" + GROUP_OF[subject] + "/" + subject + "/";
       const [papers, questions] = await Promise.all([Account.apiJson(base + "original_papers.json"), Account.apiJson(base + "original_questions.json")]);
-      st.data[subject] = { meta: papers, papers: papers.papers || [], questions, byId: Object.fromEntries((papers.papers || []).map((p) => [p.id, p])), tiered: papers.tiered !== false };
+      st.data[subject] = { meta: papers, papers: papers.papers || [], questions, byId: Object.fromEntries((papers.papers || []).map((p) => [p.id, p])), tiered: papers.tiered !== false, parts: papers.layout === "parts" };
     }
     return st.data[subject];
   }
@@ -42,7 +44,8 @@ const Banks = (() => {
       if (j.code === "LOCKED") unlockPrompt(subject); else toast(j.error || "Could not open the file.", "bad");
     });
   }
-  const html = (s) => esc(String(s == null ? "" : s)).replace(/&lt;(\/?)(b|i|br|sub|sup|p|ul|li)\s*\/?&gt;/g, "<$1$2>").replace(/&amp;(#x?[0-9a-f]+|[a-z]+);/gi, "&$1;");
+  // allow a small whitelist of formatting tags (and trace-table markup in Computer Science mark schemes); everything else stays escaped
+  const html = (s) => esc(String(s == null ? "" : s)).replace(/&lt;(\/?)(b|i|br|sub|sup|p|ul|li|code|table|tr|td|th)\s*\/?&gt;/g, "<$1$2>").replace(/&lt;table class=&quot;qt trace&quot;&gt;/g, '<table class="qt trace">').replace(/&amp;(#x?[0-9a-f]+|[a-z]+);/gi, "&$1;");
   function levelsBox(levels, title, marks) {
     return h("div", { class: "lvbox" }, title ? h("div", { class: "small", style: { fontWeight: "bold", margin: "6px 0 2px" } }, `${title} · ${marks} marks`) : null,
       [...levels].sort((a, b) => b.level - a.level).filter((l) => l.level > 0).map((l) => h("div", { class: "small", style: { margin: "4px 0" } }, h("b", {}, `Level ${l.level} (${l.min}–${l.max} marks)${l.title ? " · " + l.title : ""}: `), l.desc)));
@@ -59,7 +62,9 @@ const Banks = (() => {
         continue;
       }
       if (pt.ms_note) t.append(h("tr", {}, h("td", {}, lab), h("td", { colspan: 3, class: "small", html: html(pt.ms_note) })));
-      for (const r of pt.markscheme) t.append(h("tr", {}, h("td", {}, lab), h("td", { html: html(r.answer) }), h("td", { class: "mk" }, String((/\d+/.exec(r.mark) || [""])[0])), h("td", { class: "muted small", html: html(r.comment || "") })));
+      pt.markscheme.forEach((r, i) => t.append(h("tr", {}, h("td", {}, lab), h("td", { html: html(r.answer) }), h("td", { class: "mk" }, String((/\d+/.exec(r.mark) || [""])[0])),
+        h("td", { class: "muted small" }, i === 0 && pt.stretch ? h("span", { class: "tag H stretch" }, "Stretch · Grade 8–9") : null, h("span", { html: html(r.comment || "") })))));
+      if (pt.model) t.append(h("tr", { class: "model-code" }, h("td", {}, lab), h("td", { colspan: 3 }, h("div", { class: "small", style: { fontWeight: "bold" } }, "Model answer (one possible solution)"), h("pre", { class: "code" }, pt.model))));
     }
     return t;
   }
@@ -79,7 +84,7 @@ const Banks = (() => {
   }
   function card(q, d, subject) {
     const p = d.byId[q.paper];
-    const eng = !d.tiered;
+    const eng = !d.tiered && !d.parts;
     const c = h("div", { class: "card qcard orig sci-q", "data-qid": q.id });
     const panels = {};
     const panel = (key, title, build) => { const el = h("div", { class: "opanel hidden" }); panels[key] = { el, build, built: false, title }; return el; };
@@ -91,7 +96,10 @@ const Banks = (() => {
     const model = eng && q.model ? panel("model", "⭐ " + (q.model_title || "Grade 8–9 model answer"), () => h("div", { class: "model" }, q.model.map((x) => h("p", { html: html(x) })),
       q.model2 ? h("div", {}, h("div", { class: "opanel-h", style: { marginTop: "10px" } }, "⭐ " + q.model2_title), q.model2.map((x) => h("p", { html: html(x) }))) : null)) : null;
     const tips = panel("tips", "⚠️ Common mistakes & tip", () => h("div", {}, h("ul", {}, (q.mistakes || []).map((m) => h("li", { html: html(m) }))), h("p", { class: "small" }, h("b", {}, "Exam tip: "), html(q.examiner || q.tip || ""))));
-    const tags = eng
+    const tags = d.parts
+      ? [h("span", { class: "tag y" }, q.marks + (q.marks === 1 ? " mark" : " marks")), h("span", { class: "tag g" }, "Grade " + q.grade_band), q.has_stretch ? h("span", { class: "tag H" }, "Grade 8–9 stretch") : null,
+        q.parts.some((x) => x.model) ? h("span", { class: "tag" }, "Write code") : null, q.has_extended ? h("span", { class: "tag H" }, "6-mark question") : null]
+      : eng
       ? [h("span", { class: "tag" }, "Section " + q.section), h("span", { class: "tag y" }, q.marks + " marks"), ...Object.entries(q.aos || {}).map(([a, m]) => h("span", { class: "tag g" }, `${a}${Object.keys(q.aos).length > 1 ? " " + m : ""}`)), h("span", { class: "tag" }, "Grade " + q.grade_band)]
       : [h("span", { class: "tag " + q.tier[0] }, q.tier), h("span", { class: "tag y" }, q.marks + (q.marks === 1 ? " mark" : " marks")), h("span", { class: "tag g" }, "Grade " + q.grade_band), q.has_extended ? h("span", { class: "tag H" }, "6-mark question") : null];
     c.append(h("div", { class: "qhead" },
@@ -103,7 +111,7 @@ const Banks = (() => {
         model ? h("button", { class: "btn ghost sm sci-model", onclick: () => toggle("model") }, "⭐ Model answer") : null,
         h("button", { class: "btn ghost sm", onclick: () => toggle("tips") }, "⚠️ Mistakes"),
         p && !p.locked ? h("button", { class: "btn line sm", onclick: () => openFile(p.files.QP, q.qp_page, subject) }, "Open paper") : null)));
-    c.append(h("div", { class: "chips" }, (q.unit_names || []).map((u, i) => h("span", { class: "tag" }, (eng ? "" : q.units[i] + " ") + u))));
+    c.append(h("div", { class: "chips" }, (q.unit_names || []).map((u, i) => h("span", { class: "tag" }, (eng || d.parts ? "" : q.units[i] + " ") + u))));
     for (const im of q.images || []) c.append(h("img", { class: "qimg", src: imgSrc(im), loading: "lazy", alt: "Question " + (q.qlabel || q.n) }));
     c.append(...[src, hint, sol, ms, model, tips].filter(Boolean));
     return c;
@@ -111,12 +119,14 @@ const Banks = (() => {
   function papersView(root, d, subject) {
     const sets = [...new Set(d.papers.map((p) => p.set))].sort((a, b) => a - b);
     const btn = (p, k) => h("button", { class: "btn ghost sm", onclick: () => (p.locked ? unlockPrompt(subject) : openFile(p.files[k], 0, subject)) }, p.locked ? "🔒 Unlock" : "Open");
-    const head = d.tiered ? ["Mock set", "Paper", "Tier", "Topics", "Marks", "Question paper", "Mark scheme"] : ["Mock set", "Paper", "Sections", "Marks", "Question paper", "Mark scheme"];
+    const head = d.tiered ? ["Mock set", "Paper", "Tier", "Topics", "Marks", "Question paper", "Mark scheme"] : d.parts ? ["Mock set", "Paper", "Topics", "Marks", "Time", "Question paper", "Mark scheme"] : ["Mock set", "Paper", "Sections", "Marks", "Question paper", "Mark scheme"];
     const t = h("table", { class: "t", id: "sci-papers" }, h("tr", {}, head.map((x) => h("th", {}, x))));
     for (const s of sets) for (const p of d.papers.filter((x) => x.set === s).sort((a, b) => (a.paper + a.tier).localeCompare(b.paper + b.tier))) {
       const cells = d.tiered
         ? [h("td", {}, "Paper " + p.paper), h("td", {}, h("span", { class: "tag " + p.tier[0] }, p.tier)), h("td", { class: "small muted" }, (p.units || []).map((u) => d.meta.units[u]).join(", "))]
         : [h("td", {}, h("b", {}, "Paper " + p.paper), h("div", { class: "small muted" }, p.title || "")), h("td", { class: "small muted" }, (p.sections || []).map((x) => `${x.name} (${x.marks})`).join(" · "))];
+      if (d.parts) { t.append(h("tr", { "data-paper": p.id }, h("td", {}, "Original Mock Set " + p.set), h("td", {}, h("b", {}, "Paper " + p.paper), h("div", { class: "small muted" }, p.component || "")),
+        h("td", { class: "small muted" }, (p.units || []).map((u) => d.meta.units[u]).join(", ")), h("td", {}, String(p.total_marks)), h("td", { class: "small" }, p.time || ""), h("td", {}, btn(p, "QP")), h("td", {}, btn(p, "MS")))); continue; }
       t.append(h("tr", { "data-paper": p.id }, h("td", {}, "Original Mock Set " + p.set), ...cells, h("td", {}, String(p.total_marks)), h("td", {}, btn(p, "QP")), h("td", {}, btn(p, "MS"))));
     }
     root.append(h("div", { class: "card", style: { overflowX: "auto" } }, t));
@@ -131,12 +141,13 @@ const Banks = (() => {
       d.tiered ? sel("sci-tier", "Tier", [["", "Both tiers"], ["Foundation", "Foundation"], ["Higher", "Higher"]], "tier")
         : sel("sci-paper", "Paper", [["", "Both papers"], ["1", "Paper 1"], ["2", "Paper 2"]], "paper"),
       sel("sci-band", "Grade", [["", "All grades"], ...bands.map((b) => [b, "Grade " + b])], "band"),
-      d.tiered ? h("label", { class: "small" }, (() => { const cb = h("input", { type: "checkbox", id: "sci-ext", onchange: (e) => { f.ext = e.target.checked; st.limit = 20; render(); } }); cb.checked = f.ext; return cb; })(), " 6-mark questions only") : null);
+      d.tiered ? h("label", { class: "small" }, (() => { const cb = h("input", { type: "checkbox", id: "sci-ext", onchange: (e) => { f.ext = e.target.checked; st.limit = 20; render(); } }); cb.checked = f.ext; return cb; })(), " 6-mark questions only") : null,
+      d.parts ? h("label", { class: "small" }, (() => { const cb = h("input", { type: "checkbox", id: "sci-code", onchange: (e) => { f.code = e.target.checked; st.limit = 20; render(); } }); cb.checked = f.code; return cb; })(), " Write-code questions only") : null);
     const list = h("div", { id: "sci-list" });
     root.append(bar, list);
     function render() {
       list.innerHTML = "";
-      const qs = d.questions.filter((q) => (!f.unit || q.units.includes(f.unit)) && (!f.tier || q.tier === f.tier) && (!f.band || q.grade_band === f.band) && (!f.ext || q.has_extended) && (!f.paper || (d.byId[q.paper] || {}).paper === f.paper));
+      const qs = d.questions.filter((q) => (!f.unit || q.units.includes(f.unit)) && (!f.tier || q.tier === f.tier) && (!f.band || q.grade_band === f.band) && (!f.ext || q.has_extended) && (!f.code || q.parts.some((x) => x.model)) && (!f.paper || (d.byId[q.paper] || {}).paper === f.paper));
       list.append(h("p", { class: "muted small", id: "sci-count" }, `${qs.length} question${qs.length === 1 ? "" : "s"}` + (full(subject) ? "" : " in the free sample")));
       qs.slice(0, st.limit).forEach((q) => list.append(card(q, d, subject)));
       if (qs.length > st.limit) list.append(h("button", { class: "btn line", onclick: () => { st.limit += 20; render(); } }, "Show more"));
@@ -158,7 +169,7 @@ const Banks = (() => {
     body.innerHTML = "";
     if (!full(subject)) body.append(h("div", { class: "banner info", id: "sci-free" }, h("div", {}, h("b", {}, "Free sample"), h("div", {}, `You're seeing the free sample: Original Mock Set 1 (all ${d.papers.filter((p) => p.set === 1).length} papers). Unlock ${NAMES[subject]} for every question and mock paper.`)), h("button", { class: "btn", onclick: () => { Account._pre = subject; go("plans"); } }, "🔓 Unlock " + NAMES[subject])));
     const nP = d.papers.length, nQ = d.questions.length;
-    const extra = d.tiered ? "every question has a hint, worked explanation, mark scheme and common mistakes." : "every question has its source, a hint, how-to-answer steps, a level-based mark scheme, a Grade 8–9 model answer and common mistakes.";
+    const extra = d.tiered ? "every question has a hint, worked explanation, mark scheme and common mistakes." : d.parts ? "every question has a hint, worked explanation, point-based mark scheme (with model code where needed), Grade 8–9 stretch parts and common mistakes — every program, trace table, calculation, truth table and SQL query has been checked by running it." : "every question has its source, a hint, how-to-answer steps, a level-based mark scheme, a Grade 8–9 model answer and common mistakes.";
     body.append(h("div", { class: "card", style: { marginBottom: "12px" } }, h("b", {}, `${ICON[subject]} AQA GCSE ${NAMES[subject]} (${d.meta.spec_code}) · `), `${nP} mock papers · ${full(subject) ? nQ + " questions" : "sample questions"} · ${extra}`,
       h("p", { class: "muted small", style: { margin: "8px 0 0" } }, `Independent practice material written in the style of AQA GCSE ${NAMES[subject]} (${d.meta.spec_code}). Not produced or endorsed by AQA.` + (d.tiered ? "" : " " + (d.meta.source_note || "All reading sources are original texts.")))));
     const tabs = h("div", { class: "chips", style: { marginBottom: "12px" } });

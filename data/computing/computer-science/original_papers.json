@@ -1,0 +1,147 @@
+{
+"subject": "computer-science",
+"board": "AQA",
+"spec_code": "8525",
+"created": 2026,
+"tiered": false,
+"group": "computing",
+"layout": "parts",
+"unit_label": "Topic",
+"source_note": "All questions, programs, data and diagrams are original.",
+"units": {
+"ALG": "Fundamentals of algorithms",
+"PRG": "Programming",
+"DAT": "Fundamentals of data representation",
+"SYS": "Computer systems",
+"NET": "Fundamentals of computer networks",
+"SEC": "Cyber security",
+"SQL": "Relational databases and structured query language (SQL)",
+"IMP": "Ethical, legal and environmental impacts of digital technology"
+},
+"papers": [
+{
+"id": "cs-s01-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Untiered",
+"component": "Computational thinking and programming skills – Python",
+"calculator": false,
+"files": {
+"QP": "computing/computer-science/pdfs/cs-s01-p1-QP.pdf",
+"MS": "computing/computer-science/pdfs/cs-s01-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 11,
+"total_marks": 90,
+"label": "Original Mock Set 1 · Paper 1 (2026)",
+"subject": "computer-science",
+"time": "2 hours",
+"units": [
+"ALG",
+"PRG"
+]
+},
+{
+"id": "cs-s01-p2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "2",
+"tier": "Untiered",
+"component": "Computing concepts",
+"calculator": false,
+"files": {
+"QP": "computing/computer-science/pdfs/cs-s01-p2-QP.pdf",
+"MS": "computing/computer-science/pdfs/cs-s01-p2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 12,
+"total_marks": 90,
+"label": "Original Mock Set 1 · Paper 2 (2026)",
+"subject": "computer-science",
+"time": "1 hour 45 minutes",
+"units": [
+"DAT",
+"SYS",
+"NET",
+"SEC",
+"SQL",
+"IMP"
+]
+},
+{
+"id": "cs-s02-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Untiered",
+"component": "Computational thinking and programming skills – Python",
+"calculator": false,
+"files": {
+"QP": "computing/computer-science/pdfs/cs-s02-p1-QP.pdf",
+"MS": "computing/computer-science/pdfs/cs-s02-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 11,
+"total_marks": 90,
+"label": "Original Mock Set 2 · Paper 1 (2026)",
+"subject": "computer-science",
+"time": "2 hours",
+"units": [
+"ALG",
+"PRG"
+]
+},
+{
+"id": "cs-s02-p2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "2",
+"tier": "Untiered",
+"component": "Computing concepts",
+"calculator": false,
+"files": {
+"QP": "computing/computer-science/pdfs/cs-s02-p2-QP.pdf",
+"MS": "computing/computer-science/pdfs/cs-s02-p2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 12,
+"total_marks": 90,
+"label": "Original Mock Set 2 · Paper 2 (2026)",
+"subject": "computer-science",
+"time": "1 hour 45 minutes",
+"units": [
+"DAT",
+"SYS",
+"NET",
+"SEC",
+"SQL",
+"IMP"
+]
+}
+]
+}
