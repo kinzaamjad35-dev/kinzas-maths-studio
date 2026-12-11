@@ -1,0 +1,222 @@
+{
+"subject": "business",
+"board": "AQA",
+"spec_code": "8132",
+"created": 2026,
+"tiered": false,
+"group": "business",
+"layout": "parts",
+"unit_label": "Topic",
+"source_note": "All questions, case studies, businesses and data are original and fictional.",
+"units": {
+"RW": "Business in the real world",
+"INF": "Influences on business",
+"OPS": "Business operations",
+"HR": "Human resources",
+"MKT": "Marketing",
+"FIN": "Finance"
+},
+"extra": "every question has a hint, worked explanation, point-based or levels-of-response mark scheme, a Grade 8–9 model answer for every 6, 9 and 12-mark question and common mistakes — every financial calculation, cash-flow forecast, income statement and chart has been checked by recalculating it.",
+"papers": [
+{
+"id": "bus-s01-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Untiered",
+"component": "Influences of operations and HRM on business activity",
+"title": "Influences of operations and HRM on business activity",
+"calculator": true,
+"files": {
+"QP": "business/business/pdfs/bus-s01-p1-QP.pdf",
+"MS": "business/business/pdfs/bus-s01-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 5,
+"total_marks": 90,
+"label": "Original Mock Set 1 · Paper 1 (2026)",
+"subject": "business",
+"time": "1 hour 45 minutes",
+"units": [
+"RW",
+"INF",
+"OPS",
+"HR"
+],
+"sections": [
+{
+"name": "Section A: multiple choice and short answer",
+"marks": 20
+},
+{
+"name": "Section B: Case Study 1",
+"marks": 34
+},
+{
+"name": "Section C: Case Study 2",
+"marks": 36
+}
+],
+"cases": [
+"Spice Route Kitchens Ltd",
+"PeakFit Gyms"
+]
+},
+{
+"id": "bus-s01-p2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "2",
+"tier": "Untiered",
+"component": "Influences of marketing and finance on business activity",
+"title": "Influences of marketing and finance on business activity",
+"calculator": true,
+"files": {
+"QP": "business/business/pdfs/bus-s01-p2-QP.pdf",
+"MS": "business/business/pdfs/bus-s01-p2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 5,
+"total_marks": 90,
+"label": "Original Mock Set 1 · Paper 2 (2026)",
+"subject": "business",
+"time": "1 hour 45 minutes",
+"units": [
+"RW",
+"INF",
+"MKT",
+"FIN"
+],
+"sections": [
+{
+"name": "Section A: multiple choice and short answer",
+"marks": 20
+},
+{
+"name": "Section B: Case Study 1",
+"marks": 34
+},
+{
+"name": "Section C: Case Study 2",
+"marks": 36
+}
+],
+"cases": [
+"Bloom & Bean",
+"VoltRide"
+]
+},
+{
+"id": "bus-s02-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Untiered",
+"component": "Influences of operations and HRM on business activity",
+"title": "Influences of operations and HRM on business activity",
+"calculator": true,
+"files": {
+"QP": "business/business/pdfs/bus-s02-p1-QP.pdf",
+"MS": "business/business/pdfs/bus-s02-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 5,
+"total_marks": 90,
+"label": "Original Mock Set 2 · Paper 1 (2026)",
+"subject": "business",
+"time": "1 hour 45 minutes",
+"units": [
+"RW",
+"INF",
+"OPS",
+"HR"
+],
+"sections": [
+{
+"name": "Section A: multiple choice and short answer",
+"marks": 20
+},
+{
+"name": "Section B: Case Study 1",
+"marks": 34
+},
+{
+"name": "Section C: Case Study 2",
+"marks": 36
+}
+],
+"cases": [
+"Stitch & Strike Ltd",
+"Harbourview Hotels"
+]
+},
+{
+"id": "bus-s02-p2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "2",
+"tier": "Untiered",
+"component": "Influences of marketing and finance on business activity",
+"title": "Influences of marketing and finance on business activity",
+"calculator": true,
+"files": {
+"QP": "business/business/pdfs/bus-s02-p2-QP.pdf",
+"MS": "business/business/pdfs/bus-s02-p2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 5,
+"total_marks": 90,
+"label": "Original Mock Set 2 · Paper 2 (2026)",
+"subject": "business",
+"time": "1 hour 45 minutes",
+"units": [
+"RW",
+"INF",
+"MKT",
+"FIN"
+],
+"sections": [
+{
+"name": "Section A: multiple choice and short answer",
+"marks": 20
+},
+{
+"name": "Section B: Case Study 1",
+"marks": 34
+},
+{
+"name": "Section C: Case Study 2",
+"marks": 36
+}
+],
+"cases": [
+"Little Sprouts",
+"Crafted Cases Ltd"
+]
+}
+]
+}
