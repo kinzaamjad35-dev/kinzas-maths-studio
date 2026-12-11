@@ -1,0 +1,512 @@
+{
+"subject": "english-lang",
+"board": "AQA",
+"spec_code": "8700",
+"created": 2026,
+"tiered": false,
+"group": "english",
+"units": {
+"R1": "Retrieval and summary (AO1)",
+"R2": "Language analysis (AO2)",
+"R3": "Structure analysis (AO2)",
+"R4": "Critical evaluation (AO4)",
+"R5": "Comparing writers' perspectives (AO3)",
+"W1": "Descriptive and narrative writing (AO5–AO6)",
+"W2": "Writing to present a viewpoint (AO5–AO6)"
+},
+"papers": [
+{
+"id": "eng-s01-1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Untiered",
+"title": "Explorations in Creative Reading and Writing",
+"component": "Paper 1: Explorations in Creative Reading and Writing",
+"calculator": false,
+"files": {
+"QP": "english/english-lang/pdfs/eng-s01-1-QP.pdf",
+"MS": "english/english-lang/pdfs/eng-s01-1-MS.pdf",
+"IMG": "english/english-lang/img/eng-s01-harbour.jpg"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 5,
+"total_marks": 80,
+"label": "Original Mock Set 1 · Paper 1 (2026)",
+"subject": "english-lang",
+"time": "1 hour 45 minutes",
+"units": [
+"R1",
+"R2",
+"R3",
+"R4",
+"W1"
+],
+"sections": [
+{
+"name": "Section A: Reading",
+"marks": 40
+},
+{
+"name": "Section B: Writing",
+"marks": 40
+}
+],
+"sources": [
+{
+"key": "A",
+"title": "The Salt House",
+"era": "20th century (original)",
+"intro": "This extract is from the opening of a novel set in a small fishing village on the north-east coast of England in the 1950s. Nell, who is twelve, lives with her grandmother. Her father is a fisherman, and his boat, the <i>Constant</i>, has not come home.",
+"lines": [
+"The clock in Gran's kitchen had a tick like a dripping tap, and on the night the",
+"Constant was late, Nell counted every drip. She sat at the table with her school",
+"jotter open at a page of sums she had no intention of finishing, and watched her",
+"grandmother pretend not to look at the window. Gran was darning a sock stretched",
+"over a wooden mushroom. The needle went in and out, in and out, and every so often",
+"it paused, hovering, while the old woman's head tilted towards the glass as if she",
+"could hear something there that Nell could not.",
+"Outside, the wind had been building since teatime. At first it had only worried at",
+"the loose slate above the back door, lifting it and letting it fall with a small,",
+"polite clack. Now it had found its proper voice. It moaned in the chimney and",
+"threw handfuls of rain at the window, hard as gravel, and somewhere along the row",
+"a gate was slamming over and over, like someone who had lost an argument and could",
+"not stop saying so.",
+"'Your father's been out in worse,' said Gran, without looking up.",
+"Nell had not said anything. That was the trouble with Gran: she answered the",
+"questions you were careful not to ask.",
+"By eight o'clock the kitchen felt too small to hold them. Gran folded the sock",
+"into her apron pocket, reached her oilskin down from its hook and handed Nell her",
+"brother's old duffel coat, which smelt of tar and peppermints and came down past",
+"her knees. Neither of them mentioned where they were going. They simply went, out",
+"into the black lane, where the wind snatched the door from Gran's hand and flung",
+"it back against the wall so hard that the knocker jumped.",
+"Half the village was already on the harbour. Nell saw them before she understood",
+"what they were: a dark cluster of shapes along the inside of the wall, hunched and",
+"silent, their lanterns swinging. Mrs Robson from the post office was there in her",
+"husband's cap. The Telford twins, who never stood still for anything, stood",
+"perfectly still. Nobody spoke to anybody. They had the look of people in a chapel",
+"who are waiting for bad news to be read out.",
+"Beyond the wall the sea had stopped being the sea. All summer it had been a flat,",
+"glittering thing that Nell swam in and complained about and took entirely for",
+"granted. Tonight it rose up in great grey shoulders and hurled itself at the",
+"stones, and each time it broke, the whole wall shuddered under her boots and a",
+"sheet of spray climbed into the dark and hung there, white as a ghost, before it",
+"came down on them like thrown rice. The lighthouse at the end of the wall turned",
+"its slow beam over the water, and for one second in every ten the waves were lit,",
+"ridged and enormous, and then the dark swallowed them again.",
+"Nell pressed herself against Gran's side. She could feel the old woman's heart",
+"going under the oilskin, steady and stubborn, and she tried to make her own heart",
+"copy it. She made a bargain with the sea, the way she had when she was small: if",
+"the boat came home she would never again complain about cold water, or gutting",
+"fish, or the smell of the nets. She would be good. She would be so good.",
+"Ten minutes passed, or an hour. Nell's fingers went white, then numb, then stopped",
+"belonging to her. Someone's lantern blew out and was not relit. The beam swung",
+"round, and round, and round, and showed her nothing but water.",
+"Then Gran's hand closed on her shoulder, hard enough to hurt.",
+"Out past the end of the wall, low down where the sky met the sea, a small light",
+"had appeared. It was so faint that at first Nell thought she had invented it. It",
+"vanished behind a wave. It came back. It vanished again, and the whole harbour",
+"held its breath, and when it rose for the third time it was a little larger, and a",
+"little higher, and green: the green starboard lamp of a boat coming home.",
+"Along the wall, nobody cheered. Mrs Robson only took off her husband's cap, and",
+"put it back on again, and Nell found that she was crying and that it did not",
+"matter at all."
+]
+}
+],
+"source_images": [
+"english/english-lang/qimg/eng-s01-1-q0-0.png",
+"english/english-lang/qimg/eng-s01-1-q0-1.png"
+],
+"picture": "english/english-lang/img/eng-s01-harbour.jpg",
+"picture_alt": "A stone harbour wall and lighthouse in a storm, with a small fishing boat coming in and a figure holding a lantern"
+},
+{
+"id": "eng-s01-2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "2",
+"tier": "Untiered",
+"title": "Writers' Viewpoints and Perspectives",
+"component": "Paper 2: Writers' Viewpoints and Perspectives",
+"calculator": false,
+"files": {
+"QP": "english/english-lang/pdfs/eng-s01-2-QP.pdf",
+"MS": "english/english-lang/pdfs/eng-s01-2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 5,
+"total_marks": 80,
+"label": "Original Mock Set 1 · Paper 2 (2026)",
+"subject": "english-lang",
+"time": "1 hour 45 minutes",
+"units": [
+"R1",
+"R2",
+"R5",
+"W2"
+],
+"sections": [
+{
+"name": "Section A: Reading",
+"marks": 40
+},
+{
+"name": "Section B: Writing",
+"marks": 40
+}
+],
+"sources": [
+{
+"key": "A",
+"title": "Sand, Sun and Seventeen Thousand Strangers",
+"era": "21st century (original)",
+"intro": "Source A is an extract from a newspaper feature written in 2023. The journalist describes taking her family to a seaside resort on the hottest day of the summer.",
+"lines": [
+"At half past nine on Saturday morning the car park at Saltmouth was already full,",
+"and so, by the look of it, was the sea. We had set off at six, smug with",
+"sandwiches, convinced that the early bird would get the beach. The early bird, it",
+"turned out, had been there since five, and had brought a gazebo, a wind-break the",
+"length of a tennis court and a speaker playing the same song on a loop.",
+"I should say at once that I love the British seaside. I love it the way you love",
+"an elderly relative who tells the same jokes: fondly, guiltily, and in short",
+"doses. My children, aged nine and twelve, love it unconditionally, because they",
+"have not yet learned to count the cost of a parking ticket.",
+"The beach itself was a patchwork of towels so tightly stitched that you could have",
+"walked from the pier to the lifeboat station without touching sand. Families had",
+"marked their territory with the seriousness of medieval barons. A man in a sunhat",
+"shaped like a pineapple was defending his border with a cool-box. Somewhere, a",
+"toddler was explaining, at full volume, that he did not want to go in the water,",
+"did not want to come out of the water, and did not, in general, approve of water.",
+"And yet. When we finally found a gap the size of a bath mat and the children ran",
+"down to the waves, something happened that I can only describe as joy. The sea was",
+"cold enough to make them scream and warm enough to make them stay. They jumped the",
+"little breakers for an hour, shrieking every time, as though each wave were the",
+"first wave in the history of the world. My twelve-year-old, who has recently",
+"decided that everything is embarrassing, forgot to be embarrassed.",
+"The resort's council, of course, had noticed the crowds before I did. Ice-cream",
+"had quietly risen to £4.50 a cone. The toilets had a queue that would have",
+"impressed a rock concert. A sign on the promenade announced, with what I thought",
+"was a touch of desperation, that the beach was 'At Capacity — Please Consider",
+"Visiting Another Day'. Nobody considered it.",
+"By four o'clock the tide had come in, and the patchwork shrank, square by square,",
+"until we were all pressed against the sea wall like commuters on a train.",
+"Sunburned, sandy and slightly sticky, we queued for chips, which were magnificent,",
+"and drove home in a traffic jam that stretched halfway to the motorway. The",
+"children slept. I did the arithmetic: £68 for parking, food and a plastic spade",
+"that broke in the first ten minutes.",
+"Was it worth it? Ask me in December. Ask my children now, and they will tell you",
+"it was the best day of the summer. I suspect they are right, and I suspect that is",
+"the whole point of the seaside: not that it is relaxing — it is not — but that,",
+"for a few hours, thousands of strangers agree to be ridiculous together, and",
+"nobody minds."
+]
+},
+{
+"key": "B",
+"title": "A Letter from the Sea",
+"era": "19th century (original)",
+"intro": "Source B is an extract from a letter written in 1858 by Eliza Marsh, a young governess, to her sister. Eliza has taken the two children in her care on a railway excursion to the seaside for the day.",
+"lines": [
+"My dearest Kitty,",
+"You will scarcely credit it, but I have seen the sea, and I have not yet recovered",
+"from the sight. We left the station at seven o'clock in the morning in a train so",
+"crowded that I was obliged to hold little Arthur upon my knee for the whole of the",
+"journey, and Miss Clara's bonnet was very nearly crushed beyond repair by a stout",
+"gentleman who would insist upon eating oranges.",
+"But oh, Kitty, the sea! I had imagined it as a kind of very large pond, grey and",
+"obedient. It is nothing of the sort. It is a living creature, restless and",
+"magnificent, forever running up the sand with a great sigh and drawing back again,",
+"as if it had forgotten something and must return for it. The light upon it was so",
+"brilliant that I could hardly look, and the air was so sharp and clean that I",
+"felt, for the first time in many months, that my lungs had been washed.",
+"I confess the company was less agreeable than the view. The whole of the town",
+"seemed to have come down upon the beach at once. There were donkeys, and",
+"bathing-machines, and men selling shrimps and ginger-beer, and a band of musicians",
+"who played with more energy than skill. Several young persons conducted themselves",
+"in a manner I should not care to describe to Mama; one gentleman removed his coat",
+"entirely. The noise was very great, and I own that I felt a little ashamed for my",
+"sex and for my country.",
+"Yet I could not stay disapproving for long. The children were in raptures. Arthur",
+"gathered shells with the seriousness of a scholar and declared each one more",
+"beautiful than the last; Clara took off her boots (I pretended not to see) and",
+"stood in the foaming edge of the water, laughing as I have never heard her laugh",
+"in the schoolroom. Watching her, I thought how small and dim our London lives are,",
+"and how cruel it is that so many never see anything finer than a brick wall.",
+"We could not afford the tea-rooms, which were very dear, so we ate our bread and",
+"cheese upon the shingle, and I do not believe any meal ever tasted better. At five",
+"o'clock we were obliged to run for the train, and the children wept to leave. So,",
+"I may tell you privately, did I.",
+"I am resolved, Kitty, that whatever becomes of us, you shall see the sea before",
+"the summer is out. I will save the fare from my wages if I must eat bread for a",
+"month.",
+"Your ever-loving sister,",
+"Eliza"
+]
+}
+],
+"source_images": [
+"english/english-lang/qimg/eng-s01-2-q0-0.png",
+"english/english-lang/qimg/eng-s01-2-q0-1.png",
+"english/english-lang/qimg/eng-s01-2-q0-2.png"
+],
+"picture": null,
+"picture_alt": null
+},
+{
+"id": "eng-s02-1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Untiered",
+"title": "Explorations in Creative Reading and Writing",
+"component": "Paper 1: Explorations in Creative Reading and Writing",
+"calculator": false,
+"files": {
+"QP": "english/english-lang/pdfs/eng-s02-1-QP.pdf",
+"MS": "english/english-lang/pdfs/eng-s02-1-MS.pdf",
+"IMG": "english/english-lang/img/eng-s02-station.jpg"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 5,
+"total_marks": 80,
+"label": "Original Mock Set 2 · Paper 1 (2026)",
+"subject": "english-lang",
+"time": "1 hour 45 minutes",
+"units": [
+"R1",
+"R2",
+"R3",
+"R4",
+"W1"
+],
+"sections": [
+{
+"name": "Section A: Reading",
+"marks": 40
+},
+{
+"name": "Section B: Writing",
+"marks": 40
+}
+],
+"sources": [
+{
+"key": "A",
+"title": "Hollin Cross",
+"era": "21st century (original)",
+"intro": "This extract is from the opening of a novel. Mira, who is sixteen, has travelled alone from the city to live with an aunt she has never met in a remote village in the north of England. It is winter.",
+"lines": [
+"The train did not so much leave Hollin Cross as give up on it. It sighed,",
+"shuddered, and slid away into the dark with its lit windows trailing behind it",
+"like a string of beads, and then there was only the sound of its wheels, growing",
+"smaller and smaller, until Mira could not tell whether she was hearing it or",
+"remembering it.",
+"She was the only passenger to get off. She had known she would be. The guard had",
+"looked at her ticket twice, then at her, then at the snow beyond the window, and",
+"said, 'Hollin Cross? You're sure?' in the voice of someone checking that a patient",
+"knew what the operation involved.",
+"The platform was a narrow strip of white between the line and a low stone building",
+"with its shutters down. One lamp stood halfway along, the old-fashioned kind with",
+"a glass box on top, and it made a single round room of light in the darkness,",
+"furnished with a bench, a waste bin and a great deal of falling snow. Beyond its",
+"edge, the world simply stopped. Mira could not see the fields, or the hills, or",
+"the village her mother had described in the letter folded in her coat pocket. She",
+"could see snowflakes arriving out of nothing, very fast, as if someone up there",
+"were emptying a pillow.",
+"Somebody will meet you, the letter said. Her mother had written it in hospital, in",
+"handwriting that sloped more each line, and Mira had read it so often on the",
+"journey that the folds had gone soft as cloth. Your Aunt Bea is not a talker, but",
+"she is kind. Wait on the platform. Do not wander off.",
+"So she waited.",
+"The station clock said ten to eleven. It also said ten to eleven five minutes",
+"later, which was when Mira realised it had stopped. The cold came up through the",
+"soles of her trainers, which had been perfectly sensible in London and were absurd",
+"here, and settled in her ankles with the patience of something that intended to",
+"stay. Her breath went out in small, startled clouds. She stamped her feet and the",
+"sound fell flat on the snow, as though the night had swallowed it and was not",
+"impressed.",
+"She thought about phoning someone. There was nobody to phone. She thought about",
+"the last proper conversation she had had with her mother, which had been about a",
+"missing hairbrush, and she pressed her nails into her palms until that thought",
+"went away.",
+"Behind the shuttered building, something moved.",
+"It was a small sound: a crunch, a pause, another crunch. Footsteps, or something",
+"with feet. Mira stepped back until she was right under the lamp, as if the light",
+"were a wall that could protect her, and gripped the handle of her suitcase so hard",
+"that it creaked. The crunching came closer. A beam of torchlight swung round the",
+"corner of the building, swept across the snow, and found her face.",
+"'You'll be Mira,' said a voice behind the torch. It was a woman's voice, low and",
+"rough, and it did not sound pleased or displeased; it sounded like someone reading",
+"out a fact.",
+"The torch dropped. Under it was a tall, square woman in a man's overcoat and a",
+"woollen hat pulled down to her eyebrows. A large, shaggy dog stood beside her,",
+"steaming gently. The woman looked at Mira's trainers for a long moment.",
+"'Those'll be no good,' she said. Then she unscrewed the top of a flask, poured",
+"something into the lid, and held it out. 'Cocoa. Drink it before it freezes. It's",
+"a mile and a half, and the dog won't carry you.'",
+"It was the longest speech, Mira later learned, that her aunt had made in about a",
+"year."
+]
+}
+],
+"source_images": [
+"english/english-lang/qimg/eng-s02-1-q0-0.png",
+"english/english-lang/qimg/eng-s02-1-q0-1.png"
+],
+"picture": "english/english-lang/img/eng-s02-station.jpg",
+"picture_alt": "A small country railway station at night in heavy snow, with a single lamp, a bench, a clock and a person with a suitcase"
+},
+{
+"id": "eng-s02-2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "2",
+"tier": "Untiered",
+"title": "Writers' Viewpoints and Perspectives",
+"component": "Paper 2: Writers' Viewpoints and Perspectives",
+"calculator": false,
+"files": {
+"QP": "english/english-lang/pdfs/eng-s02-2-QP.pdf",
+"MS": "english/english-lang/pdfs/eng-s02-2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 5,
+"total_marks": 80,
+"label": "Original Mock Set 2 · Paper 2 (2026)",
+"subject": "english-lang",
+"time": "1 hour 45 minutes",
+"units": [
+"R1",
+"R2",
+"R5",
+"W2"
+],
+"sections": [
+{
+"name": "Section A: Reading",
+"marks": 40
+},
+{
+"name": "Section B: Writing",
+"marks": 40
+}
+],
+"sources": [
+{
+"key": "A",
+"title": "The Night My Son Saw the Milky Way",
+"era": "21st century (original)",
+"intro": "Source A is an extract from a travel memoir published in 2022. The writer takes her ten-year-old son, Leo, to a dark-sky reserve in the north of England, an area protected from artificial light.",
+"lines": [
+"Leo has lived for ten years under an orange sky. Our street in Birmingham is lit",
+"all night by a row of lamps that hum like fridges, and above them the clouds glow",
+"the colour of weak squash. He knows the Moon, and he knows the bright dot that is",
+"usually a plane. That, until last October, was the whole of his universe.",
+"The dark-sky reserve is two hours' drive north, and for the last twenty minutes of",
+"the journey there were no streetlights at all. Leo, who had complained about the",
+"trip since breakfast, went quiet. When I switched off the engine in the car park,",
+"the darkness was so thick that he grabbed my sleeve. 'Mum,' he whispered, 'I can't",
+"see my hands.'",
+"We waited. This is the part nobody tells you about: your eyes need twenty minutes",
+"to adjust, and for those twenty minutes the night seems empty and slightly",
+"hostile. Then, gradually, as if someone were turning up a dimmer switch, the stars",
+"arrived. First a handful, then hundreds, then far too many to count, until the sky",
+"looked less like a ceiling and more like a road, a pale, glittering river running",
+"from one horizon to the other.",
+"'What's that?' Leo said, pointing at the river.",
+"'That,' I said, 'is our galaxy. That's where we live.'",
+"He did not say anything for a long time. Then he lay down on the cold gravel of",
+"the car park, and so did I, and we stayed there until our backs were numb,",
+"watching satellites slide across the sky and the occasional meteor scratch a",
+"silver line and vanish. I have taken my son to theme parks, to the seaside, to a",
+"football final. I have never seen him look the way he looked that night: as if the",
+"world had suddenly become bigger and stranger and more beautiful than he had been",
+"told.",
+"On the drive home, I began to feel something close to anger. Astronomers estimate",
+"that more than eight in ten people in Britain can no longer see the Milky Way from",
+"where they live. We have not lost it to anything as dramatic as war or famine. We",
+"have lost it to car parks lit at three in the morning, to empty office blocks",
+"glowing all night, to security lights that switch on for every passing cat. We",
+"have spent a century banishing darkness, and in the process we have stolen the",
+"night sky from our children.",
+"I am not asking for our streets to be plunged into blackness. I am asking for the",
+"light to be aimed downwards, dimmed when no one needs it, switched off when no one",
+"is there. It is a small request. In return, every child in the country might one",
+"day look up from their own back garden and see where they live."
+]
+},
+{
+"key": "B",
+"title": "On the Lighting of Our Streets",
+"era": "19th century (original)",
+"intro": "Source B is an extract from an essay published in a London magazine in 1868. The writer, a clergyman who worked in a poor district of the city, describes the effects of the new gas street-lamps.",
+"lines": [
+"There are those among my readers, I do not doubt, who sigh for the romance of the",
+"old dark streets, and who complain that the gas-lamp has robbed the night of its",
+"poetry. I would invite such persons to accompany me, as I have walked a hundred",
+"times, through the courts and alleys of my parish before the lamps were set up",
+"there, and I think they would sigh no more.",
+"Darkness, in such places, was not poetry. It was a cloak for every villainy that",
+"the human heart can devise. A man could not walk from the chapel to his own door",
+"without a stick in his hand and his purse buttoned inside his coat. Thieves lay in",
+"wait in every doorway; drunkards fell senseless into the gutter, and no one saw",
+"them until morning; and women and children, whom poverty obliged to be out after",
+"nightfall, went in terror of they knew not what. I have myself been knocked down",
+"in Pike Lane by a ruffian whose face I never saw, and I have buried more than one",
+"poor soul who perished in the dark within a stone's throw of help.",
+"Then came the lamps. I shall not soon forget the first evening they were lit along",
+"the length of the High Street: the lamplighter going from post to post with his",
+"long pole, and at every touch a new flower of light blossoming in the gloom, until",
+"the whole street shone like a string of pearls. The people came out of their",
+"houses to see it. Old women wept. Children danced in the road beneath them as if",
+"it were a holiday, and in a sense it was: a holiday from fear.",
+"The change has been nothing short of wonderful. Our streets are now safe to walk",
+"at any reasonable hour. The honest working man may go to his evening class, the",
+"mother to the apothecary, the child to fetch a pail of water, without dread. The",
+"thief, who loves the shadows, has been driven from his lair; the constable can see",
+"the length of the street; and decent shops may keep their doors open after dark,",
+"to the profit of all.",
+"It is said that we can no longer see the stars from London. It may be so; I",
+"confess I seldom looked for them. The stars are very beautiful, but they never yet",
+"saved a child from harm. Let the poets keep their darkness in the countryside,",
+"where it belongs. In the city, light is not a luxury but a mercy, and every new",
+"lamp that is raised is a small victory of civilisation over barbarism."
+]
+}
+],
+"source_images": [
+"english/english-lang/qimg/eng-s02-2-q0-0.png",
+"english/english-lang/qimg/eng-s02-2-q0-1.png",
+"english/english-lang/qimg/eng-s02-2-q0-2.png"
+],
+"picture": null,
+"picture_alt": null
+}
+]
+}

@@ -1,6 +1,6 @@
 // Content served by entitlement. AQA material (papers/questions/spec, pdfs/, qimg/) only ever goes to tutors.
 import { readFileSync } from 'node:fs';
-import { scienceReady } from './banks.mjs';
+import { BANKS, bankOf, bankPrefix } from './banks.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { settings, hasSubject } from './ent.mjs';
@@ -29,7 +29,7 @@ async function sample(prefix = '') {
   const setOf = new Map(papers.map(p => [p.id, p.set]));
   const freeSet = (pid) => (setOf.get(pid) || 99) <= Number(st.free_mock_sets || 0);
   const perUnit = new Map(), ids = new Set();
-  const topicExtras = prefix === '';   // science banks: the free sample is the free mock set(s) only
+  const topicExtras = prefix === '';   // subject banks: the free sample is the free mock set(s) only
   for (const x of qs) {
     if (freeSet(x.paper)) { ids.add(x.id); continue; }
     if (!topicExtras) continue;
@@ -40,16 +40,18 @@ async function sample(prefix = '') {
   const files = new Set();
   for (const x of qs) if (ids.has(x.id)) for (const im of x.images || []) files.add(im);
   for (const p of papers) if (freeSet(p.id)) for (const f of Object.values(p.files || {})) files.add(f);
+  for (const p of papers) if (freeSet(p.id)) for (const f of p.source_images || []) files.add(f);
   const out = { key, ids, files, freeSet };
   sampleCache.set(prefix, out);
   return out;
 }
 
-// ---- Original science banks (Biology 8461, Chemistry 8462, Physics 8463): data/science/<subject>/...
+// ---- Original subject banks (science: Biology 8461, Chemistry 8462, Physics 8463; english: English Language 8700): data/<group>/<subject>/...
 const sciFull = (ent, s) => isTutor(ent) || hasSubject(ent, s);
-async function scienceContent(subject, file, ent) {
-  if (!scienceReady().includes(subject)) throw new HttpError(404, 'NOT_FOUND', 'Not found');
-  const prefix = `science/${subject}/`;
+// a locked paper keeps its listing but never its reading sources
+const lockPaper = (p) => { const { sources, source_images, ...rest } = p; return { ...rest, locked: true, label: '🔒 ' + p.label }; };
+async function bankContent(subject, file, ent) {
+  const prefix = bankPrefix(subject);
   if (file === 'original_questions.json') {
     if (sciFull(ent, subject)) return load(prefix + file);
     const s = await sample(prefix);
@@ -58,12 +60,15 @@ async function scienceContent(subject, file, ent) {
   const d = load(prefix + file);
   if (sciFull(ent, subject)) return d;
   const s = await sample(prefix);
-  return { ...d, papers: (d.papers || []).map(p => (s.freeSet(p.id) ? p : { ...p, locked: true, label: '🔒 ' + p.label })) };
+  return { ...d, papers: (d.papers || []).map(p => (s.freeSet(p.id) ? p : lockPaper(p))) };
 }
 
 export async function content(file, ent) {
-  const sm = /^science\/([a-z]+)\/(original_questions|original_papers)\.json$/.exec(file);
-  if (sm) return scienceContent(sm[1], sm[2] + '.json', ent);
+  const sm = /^([a-z]+)\/([a-z-]+)\/(original_questions|original_papers)\.json$/.exec(file);
+  if (sm) {
+    if (!bankOf(sm[1], sm[2])) throw new HttpError(404, 'NOT_FOUND', 'Not found');
+    return bankContent(sm[2], sm[3] + '.json', ent);
+  }
   if (!/^[a-z_]+\.json$/.test(file)) throw new HttpError(404, 'NOT_FOUND', 'Not found');
   if (OPEN.has(file)) return load(file);
   if (TUTOR_ONLY.has(file)) {
@@ -94,14 +99,15 @@ export async function fileCheck(p, ent) {
     if (s.files.has(p)) return p;
     throw new HttpError(402, 'LOCKED', 'This is part of the full Maths plan. Unlock Maths to open it.', { subject: 'maths' });
   }
-  const sm = /^science\/([a-z]+)\/(pdfs|qimg)\/[A-Za-z0-9_.-]+$/.exec(p);
-  if (sm) {
-    if (!scienceReady().includes(sm[1])) throw new HttpError(404, 'NOT_FOUND', 'Not found');
-    if (sciFull(ent, sm[1])) return p;
-    const s = await sample(`science/${sm[1]}/`);
+  const sm = /^([a-z]+)\/([a-z-]+)\/(pdfs|qimg|img)\/[A-Za-z0-9_.-]+$/.exec(p);
+  if (sm && BANKS[sm[2]]) {
+    const sub = bankOf(sm[1], sm[2]);
+    if (!sub) throw new HttpError(404, 'NOT_FOUND', 'Not found');
+    if (sciFull(ent, sub)) return p;
+    const s = await sample(bankPrefix(sub));
     if (s.files.has(p)) return p;
-    const name = sm[1][0].toUpperCase() + sm[1].slice(1);
-    throw new HttpError(402, 'LOCKED', `This is part of the full ${name} plan. Unlock ${name} to open it.`, { subject: sm[1] });
+    const name = BANKS[sub].name;
+    throw new HttpError(402, 'LOCKED', `This is part of the full ${name} plan. Unlock ${name} to open it.`, { subject: sub });
   }
   if (/^(pdfs|qimg)\//.test(p)) {
     if (isTutor(ent)) return p;

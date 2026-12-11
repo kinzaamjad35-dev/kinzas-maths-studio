@@ -1,10 +1,25 @@
-// Which original subject banks are present in the content folder (data/science/<subject>/original_papers.json).
+// Original subject banks present in the content folder: data/<group>/<subject>/original_papers.json.
+// Each bank belongs to a group (a screen in the app): science (Biology, Chemistry, Physics), english (English Language), …
+// Adding a subject = add one line here + drop its exported folder into data/<group>/<subject>/.
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const contentDir = () => process.env.CONTENT_DIR || path.join(here, '..', 'data');
-export const SCIENCE = ['biology', 'chemistry', 'physics'];
-export function scienceReady() {
-  return SCIENCE.filter(s => existsSync(path.join(contentDir(), 'science', s, 'original_papers.json')));
+export const BANKS = {
+  biology: { group: 'science', name: 'Biology' },
+  chemistry: { group: 'science', name: 'Chemistry' },
+  physics: { group: 'science', name: 'Physics' },
+  'english-lang': { group: 'english', name: 'English Language' },
+};
+export const GROUPS = [...new Set(Object.values(BANKS).map((b) => b.group))];
+export const SCIENCE = Object.keys(BANKS).filter((s) => BANKS[s].group === 'science');
+export const bankPrefix = (s) => `${BANKS[s].group}/${s}/`;
+export function banksReady() {
+  return Object.keys(BANKS).filter((s) => existsSync(path.join(contentDir(), BANKS[s].group, s, 'original_papers.json')));
+}
+export const scienceReady = banksReady;   // older name, kept for callers
+// "<group>/<subject>/" → subject if that pair is a known, present bank
+export function bankOf(group, subject) {
+  return BANKS[subject] && BANKS[subject].group === group && banksReady().includes(subject) ? subject : null;
 }

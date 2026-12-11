@@ -2,6 +2,7 @@
 // AI through the server (credits), and content served by entitlement. On a site without /api (GitHub Pages)
 // this file does nothing and the old access-code lock works exactly as before.
 const Account = (() => {
+  const BANK_FILE = /^(original\/|[a-z]+\/[a-z-]+\/(pdfs|qimg|img)\/)/;   // original Maths files and subject-bank files (science/…, english/…)
   const LS_TOKEN = "kms.session";
   let cfg = null, sb = null, token = null, me = null, enabled = false, lastEntSig = "";
   const pkr = (n) => "Rs " + Number(n || 0).toLocaleString("en-PK");
@@ -174,11 +175,14 @@ const Account = (() => {
 
   // ---------- nav, banners, AI pill ----------
   function decorateNav(nav) {
-    // original science banks (accounts site only): signed-in accounts and tutor devices
-    if (typeof Science !== "undefined" && (signedIn() || (usesApi() && Access.isTutor()))) {
-      const after = nav.querySelector('button[data-go="originals"]');
-      const b = h("button", { "data-go": "science", id: "nav-science", onclick: () => go("science") }, h("span", { class: "ico" }, "🔬"), "Science");
-      if (after) after.after(b); else nav.append(b);
+    // original subject banks (accounts site only): one nav entry per group (Science, English, …) for signed-in accounts and tutor devices
+    if (typeof Banks !== "undefined" && (signedIn() || (usesApi() && Access.isTutor()))) {
+      let after = nav.querySelector('button[data-go="originals"]');
+      for (const [g, G] of Object.entries(Banks.GROUPS)) {
+        const b = h("button", { "data-go": g, id: "nav-" + g, onclick: () => go(g) }, h("span", { class: "ico" }, G.ico), G.title);
+        if (after) after.after(b); else nav.append(b);
+        after = b;
+      }
     }
     if (!signedIn()) return;
     nav.append(h("div", { class: "sep" }, "Account"));
@@ -205,7 +209,7 @@ const Account = (() => {
     return h("div", { class: "banner warn" }, h("div", {}, h("b", {}, "🔒 AI tools"), h("div", {}, text)), h("button", { class: "btn line", onclick: () => go("plans") }, "See plans"));
   }
   function showUnlockPrompt(subject) {
-    modal(h("div", { class: "unlock-modal" }, h("h2", {}, "🔒 This is part of the full plan"), h("p", {}, "Unlock " + ({ maths: "Maths", biology: "Biology", chemistry: "Chemistry", physics: "Physics" }[subject] || "this subject") + " to open every mock paper, mark scheme and question."), h("div", { class: "row" }, h("button", { class: "btn", id: "unlock-go", onclick: () => { closeModal(); Account._pre = subject === "maths" ? null : subject; go("plans"); } }, "🔓 Unlock"), h("button", { class: "btn ghost", onclick: closeModal }, "Not now"))));
+    modal(h("div", { class: "unlock-modal" }, h("h2", {}, "🔒 This is part of the full plan"), h("p", {}, "Unlock " + (subject === "maths" ? "Maths" : (typeof Banks !== "undefined" && Banks.NAMES[subject]) || "this subject") + " to open every mock paper, mark scheme and question."), h("div", { class: "row" }, h("button", { class: "btn", id: "unlock-go", onclick: () => { closeModal(); Account._pre = subject === "maths" ? null : subject; go("plans"); } }, "🔓 Unlock"), h("button", { class: "btn ghost", onclick: closeModal }, "Not now"))));
   }
 
   // ---------- wrap the existing app (only when the site has accounts) ----------
@@ -222,7 +226,7 @@ const Account = (() => {
     };
     api.openPdf = function (name, page) {
       if (!usesApi() || /^import-/.test(name)) return _open.apply(this, arguments);
-      const orig = /^(original|science)\//.test(name);
+      const orig = BANK_FILE.test(name);
       if (!orig && !Access.isTutor()) return Promise.resolve({ ok: false });
       const w = window.open("", "_blank");
       return apiFetch("file-url?path=" + encodeURIComponent(orig ? name : "pdfs/" + name)).then(async (r) => {
@@ -247,7 +251,7 @@ const Account = (() => {
     const _imgSrc = imgSrc;
     imgSrc = function (f) {
       if (!usesApi() || /^file:|^data:|^blob:/.test(f)) return _imgSrc(f);
-      return "api/file?path=" + encodeURIComponent(/^(original|science)\//.test(f) ? f : "qimg/" + f) + "&t=" + encodeURIComponent(me.fileToken);
+      return "api/file?path=" + encodeURIComponent(BANK_FILE.test(f) ? f : "qimg/" + f) + "&t=" + encodeURIComponent(me.fileToken);
     };
     const _aiReady = aiReady;
     aiReady = function () { return signedIn() ? !!me.ent.ai : _aiReady(); };

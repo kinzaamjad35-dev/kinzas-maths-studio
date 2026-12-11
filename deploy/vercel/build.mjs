@@ -11,7 +11,7 @@ const sh = (c, o = {}) => execSync(c, { stdio: 'inherit', ...o });
 rmSync('src', { recursive: true, force: true });
 rmSync('.vercel/output', { recursive: true, force: true });
 sh(`git clone --depth 1 --filter=blob:none --sparse --branch ${REF} ${REPO} src`);
-sh(`git -C src sparse-checkout set --no-cone '/*' '!/data/*/' '/data/science/*/original_*.json'`);
+sh(`git -C src sparse-checkout set --no-cone '/*' '!/data/*/' '/data/science/*/original_*.json' '/data/english/*/original_*.json'`);
 sh('git -C src log -1 --format="building commit %h %s"');
 
 const out = '.vercel/output', st = path.join(out, 'static'), fn = path.join(out, 'functions', 'api.func');
@@ -23,9 +23,10 @@ for (const f of ['edition.json', 'spec_student.json', 'videos.json']) if (exists
 cpSync('src/server', path.join(fn, 'server'), { recursive: true });
 mkdirSync(path.join(fn, 'content'), { recursive: true });
 for (const f of readdirSync('src/data').filter((x) => x.endsWith('.json'))) cpSync(path.join('src/data', f), path.join(fn, 'content', f));
-for (const sub of existsSync('src/data/science') ? readdirSync('src/data/science') : []) {
-  mkdirSync(path.join(fn, 'content', 'science', sub), { recursive: true });
-  for (const f of readdirSync(path.join('src/data/science', sub)).filter((x) => x.endsWith('.json'))) cpSync(path.join('src/data/science', sub, f), path.join(fn, 'content', 'science', sub, f));
+// subject banks: data/<group>/<subject>/original_*.json (science, english, …)
+for (const group of ['science', 'english']) for (const sub of existsSync(`src/data/${group}`) ? readdirSync(`src/data/${group}`) : []) {
+  mkdirSync(path.join(fn, 'content', group, sub), { recursive: true });
+  for (const f of readdirSync(path.join('src/data', group, sub)).filter((x) => x.endsWith('.json'))) cpSync(path.join('src/data', group, sub, f), path.join(fn, 'content', group, sub, f));
 }
 cpSync('src/codes.json', path.join(fn, 'codes.json'));
 sh('npm install --omit=dev --no-audit --no-fund', { cwd: path.join(fn, 'server') });

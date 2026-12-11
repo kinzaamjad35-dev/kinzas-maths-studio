@@ -164,3 +164,11 @@ body.app-locked #sidebar,body.app-locked #main{visibility:hidden}
 tr.thin td{background:#fff3d6}
 .code-out{font-size:22px;letter-spacing:.12em;font-weight:700;text-align:center;width:100%;margin:8px 0}
 .edit-user .f{margin-bottom:8px}
+
+/* subject banks: reading sources (English) */
+.srcview .srclines { font-family: Georgia, 'Times New Roman', serif; font-size: 14.5px; line-height: 1.55; background: var(--card, #fff); border: 1px solid rgba(0,0,0,.12); border-radius: 8px; padding: 8px 10px; overflow-x: auto; }
+.srcview .sl { display: flex; gap: 10px; white-space: pre-wrap; }
+.srcview .sl .ln { flex: 0 0 26px; text-align: right; color: #888; font: 11px/2 system-ui, sans-serif; }
+.srcview .sl.hl { background: rgba(255, 214, 0, .18); }
+.model p { font-family: Georgia, 'Times New Roman', serif; line-height: 1.6; margin: 0 0 10px; }
+.model { border-left: 3px solid var(--accent, #6366f1); padding-left: 12px; }
