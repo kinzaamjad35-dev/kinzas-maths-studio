@@ -1,0 +1,314 @@
+{
+"subject": "psychology",
+"board": "AQA",
+"spec_code": "8182",
+"created": 2026,
+"tiered": false,
+"group": "social",
+"layout": "parts",
+"unit_label": "Topic",
+"source_note": "All questions, research scenarios, data and figures are original; named studies are summarised in our own words, and every calculation and every named-study author and date has been checked automatically.",
+"units": {
+"MPR": "Memory: processes and types of memory",
+"MSM": "Memory: the multi-store model and serial position",
+"MRC": "Memory: reconstructive memory and factors affecting accuracy",
+"PSD": "Perception: sensation, depth cues and constancies",
+"PTH": "Perception: Gibson, Gregory and visual illusions",
+"PSE": "Perception: perceptual set and factors affecting perception",
+"DBR": "Development: early brain development, nature and nurture",
+"DPI": "Development: Piaget's stage theory and education",
+"DLE": "Development: mindset, praise and learning styles",
+"RHV": "Research methods: hypotheses and variables",
+"RSM": "Research methods: sampling",
+"RDE": "Research methods: designs, methods and procedures",
+"RET": "Research methods: ethics",
+"RDA": "Research methods: data handling and statistics",
+"SCO": "Social influence: conformity",
+"SOB": "Social influence: obedience",
+"SPR": "Social influence: prosocial (bystander) behaviour",
+"SCR": "Social influence: crowd and collective behaviour",
+"LLT": "Language and thought: Piaget and the Sapir-Whorf hypothesis",
+"LAC": "Language: animal and human communication",
+"LNV": "Communication: non-verbal communication",
+"LEX": "Communication: explanations of non-verbal behaviour",
+"BNS": "Brain: the nervous system, fight or flight and the James-Lange theory",
+"BNE": "Brain: neurons, synaptic transmission and Hebb",
+"BBR": "Brain: brain structure, localisation and Penfield",
+"BNP": "Brain: neuropsychology, scanning and neurological damage",
+"HMH": "Psychological problems: mental health and its effects",
+"HDC": "Psychological problems: characteristics of depression",
+"HDT": "Psychological problems: theories and therapies for depression",
+"HAD": "Psychological problems: addiction, its explanations and therapies"
+},
+"extra": "every question has a hint, worked explanation and mark scheme; calculations have worked solutions; longer short-answer questions have full-mark answers, and every 6- and 9-mark question has AO1/AO2/AO3 levels of response, indicative content and a Grade 8–9 model answer.",
+"papers": [
+{
+"id": "psy-s01-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Untiered",
+"component": "Cognition and behaviour",
+"title": "Cognition and behaviour",
+"calculator": true,
+"files": {
+"QP": "social/psychology/pdfs/psy-s01-p1-QP.pdf",
+"MS": "social/psychology/pdfs/psy-s01-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 4,
+"total_marks": 100,
+"label": "Original Mock Set 1 · Paper 1 (2026)",
+"subject": "psychology",
+"time": "1 hour 45 minutes",
+"spag": 0,
+"units": [
+"MPR",
+"MSM",
+"MRC",
+"PSD",
+"PTH",
+"PSE",
+"DBR",
+"DPI",
+"DLE",
+"RHV",
+"RSM",
+"RDE",
+"RET",
+"RDA"
+],
+"sections": [
+{
+"name": "Section A: Memory",
+"marks": 25,
+"spag": 0
+},
+{
+"name": "Section B: Perception",
+"marks": 25,
+"spag": 0
+},
+{
+"name": "Section C: Development",
+"marks": 25,
+"spag": 0
+},
+{
+"name": "Section D: Research methods",
+"marks": 25,
+"spag": 0
+}
+],
+"cases": []
+},
+{
+"id": "psy-s01-p2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "2",
+"tier": "Untiered",
+"component": "Social context and behaviour",
+"title": "Social context and behaviour",
+"calculator": true,
+"files": {
+"QP": "social/psychology/pdfs/psy-s01-p2-QP.pdf",
+"MS": "social/psychology/pdfs/psy-s01-p2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 4,
+"total_marks": 100,
+"label": "Original Mock Set 1 · Paper 2 (2026)",
+"subject": "psychology",
+"time": "1 hour 45 minutes",
+"spag": 0,
+"units": [
+"SCO",
+"SOB",
+"SPR",
+"SCR",
+"LLT",
+"LAC",
+"LNV",
+"LEX",
+"BNS",
+"BNE",
+"BBR",
+"BNP",
+"HMH",
+"HDC",
+"HDT",
+"HAD"
+],
+"sections": [
+{
+"name": "Section A: Social influence",
+"marks": 25,
+"spag": 0
+},
+{
+"name": "Section B: Language, thought and communication",
+"marks": 25,
+"spag": 0
+},
+{
+"name": "Section C: Brain and neuropsychology",
+"marks": 25,
+"spag": 0
+},
+{
+"name": "Section D: Psychological problems",
+"marks": 25,
+"spag": 0
+}
+],
+"cases": []
+},
+{
+"id": "psy-s02-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Untiered",
+"component": "Cognition and behaviour",
+"title": "Cognition and behaviour",
+"calculator": true,
+"files": {
+"QP": "social/psychology/pdfs/psy-s02-p1-QP.pdf",
+"MS": "social/psychology/pdfs/psy-s02-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 4,
+"total_marks": 100,
+"label": "Original Mock Set 2 · Paper 1 (2026)",
+"subject": "psychology",
+"time": "1 hour 45 minutes",
+"spag": 0,
+"units": [
+"MPR",
+"MSM",
+"MRC",
+"PSD",
+"PTH",
+"PSE",
+"DBR",
+"DPI",
+"DLE",
+"RHV",
+"RSM",
+"RDE",
+"RET",
+"RDA"
+],
+"sections": [
+{
+"name": "Section A: Memory",
+"marks": 25,
+"spag": 0
+},
+{
+"name": "Section B: Perception",
+"marks": 25,
+"spag": 0
+},
+{
+"name": "Section C: Development",
+"marks": 25,
+"spag": 0
+},
+{
+"name": "Section D: Research methods",
+"marks": 25,
+"spag": 0
+}
+],
+"cases": []
+},
+{
+"id": "psy-s02-p2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "2",
+"tier": "Untiered",
+"component": "Social context and behaviour",
+"title": "Social context and behaviour",
+"calculator": true,
+"files": {
+"QP": "social/psychology/pdfs/psy-s02-p2-QP.pdf",
+"MS": "social/psychology/pdfs/psy-s02-p2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 4,
+"total_marks": 100,
+"label": "Original Mock Set 2 · Paper 2 (2026)",
+"subject": "psychology",
+"time": "1 hour 45 minutes",
+"spag": 0,
+"units": [
+"SCO",
+"SOB",
+"SPR",
+"SCR",
+"LLT",
+"LAC",
+"LNV",
+"LEX",
+"BNS",
+"BNE",
+"BBR",
+"BNP",
+"HMH",
+"HDC",
+"HDT",
+"HAD"
+],
+"sections": [
+{
+"name": "Section A: Social influence",
+"marks": 25,
+"spag": 0
+},
+{
+"name": "Section B: Language, thought and communication",
+"marks": 25,
+"spag": 0
+},
+{
+"name": "Section C: Brain and neuropsychology",
+"marks": 25,
+"spag": 0
+},
+{
+"name": "Section D: Psychological problems",
+"marks": 25,
+"spag": 0
+}
+],
+"cases": []
+}
+]
+}

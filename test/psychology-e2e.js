@@ -1,0 +1,127 @@
+// Browser test: new 🧠 Social Sciences screen with the Psychology (8182) chip, for a free student and a Psychology-plan student. Never prints codes/passwords/keys.
+const puppeteer = require('puppeteer-core'); const { spawn } = require('child_process'); const crypto = require('crypto'); const fs = require('fs'); const path = require('path');
+const SHOTS = process.env.SHOTS || '/workspace/nms-accounts-shots'; fs.mkdirSync(SHOTS, { recursive: true });
+const ADMIN = 'admin1@demo.test', ADMIN_PW = crypto.randomBytes(12).toString('hex'), PW = crypto.randomBytes(9).toString('hex'), rnd = crypto.randomBytes(3).toString('hex');
+const S = 'psychology', CHIP = `#sci-subjects .chip[data-subject="${S}"]`;
+const Q = JSON.parse(fs.readFileSync(path.join(__dirname, '..', `data/social/${S}/original_questions.json`), 'utf8'));
+const FULL = Q.length, S1 = Q.filter((q) => q.set === 1);
+let BASE, srv, pass = 0, fail = 0; const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const ok = (c, m) => { if (c) { pass++; console.log('PASS', m); } else { fail++; console.log('FAIL', m); } };
+async function ready(page) { await page.waitForFunction('window.__ready === true', { timeout: 60000 }); await sleep(400); }
+const count = (page) => page.$eval('#sci-count', (e) => parseInt(e.textContent, 10));
+const imgOk = (el, sel) => el.$eval(sel, (i) => new Promise((r) => (i.complete ? r(i.naturalWidth > 100) : (i.onload = () => r(i.naturalWidth > 100), i.onerror = () => r(false))))).catch(() => false);
+async function openPsy(page) {
+  await page.click('#nav-social'); await page.waitForSelector(CHIP, { timeout: 10000 });
+  await page.click(CHIP);
+  await page.waitForFunction((s) => document.querySelector(`#sci-subjects .chip.on[data-subject="${s}"]`) && document.querySelector('#sci-tab-papers'), { timeout: 10000 }, S);
+}
+const cardIdx = (page, id) => page.$$eval('.sci-q', (c, id) => c.findIndex((x) => x.dataset.qid === id), id);
+const msText = (card) => card.$eval('.opanel:not(.hidden) table.mst', (t) => t.textContent).catch(() => '');
+(async () => {
+  const port = 9600 + Math.floor(Math.random() * 90); BASE = 'http://127.0.0.1:' + port + '/';
+  const env = { ...process.env, PORT: String(port), ADMIN_EMAILS: ADMIN, DEMO_ADMIN_PASSWORD: ADMIN_PW, AI_PROVIDER: 'mock' }; delete env.GEMINI_API_KEY; delete env.XAI_API_KEY;
+  srv = spawn('node', ['dev/serve.mjs'], { cwd: path.join(__dirname, '..'), env, stdio: ['ignore', 'pipe', 'inherit'] });
+  await new Promise((r) => srv.stdout.on('data', (d) => /dev server/.test(d) && r()));
+  const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox'] });
+  const errs = [];
+  const mk = async (w = 1400, h = 900) => { const c = await browser.createBrowserContext(); const p = await c.newPage(); await p.setViewport({ width: w, height: h }); p.on('pageerror', (e) => { errs.push(e.message); console.log('  [pageerror]', String(e.message).slice(0, 200)); }); p.on('dialog', (d) => d.accept()); return p; };
+  const signUp = async (page, email) => { await page.goto(BASE, { waitUntil: 'networkidle2' }); await page.waitForSelector('#acct-email'); await page.click('#acct-switch'); await page.type('#acct-name', 'Psychology Student'); await page.type('#acct-email', email); await page.type('#acct-password', PW); await page.click('#acct-submit'); await ready(page); };
+  try {
+    const page = await mk();
+    await signUp(page, `psy-free-${rnd}@preview.kms`);
+    ok(await page.$eval('#nav-social', (b) => /🧠/.test(b.textContent) && /Social Sciences/.test(b.textContent)).catch(() => false), 'nav: new 🧠 Social Sciences button');
+    ok(await page.$('#nav-humanities') && await page.$('#nav-business'), 'nav: Humanities and Business screens still present');
+    await page.click('#nav-social'); await page.waitForSelector(CHIP);
+    ok((await page.$$('#sci-subjects .chip')).length === 1 && await page.$eval(CHIP, (e) => /🧠/.test(e.textContent) && /Psychology \(8182\)/.test(e.textContent)), 'Social Sciences screen: 🧠 Psychology (8182) chip');
+    ok(await page.evaluate(() => /Psychology \(8182\)/.test(document.body.textContent) && /Grade 8–9 model answers/.test(document.body.textContent) && /research-methods calculations/.test(document.body.textContent)), 'blurb mentions Psychology (8182), research-methods calculations and Grade 8–9 model answers');
+    await openPsy(page);
+    await page.click('#sci-tab-papers'); await page.waitForSelector('#sci-papers tr[data-paper^="psy-"]');
+    ok(await page.$('#sci-free') && await page.$eval('#sci-free', (e) => /Psychology/.test(e.textContent)), 'free student: Free sample banner for Psychology');
+    ok((await page.$$('#sci-papers tr[data-paper^="psy-"]')).length === 4, 'papers table lists the 4 Psychology papers');
+    const cells = await page.$$eval('#sci-papers tr[data-paper] td', (t) => t.map((x) => x.textContent).join(' | '));
+    ok(/Cognition and behaviour/.test(cells) && /Social context and behaviour/.test(cells), 'paper titles shown (Papers 1 and 2)');
+    ok((cells.match(/\| 100 \|/g) || []).length === 4, 'mark totals of 100 shown for all 4 papers');
+    ok((cells.match(/1 hour 45 minutes/g) || []).length === 4, 'paper times (1 hour 45 minutes) shown');
+    ok((await page.$$eval('#sci-papers button', (b) => b.filter((x) => x.textContent.includes('🔒')).length)) === 4, 'free student: Set 2 (2 papers × 2 buttons) shows 🔒 Unlock');
+    await page.screenshot({ path: path.join(SHOTS, 'psy-01-free-papers.png') });
+    await page.click('#sci-tab-questions'); await page.waitForSelector('.sci-q');
+    ok(await count(page) === S1.length, `free sample: ${S1.length} Set 1 questions (${await count(page)})`);
+    ok(await page.$eval('label:has(#sci-unit)', (e) => /^Topic/.test(e.textContent.trim())) && (await page.$$eval('#sci-unit option', (o) => o.length)) === 31, 'filter is by topic (30 areas)');
+    ok((await page.$$eval('#sci-paper option', (o) => o.map((x) => x.textContent).join())) === 'Both papers,Paper 1,Paper 2', 'paper filter offers Papers 1 and 2');
+    // Memory: MCQ, 9-mark MSM essay with model diagram
+    await page.select('#sci-unit', 'MSM'); await sleep(250);
+    ok(await count(page) === S1.filter((q) => q.units.includes('MSM')).length, 'topic filter: the multi-store model and serial position');
+    const im = await cardIdx(page, 'psy-s01-p1-q01');
+    let cards = await page.$$('.sci-q');
+    ok(im >= 0 && await cards[im].$eval('.qhead', (e) => /25 marks/.test(e.textContent) && /9-mark question/.test(e.textContent) && !/SPaG/.test(e.textContent) && /Grade 8–9 stretch/.test(e.textContent)), 'Memory card: 25 marks, 9-mark question (no SPaG), Grade 8–9 stretch');
+    ok(await imgOk(cards[im], 'img.qimg'), 'question image loads');
+    await (await cards[im].$('.sci-ms')).click(); await sleep(200);
+    let t = await msText(cards[im]);
+    ok(/01\.1/.test(t) && /C – Procedural memory/.test(t) && /01\.8/.test(t) && !/\(01\.1\)/.test(t), 'mark scheme: parts labelled 01.1–01.8, MCQ answer C – Procedural memory');
+    ok(/Level 3 \(7–9 marks\)/.test(t) && /Level 1 \(1–3 marks\)/.test(t) && /Indicative content/.test(t) && /Levels of response — 9 marks/.test(t) && /30%/.test(t) && /3 : 1/.test(t), 'mark scheme: 9-mark levels 1–3, indicative content and the serial-position calculation (30%, 3 : 1)');
+    ok(await cards[im].$eval('.opanel:not(.hidden) table.mst', (x) => x.querySelectorAll('tr.full-ans').length >= 2 && x.querySelectorAll('tr.model-ans p').length >= 4 && x.querySelectorAll('tr.ms-fig img.ms-diagram[data-kind="figure"]').length === 1 && /Figure for the mark scheme/.test(x.textContent)).catch(() => false), 'mark scheme: full-mark answers, Grade 8–9 model answer and multi-store model figure');
+    ok(await imgOk(cards[im], 'img.ms-diagram[data-kind="figure"]'), 'mark-scheme figure renders');
+    await (await cards[im].$('.sci-model')).click(); await sleep(200);
+    ok(await cards[im].$eval('.opanel:not(.hidden) > .model', (m) => /Atkinson and Shiffrin \(1968\)/.test(m.textContent) && /Murdock/.test(m.textContent) && /Overall/.test(m.textContent)).catch(() => false), '⭐ Model answer panel: multi-store model essay citing Atkinson and Shiffrin (1968) and Murdock, with a conclusion');
+    await page.setViewport({ width: 1400, height: 5000 }); await sleep(300);
+    await page.screenshot({ path: path.join(SHOTS, 'psy-02-free-memory-ms.png') });
+    await page.setViewport({ width: 1400, height: 900 });
+    // Research methods: calculations and design question
+    await page.select('#sci-unit', 'RDA'); await sleep(250);
+    const ir = await cardIdx(page, 'psy-s01-p1-q04');
+    cards = await page.$$('.sci-q');
+    ok(ir >= 0 && await cards[ir].$eval('.qhead', (e) => /6-mark question/.test(e.textContent)), 'Research methods card: 6-mark design question');
+    await (await cards[ir].$('.sci-ms')).click(); await sleep(200);
+    t = await msText(cards[ir]);
+    ok(/8\.6/.test(t) && /26%/.test(t) && /Level 3 \(5–6 marks\)/.test(t) && /04\.12/.test(t), 'research methods mark scheme: mean 8.6, percentage change 26%, 6-mark levels');
+    // Paper 2: brain and neuropsychology
+    await page.select('#sci-unit', ''); await page.select('#sci-paper', '2'); await sleep(250);
+    ok(await count(page) === S1.filter((q) => q.paper.endsWith('p2')).length, 'paper filter: Paper 2');
+    const ib = await cardIdx(page, 'psy-s01-p2-q03');
+    cards = await page.$$('.sci-q');
+    ok(ib >= 0 && await cards[ib].$eval('.qhead', (e) => /6-mark question/.test(e.textContent) && /25 marks/.test(e.textContent)), 'Brain and neuropsychology card: 25 marks, 6-mark question');
+    await (await cards[ib].$('.sci-ms')).click(); await sleep(200);
+    t = await msText(cards[ib]);
+    ok(/C – C/.test(t) && /vesicle/i.test(t) && /cleft/i.test(t) && /Hebb/.test(t), 'brain mark scheme: occipital lobe letter C, synapse labels and Hebb');
+    await page.select('#sci-paper', ''); await page.click('#sci-ext'); await sleep(250);
+    ok(await count(page) === S1.filter((q) => q.has_extended).length, 'extended-writing filter');
+    await page.click('#sci-ext'); await sleep(250);
+    await page.$$eval('.sci-q', (c) => c[0].querySelectorAll('button').forEach((b) => /Hint|Explanation|Mistakes/.test(b.textContent) && b.click())); await sleep(250);
+    const firstParts = await page.$eval('.sci-q', (c) => c.dataset.qid).then((id) => Q.find((q) => q.id === id).parts.length);
+    ok(await page.$eval('.sci-q', (c, n) => /Hint/.test(c.textContent) && c.querySelectorAll('ol.steps li').length === n && /Common mistakes/.test(c.textContent), firstParts), 'hint, worked explanation (per part) and common mistakes open');
+    // Psychology plan
+    const tok = await page.evaluate(() => localStorage.getItem('kms.session'));
+    const call = (p, body, tk) => fetch(BASE + p, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tk }, body: JSON.stringify(body) }).then((r) => r.json());
+    const AT = (await call('api/auth/login', { email: ADMIN, password: ADMIN_PW }, '')).token;
+    const pay = await call('api/payments', { plan: 's1', ai: false, subjects: [S], method: 'bank', txn_id: 'TXN' + rnd }, tok);
+    const ov = await fetch(BASE + 'api/admin/overview', { headers: { Authorization: 'Bearer ' + AT } }).then((r) => r.json());
+    await call(`api/admin/payments/${ov.payments.find((x) => x.ref === pay.ref).id}/confirm`, { mode: 'activate' }, AT);
+    await page.reload({ waitUntil: 'networkidle2' }); await ready(page);
+    await openPsy(page);
+    await page.click('#sci-tab-papers'); await page.waitForSelector('#sci-papers tr[data-paper^="psy-"]');
+    ok(!(await page.$('#sci-free')), 'Psychology plan: no free-sample banner');
+    ok((await page.$$eval('#sci-papers button', (b) => b.filter((x) => x.textContent.includes('🔒')).length)) === 0, 'Psychology plan: no locked papers');
+    await page.screenshot({ path: path.join(SHOTS, 'psy-03-plan-papers.png') });
+    await page.click('#sci-tab-questions'); await page.waitForSelector('#sci-count');
+    await page.select('#sci-unit', ''); await page.select('#sci-paper', ''); await sleep(200);
+    ok(await count(page) === FULL, `Psychology plan: all ${FULL} questions listed`);
+    await page.select('#sci-unit', 'RDA'); await sleep(250);
+    const i2 = await cardIdx(page, 'psy-s02-p1-q04');
+    ok(i2 >= 0, 'Psychology plan: Set 2 research methods question present');
+    cards = await page.$$('.sci-q'); await (await cards[i2].$('.sci-ms')).click(); await sleep(200);
+    t = await msText(cards[i2]);
+    ok(/B – Negative correlation/.test(t) && /3\.4 × 10/.test(t) && /300–350/.test(t) && /23\.3%/.test(t) && /B – Positively skewed distribution/.test(t) && /Level 3 \(5–6 marks\)/.test(t), 'Set 2 research methods mark scheme: correlation, standard form, modal class, 23.3%, skew and design levels');
+    await page.click('#nav button[data-go="account"]'); await page.waitForSelector('#subjects'); await sleep(300);
+    ok(await page.$eval(`.subj[data-subject="${S}"]`, (e) => !e.classList.contains('soon')).catch(() => false), 'My plan: Psychology listed as available');
+    const phone = await mk(390, 844); await signUp(phone, `psy-ph-${rnd}@preview.kms`);
+    await phone.evaluate(() => go('social')); await phone.waitForSelector(CHIP);
+    await phone.click(CHIP); await phone.waitForSelector('#sci-tab-questions');
+    await phone.click('#sci-tab-questions'); await phone.waitForSelector('.sci-q'); await sleep(400);
+    await phone.$$eval('.sci-q', (c) => c[0].querySelector('.sci-ms').click()); await sleep(300);
+    const fit = await phone.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2);
+    await phone.screenshot({ path: path.join(SHOTS, 'psy-04-phone.png') });
+    ok(fit, 'phone layout: no horizontal overflow (with a mark scheme open)');
+    ok(errs.length === 0, 'no page errors');
+  } catch (e) { fail++; console.log('FAIL exception', e.stack); }
+  console.log(`\n${pass} passed, ${fail} failed`); await browser.close(); srv.kill(); process.exit(fail ? 1 : 0);
+})();

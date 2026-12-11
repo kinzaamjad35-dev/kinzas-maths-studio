@@ -15,6 +15,8 @@ const Banks = (() => {
       subjects: { business: ["Business", "💼"], economics: ["Economics", "📈"] } },
     humanities: { title: "Humanities", ico: "🌍", blurb: "Original AQA-style GCSE History (8145), Geography (8035) and Religious Studies A (8062) mock papers. History: Paper 1 (understanding the modern world – Germany 1890–1945 and Conflict and tension 1918–1939, 84 marks) and Paper 2 (shaping the nation – Health and the people and Elizabethan England, 84 marks), with interpretations by fictional historians, illustrative cartoons and sources, chronologies, 4-mark SPaG grids and Grade 8–9 model essays. Geography: — Paper 1 (living with the physical environment, 88 marks), Paper 2 (challenges in the human environment, 88 marks) and Paper 3 (geographical applications: issue evaluation and fieldwork, 76 marks) — with OS-style maps, climate graphs, hydrographs and population pyramids, level-marked 6- and 9-mark questions with SPaG grids, Grade 8–9 model answers and worked calculations. Religious Studies A: Paper 1 (Christianity and Islam beliefs and practices, 102 marks including 6 SPaG) and Paper 2 (thematic studies – relationships and families, religion and life, peace and conflict, crime and punishment, 99 marks including 3 SPaG), with KJV and Qur'an surah:ayah references, revision diagrams, 3-mark SPaG grids and two-sided Grade 8–9 model essays.",
       subjects: { history: ["History", "📜"], geography: ["Geography", "🌍"], "religious-studies-a": ["Religious Studies A", "🕊️"] } },
+    social: { title: "Social Sciences", ico: "🧠", blurb: "Original AQA-style GCSE Psychology (8182) mock papers. Paper 1 (cognition and behaviour – memory, perception, development and research methods) and Paper 2 (social context and behaviour – social influence, language, thought and communication, brain and neuropsychology, psychological problems), 100 marks each in four 25-mark sections, with fictional research scenarios and data, original graphs, brain, synapse, illusion and multi-store model figures, worked research-methods calculations, AO1/AO2/AO3 levels for 6- and 9-mark questions and Grade 8–9 model answers.",
+      subjects: { psychology: ["Psychology", "🧠"] } },
   };
   const GROUP_OF = {}, NAMES = {}, ICON = {};
   for (const [g, G] of Object.entries(GROUPS)) for (const [s, [n, i]] of Object.entries(G.subjects)) { GROUP_OF[s] = g; NAMES[s] = n; ICON[s] = i; }
@@ -55,10 +57,10 @@ const Banks = (() => {
       [...levels].sort((a, b) => b.level - a.level).filter((l) => l.level > 0).map((l) => h("div", { class: "small", style: { margin: "4px 0" } }, h("b", {}, (l.min === l.max ? `${l.min} mark${l.min === 1 ? "" : "s"}` : `Level ${l.level} (${l.min}–${l.max} marks)`) + (l.title ? " · " + l.title : "") + ": "), l.desc)));
   }
   function msFig(pt, lab) {
-    const tl = /data-kind="timeline"/.test(pt.ms_svg), rv = /data-kind="(pillars|articles|roots|acts|compare|balance|criteria|shield)"/.test(pt.ms_svg);
-    const cap = tl ? "Chronology of key dates" : rv ? "Revision diagram" : "Model diagram";
+    const tl = /data-kind="timeline"/.test(pt.ms_svg), rv = /data-kind="(pillars|articles|roots|acts|compare|balance|criteria|shield)"/.test(pt.ms_svg), ps = /data-kind="(bar|histogram|scatter|line|serial|distribution|brain|synapse|msm|ponzo|muller-lyer|necker)"/.test(pt.ms_svg);
+    const cap = tl ? "Chronology of key dates" : rv ? "Revision diagram" : ps ? "Figure for the mark scheme" : "Model diagram";
     return h("tr", { class: "ms-fig" }, h("td", {}, lab), h("td", { colspan: 3 }, h("div", { class: "small", style: { fontWeight: "bold" } }, cap),
-      h("img", { class: "ms-diagram", alt: tl || rv ? cap : "Model supply and demand diagram", "data-kind": tl ? "timeline" : rv ? "revision" : "diagram", src: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(pt.ms_svg), style: { maxWidth: "100%", background: "#fff" } })));
+      h("img", { class: "ms-diagram", alt: tl || rv || ps ? cap : "Model supply and demand diagram", "data-kind": tl ? "timeline" : rv ? "revision" : ps ? "figure" : "diagram", src: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(pt.ms_svg), style: { maxWidth: "100%", background: "#fff" } })));
   }
   function msTable(q) {
     const t = h("table", { class: "t mst" }, h("tr", {}, h("th", {}, "Part"), h("th", {}, "Answer"), h("th", {}, "Mark"), h("th", {}, "Extra information")));

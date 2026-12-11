@@ -1,0 +1,106 @@
+// Psychology (8182) bank — API test (🧠 Social Sciences, a new group): catalogue, free sample, locks, plan entitlement, tutor access, paper structure as served. No browser.
+import { spawn } from 'node:child_process';
+import crypto from 'node:crypto';
+import { readFileSync } from 'node:fs';
+const port = 8900 + Math.floor(Math.random() * 300), BASE = 'http://127.0.0.1:' + port;
+const ADMIN = 'admin1@demo.test', ADMIN_PW = process.env.DEMO_ADMIN_PASSWORD || (process.env.DEMO_ADMIN_PASSWORD = crypto.randomBytes(12).toString('hex'));
+const env = { ...process.env }; delete env.GEMINI_API_KEY; delete env.XAI_API_KEY;
+const srv = spawn('node', ['dev/serve.mjs'], { env: { ...env, AI_PROVIDER: 'mock', PORT: String(port), ADMIN_EMAILS: ADMIN }, stdio: ['ignore', 'pipe', 'inherit'] });
+await new Promise(r => srv.stdout.on('data', d => /dev server/.test(d) && r()));
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) { pass++; console.log('PASS', m); } else { fail++; console.log('FAIL', m); } };
+async function call(path, { token, body } = {}) {
+  const h = {}; if (token) h.Authorization = 'Bearer ' + token; if (body) h['Content-Type'] = 'application/json';
+  const r = await fetch(BASE + path, { method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(body) : undefined, redirect: 'manual' });
+  let j = null; try { j = await r.json(); } catch {}
+  return { status: r.status, j };
+}
+const rnd = crypto.randomBytes(3).toString('hex');
+const S = 'psychology';
+const CQ = `/api/content/social/${S}/original_questions.json`, CP = `/api/content/social/${S}/original_papers.json`;
+const RQ = '/api/content/humanities/religious-studies-a/original_questions.json';
+try {
+  const FULL = JSON.parse(readFileSync(`data/social/${S}/original_questions.json`, 'utf8'));
+  const PAPERS = JSON.parse(readFileSync(`data/social/${S}/original_papers.json`, 'utf8')).papers;
+  const RS = JSON.parse(readFileSync('data/humanities/religious-studies-a/original_questions.json', 'utf8'));
+  const SECN = { 1: 'Section A: Memory|Section B: Perception|Section C: Development|Section D: Research methods', 2: 'Section A: Social influence|Section B: Language, thought and communication|Section C: Brain and neuropsychology|Section D: Psychological problems' };
+  const PAT = { E9: '1+1+2+3+2+4+3+9', E6: '1+1+2+3+2+4+3+3+6', RM: '1+1+2+2+1+2+3+2+1+2+2+6' };
+  ok(PAPERS.length === 4 && PAPERS.reduce((a, p) => a + p.total_marks, 0) === 400 && PAPERS.every(p => p.total_marks === 100) && FULL.length === 16, 'Psychology bank: 4 papers × 100 marks (400), 16 questions');
+  const cat = (await call('/api/catalog')).j;
+  const ps = cat.subjects.find(s => s.id === S);
+  ok(ps && ps.available === true && ps.spec === '8182' && ps.name === 'Psychology', 'catalogue: Psychology (8182) is available');
+  ok(['religious-studies-a', 'history', 'geography', 'business', 'economics', 'english-lang', 'english-lit', 'biology', 'chemistry', 'physics', 'maths', 'computer-science'].every(s => cat.subjects.find(x => x.id === s).available === true), 'catalogue: RS, History, Geography, Business, Economics, Maths, English, sciences and CS still available');
+  const pw = crypto.randomBytes(9).toString('hex');
+  const su = async (n) => (await call('/api/auth/signup', { body: { email: `psy-${n}-${rnd}@demo.test`, password: pw, name: n } })).j.token;
+  const T = await su('free');
+  ok((await call(CP)).status === 401, 'Psychology content needs sign-in');
+  const sq = (await call(CQ, { token: T })).j, sp = (await call(CP, { token: T })).j;
+  const set1 = FULL.filter(q => q.set === 1);
+  ok(sq.length === set1.length && set1.length === 8 && sq.every(q => q.set === 1), `free tier: Psychology sample is Mock Set 1 (${sq.length} of ${FULL.length} questions)`);
+  ok(sp.papers.filter(p => !p.locked).length === 2 && sp.papers.filter(p => p.locked).length === 2, 'free tier: Set 1 papers (2) open, Set 2 (2) locked');
+  ok(sp.tiered === false && sp.layout === 'parts' && sp.group === 'social' && sp.spec_code === '8182' && sp.unit_label === 'Topic', 'papers file: untiered, multi-part Psychology bank in the social group, browsed by topic');
+  ok(Object.keys(sp.units).length === 30, 'all 30 topic areas listed (memory, perception, development, research methods, social influence, language, brain, psychological problems)');
+  ok(sp.papers.every(p => p.time === '1 hour 45 minutes' && p.spag === 0 && p.calculator === true), 'every paper: 1 hour 45 minutes, no SPaG, calculator allowed');
+  ok(sp.papers.every(p => p.sections.map(x => x.marks).join() === '25,25,25,25' && p.sections.map(x => x.name).join('|') === SECN[p.paper]), 'sections: four 25-mark sections named as in the specification');
+  const comp = Object.fromEntries(sp.papers.map(p => [p.paper, p.component]));
+  ok(comp[1] === 'Cognition and behaviour' && comp[2] === 'Social context and behaviour', 'Paper 1/2 titles match the specification');
+  const free1 = sp.papers.find(p => !p.locked && p.paper === '1'), locked = sp.papers.find(p => p.locked);
+  ok((await call('/api/file-url?path=' + encodeURIComponent(free1.files.QP), { token: T })).status === 200, 'free Psychology question paper opens');
+  ok((await call('/api/file-url?path=' + encodeURIComponent(free1.files.MS), { token: T })).status === 200, 'free Psychology mark scheme opens');
+  ok((await call('/api/file-url?path=' + encodeURIComponent(sq[0].images[0]), { token: T })).status === 200, 'free question image opens');
+  const lk = await call('/api/file-url?path=' + encodeURIComponent(locked.files.QP), { token: T });
+  ok(lk.status === 402 && lk.j.code === 'LOCKED' && lk.j.subject === S && /Psychology/.test(lk.j.error), 'locked Psychology paper → 402 LOCKED (subject psychology)');
+  const lockedQ = FULL.find(q => q.paper === locked.id);
+  ok((await call('/api/file-url?path=' + encodeURIComponent(lockedQ.images[0]), { token: T })).status === 402, 'locked Psychology question image refused');
+  ok((await call(`/api/content/humanities/${S}/original_papers.json`, { token: T })).status === 404, 'Psychology bank is not served under another group');
+  ok((await call(`/api/file-url?path=social/${S}/pdfs/../../../codes.json`, { token: T })).status === 400, 'file path traversal refused');
+  const AT = (await call('/api/auth/login', { body: { email: ADMIN, password: ADMIN_PW } })).j.token;
+  const pay = async (tok, subjects, plan = 's1') => {
+    const p = await call('/api/payments', { token: tok, body: { plan, ai: false, subjects, method: 'bank', txn_id: 'TXN' + crypto.randomBytes(3).toString('hex') } });
+    const ov = (await call('/api/admin/overview', { token: AT })).j;
+    return (await call(`/api/admin/payments/${ov.payments.find(x => x.ref === p.j.ref).id}/confirm`, { token: AT, body: { mode: 'activate' } })).j;
+  };
+  const P = await su('psy');
+  ok((await pay(P, [S])).activated, 'Psychology plan activated');
+  const pq = (await call(CQ, { token: P })).j, pp = (await call(CP, { token: P })).j;
+  ok(pq.length === FULL.length && pp.papers.every(p => !p.locked), `Psychology plan: all ${pq.length} questions and 4 papers open`);
+  ok((await call('/api/file-url?path=' + encodeURIComponent(locked.files.MS), { token: P })).status === 200, 'Psychology plan opens a previously locked mark scheme');
+  ok((await call(RQ, { token: P })).j.length === RS.filter(q => q.set === 1).length, 'Psychology plan does NOT unlock Religious Studies A');
+  const R = await su('rs');
+  await pay(R, ['religious-studies-a']);
+  ok((await call(CQ, { token: R })).j.length === set1.length, 'Religious Studies plan does NOT unlock Psychology');
+  const S5 = await su('five');
+  ok((await pay(S5, ['maths', 'english-lang', 'history', 'religious-studies-a', S], 's5')).activated, 'five-subject plan with Psychology activated');
+  ok((await call(CQ, { token: S5 })).j.length === FULL.length && (await call(RQ, { token: S5 })).j.length === RS.length, 'five-subject plan opens Psychology and RS');
+  const ALL = await su('all');
+  ok((await pay(ALL, [], 'all')).activated && (await call(CQ, { token: ALL })).j.length === FULL.length, 'All-subjects plan has Psychology');
+  ok((await call(CQ, { token: AT })).j.length === FULL.length, 'tutor/admin sees the full Psychology bank');
+  for (const p of pp.papers) {
+    const qs = pq.filter(q => q.paper === p.id), parts = qs.flatMap(q => q.parts);
+    ok(qs.length === 4 && qs.reduce((a, q) => a + q.marks, 0) === 100 && qs.every(q => q.marks === 25 && q.parts.reduce((a, x) => a + x.marks, 0) === 25), `${p.id}: four 25-mark questions adding up to exactly 100`);
+    ok(qs.map(q => q.section).join('') === 'ABCD' && qs.map(q => q.qlabel).join() === '01,02,03,04', `${p.id}: questions 01–04 in sections A–D`);
+    ok(qs.every(q => PAT[q.template] === q.parts.map(x => x.marks).join('+')), `${p.id}: every section follows its mark template (${qs.map(q => q.template).join(', ')})`);
+    ok(qs.every(q => q.parts.every((x, i) => x.label === `${q.qlabel}.${i + 1}`)), `${p.id}: parts labelled NN.1, NN.2, …`);
+    ok(parts.filter(x => x.qtype === 'mcq').every(x => x.options.length === 4 && 'ABCD'.includes(x.answer)), `${p.id}: four-option multiple-choice questions with a single answer`);
+    ok(qs.every(q => q.units.every(u => p.units.includes(u))), `${p.id}: every question is on this paper's content`);
+    ok(parts.filter(x => x.qtype === 'calc').length >= (p.paper === '1' ? 5 : 3) && parts.filter(x => x.qtype === 'calc').every(x => x.verify.length >= 1 && x.markscheme.length >= 1), `${p.id}: maths skills – calculations with verified answers and point marks`);
+    ok(parts.every(x => x.spag === 0), `${p.id}: no SPaG marks`);
+  }
+  ok(pq.filter(q => q.template === 'RM').length === 2 && pq.filter(q => q.template === 'RM').every(q => q.paper.endsWith('p1') && q.section === 'D'), 'research methods: Paper 1 Section D in both sets');
+  const ev = pq.flatMap(q => q.parts.filter(x => x.levels));
+  const e9 = ev.filter(x => x.marks === 9), e6 = ev.filter(x => x.marks === 6);
+  ok(e9.length === 8 && e6.length === 8, `8 nine-mark and 8 six-mark extended responses (${e9.length}, ${e6.length})`);
+  ok(e9.every(x => x.levels.map(l => l.min + '-' + l.max).sort((a, b) => parseInt(a) - parseInt(b)).join() === '1-3,4-6,7-9') && e6.every(x => x.levels.map(l => l.min + '-' + l.max).sort((a, b) => parseInt(a) - parseInt(b)).join() === '1-2,3-4,5-6'), 'levels: 9-mark 1–3 / 4–6 / 7–9; 6-mark 1–2 / 3–4 / 5–6');
+  ok(ev.every(x => x.aos && Object.values(x.aos).reduce((a, b) => a + b, 0) === x.marks && x.model_answer.length >= 4 && x.indicative.length >= 4 && x.stretch && x.grade >= 8), 'every extended part: AO1/AO2/AO3 split adding to its marks, indicative content and a Grade 8–9 model answer');
+  ok(pq.filter(q => q.template === 'RM').every(q => q.parts[q.parts.length - 1].levels && /design|plan/i.test(q.parts[q.parts.length - 1].model_answer.join(' ') + q.text)), 'each research-methods section ends with a 6-mark design question');
+  ok(pq.every(q => q.hint && q.mistakes.length >= 2 && q.solution.length === q.parts.length && q.images.length >= 1 && q.parts.every(x => x.levels || x.markscheme.length)), 'every question: hint, mistakes, worked explanation per part, mark scheme, images');
+  ok(pq.flatMap(q => q.parts).filter(x => x.marks >= 3 && !x.levels && x.qtype !== 'calc').every(x => x.model_answer && x.model_answer.length >= 1), '3- and 4-mark parts carry full-mark answers');
+  const txt = JSON.stringify(pq);
+  const figVerify = new Set(pq.flatMap(q => q.parts.flatMap(x => (x.verify || []).flatMap(v => Object.values(v.args).filter(a => a && a.fig).map(a => a.fig)))));
+  ok(['serial', 'bar', 'histogram'].every(k => figVerify.has(k)) && pq.reduce((a, q) => a + (q.text.match(/\[figure\]/g) || []).length, 0) >= 12, `original figures in questions (${pq.reduce((a, q) => a + (q.text.match(/\[figure\]/g) || []).length, 0)}), with calculations read from the serial position curve, bar chart and histogram`);
+  ok(pq.flatMap(q => q.parts).filter(x => x.ms_svg).length >= 2 && /data-kind=\\"msm\\"/.test(txt) && /data-kind=\\"bar\\"/.test(txt), 'mark-scheme figures: multi-store model and bar chart of means');
+  ok(['Murdock (1962)', 'Bartlett (1932)', 'Gilchrist and Nesberg (1952)', 'Bruner and Minturn (1955)', 'Hughes (1975)', 'Asch (1951)', 'Milgram (1963)', "Piliavin et al.'s (1969)", 'Von Frisch (1950)', "Yuki et al.'s (2007)", 'Penfield', 'Tulving (1989)', "Wiles et al.'s (2013)", "Kaij's (1960)", 'Hebb (1949)'].every(s => txt.includes(s)), 'named studies covered with author and date (Murdock, Bartlett, Gilchrist and Nesberg, Bruner and Minturn, Hughes, Asch, Milgram, Piliavin, Von Frisch, Yuki, Penfield, Tulving, Wiles, Kaij, Hebb)');
+  ok(!/\bAQA Education\b|© AQA|8182\/[12]|AIza|sk-[A-Za-z0-9]{20}|\$/.test(JSON.stringify([pq, pp]).replace(/data:image[^"]*/g, '')), 'no AQA copyright text, paper codes, dollar signs or keys in served Psychology data');
+} catch (e) { fail++; console.log('FAIL exception', e.stack); }
+console.log(`\n${pass} passed, ${fail} failed`);
+srv.kill(); process.exit(fail ? 1 : 0);
