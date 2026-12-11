@@ -9,7 +9,7 @@ if (!dry && (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY)) { console.error('Set 
 const base = (SUPABASE_URL || '').replace(/\/$/, '') + '/storage/v1';
 const H = { apikey: SUPABASE_SERVICE_ROLE_KEY, Authorization: 'Bearer ' + SUPABASE_SERVICE_ROLE_KEY };
 const root = path.resolve('data');
-const dirs = ['pdfs', 'qimg', 'original/pdfs', 'original/qimg', 'science', 'english', 'computing', 'business', 'humanities', 'social'];   // subject banks: <group>/<subject>/{pdfs,qimg,img}
+const dirs = ['pdfs', 'qimg', 'original/pdfs', 'original/qimg', 'science', 'english', 'computing', 'business', 'humanities', 'social', 'statistics'];   // subject banks: <group>/<subject>/{pdfs,qimg,img}
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = path.join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const files = dirs.flatMap((d) => { try { return walk(path.join(root, d)); } catch { return []; } }).filter((f) => !f.endsWith('.json'));
 const mb = files.reduce((s, f) => s + statSync(f).size, 0) / 1e6;

@@ -21,6 +21,7 @@ export const BANKS = {
   psychology: { group: 'social', name: 'Psychology' },
   sociology: { group: 'social', name: 'Sociology' },
   citizenship: { group: 'social', name: 'Citizenship Studies' },
+  statistics: { group: 'statistics', name: 'Statistics' },
 };
 export const GROUPS = [...new Set(Object.values(BANKS).map((b) => b.group))];
 export const SCIENCE = Object.keys(BANKS).filter((s) => BANKS[s].group === 'science');

@@ -1,0 +1,303 @@
+{
+"subject": "statistics",
+"board": "AQA",
+"spec_code": "8382",
+"created": 2026,
+"group": "statistics",
+"units": {
+"S1": "The statistical enquiry cycle and planning",
+"S2": "Collecting data and sampling",
+"S3": "Representing data",
+"S4": "Averages, spread and summary statistics",
+"S5": "Probability",
+"S6": "Correlation and regression",
+"S7": "Time series, rates of change and index numbers",
+"S8": "Distributions and quality assurance",
+"S9": "Estimation and populations"
+},
+"mark_codes": true,
+"ext_label": "Grade 8–9 stretch questions only",
+"ext_key": "has_stretch",
+"source_note": "All questions and datasets are original and fictional. Every numerical answer, table value and graph has been recalculated automatically from the raw data.",
+"extra": "every question has a hint, a worked step-by-step explanation, an AQA-style mark scheme with M1/A1/B1/ft marks and common mistakes; Higher papers include Grade 8–9 stretch solutions, and every number, table and graph has been recalculated automatically from the raw data.",
+"papers": [
+{
+"id": "stat-s01-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": true,
+"files": {
+"QP": "statistics/statistics/pdfs/stat-s01-1F-QP.pdf",
+"MS": "statistics/statistics/pdfs/stat-s01-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 16,
+"total_marks": 80,
+"label": "Original Mock Set 1 · Paper 1F (2026)",
+"subject": "statistics",
+"time": "1 hour 45 minutes",
+"spag": 0,
+"units": [
+"S1",
+"S2",
+"S3",
+"S4",
+"S5"
+]
+},
+{
+"id": "stat-s01-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": true,
+"files": {
+"QP": "statistics/statistics/pdfs/stat-s01-1H-QP.pdf",
+"MS": "statistics/statistics/pdfs/stat-s01-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 14,
+"total_marks": 80,
+"label": "Original Mock Set 1 · Paper 1H (2026)",
+"subject": "statistics",
+"time": "1 hour 45 minutes",
+"spag": 0,
+"units": [
+"S1",
+"S2",
+"S3",
+"S4",
+"S5",
+"S6"
+]
+},
+{
+"id": "stat-s01-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "statistics/statistics/pdfs/stat-s01-2F-QP.pdf",
+"MS": "statistics/statistics/pdfs/stat-s01-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 18,
+"total_marks": 80,
+"label": "Original Mock Set 1 · Paper 2F (2026)",
+"subject": "statistics",
+"time": "1 hour 45 minutes",
+"spag": 0,
+"units": [
+"S1",
+"S2",
+"S3",
+"S4",
+"S5",
+"S6",
+"S7",
+"S9"
+]
+},
+{
+"id": "stat-s01-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "statistics/statistics/pdfs/stat-s01-2H-QP.pdf",
+"MS": "statistics/statistics/pdfs/stat-s01-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 13,
+"total_marks": 80,
+"label": "Original Mock Set 1 · Paper 2H (2026)",
+"subject": "statistics",
+"time": "1 hour 45 minutes",
+"spag": 0,
+"units": [
+"S1",
+"S3",
+"S4",
+"S5",
+"S6",
+"S7",
+"S8",
+"S9"
+]
+},
+{
+"id": "stat-s02-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": true,
+"files": {
+"QP": "statistics/statistics/pdfs/stat-s02-1F-QP.pdf",
+"MS": "statistics/statistics/pdfs/stat-s02-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 16,
+"total_marks": 80,
+"label": "Original Mock Set 2 · Paper 1F (2026)",
+"subject": "statistics",
+"time": "1 hour 45 minutes",
+"spag": 0,
+"units": [
+"S1",
+"S2",
+"S3",
+"S4",
+"S5"
+]
+},
+{
+"id": "stat-s02-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": true,
+"files": {
+"QP": "statistics/statistics/pdfs/stat-s02-1H-QP.pdf",
+"MS": "statistics/statistics/pdfs/stat-s02-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 14,
+"total_marks": 80,
+"label": "Original Mock Set 2 · Paper 1H (2026)",
+"subject": "statistics",
+"time": "1 hour 45 minutes",
+"spag": 0,
+"units": [
+"S1",
+"S2",
+"S3",
+"S4",
+"S5",
+"S6"
+]
+},
+{
+"id": "stat-s02-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "statistics/statistics/pdfs/stat-s02-2F-QP.pdf",
+"MS": "statistics/statistics/pdfs/stat-s02-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 18,
+"total_marks": 80,
+"label": "Original Mock Set 2 · Paper 2F (2026)",
+"subject": "statistics",
+"time": "1 hour 45 minutes",
+"spag": 0,
+"units": [
+"S1",
+"S2",
+"S3",
+"S4",
+"S5",
+"S6",
+"S7",
+"S9"
+]
+},
+{
+"id": "stat-s02-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "statistics/statistics/pdfs/stat-s02-2H-QP.pdf",
+"MS": "statistics/statistics/pdfs/stat-s02-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 15,
+"total_marks": 80,
+"label": "Original Mock Set 2 · Paper 2H (2026)",
+"subject": "statistics",
+"time": "1 hour 45 minutes",
+"spag": 0,
+"units": [
+"S1",
+"S3",
+"S4",
+"S5",
+"S6",
+"S7",
+"S8",
+"S9"
+]
+}
+]
+}
