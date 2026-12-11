@@ -1,0 +1,328 @@
+{
+"subject": "geography",
+"board": "AQA",
+"spec_code": "8035",
+"created": 2026,
+"tiered": false,
+"group": "humanities",
+"layout": "parts",
+"unit_label": "Topic",
+"source_note": "All questions, maps, graphs, data and resource booklets are original; places and data in the figures are fictional or illustrative.",
+"units": {
+"HAZ": "The challenge of natural hazards",
+"LIV": "The living world",
+"COA": "Coastal landscapes in the UK",
+"RIV": "River landscapes in the UK",
+"URB": "Urban issues and challenges",
+"ECO": "The changing economic world",
+"RES": "The challenge of resource management",
+"ISS": "Issue evaluation",
+"FLD": "Fieldwork",
+"SKL": "Geographical skills"
+},
+"extra": "every question has a hint, worked explanation, point-based or levels-of-response mark scheme (with the 3-mark SPaG grid where it applies), a Grade 8–9 model answer for every 6 and 9-mark question and common mistakes — every statistic (mean, median, mode, range, IQR, percentage change, ratio) and every map and graph reading (grid references, bearings, distances, climate graphs, hydrographs, pyramids) has been checked by recalculating it from the figure.",
+"papers": [
+{
+"id": "geo-s01-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Untiered",
+"component": "Living with the physical environment",
+"title": "Living with the physical environment",
+"calculator": true,
+"files": {
+"QP": "humanities/geography/pdfs/geo-s01-p1-QP.pdf",
+"MS": "humanities/geography/pdfs/geo-s01-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 5,
+"total_marks": 88,
+"label": "Original Mock Set 1 · Paper 1 (2026)",
+"subject": "geography",
+"time": "1 hour 30 minutes",
+"spag": 3,
+"units": [
+"HAZ",
+"LIV",
+"COA",
+"RIV",
+"SKL"
+],
+"sections": [
+{
+"name": "Section A: The challenge of natural hazards",
+"marks": 33,
+"spag": 3
+},
+{
+"name": "Section B: The living world",
+"marks": 25,
+"spag": 0
+},
+{
+"name": "Section C: Physical landscapes in the UK",
+"marks": 30,
+"spag": 0
+}
+],
+"cases": []
+},
+{
+"id": "geo-s01-p2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "2",
+"tier": "Untiered",
+"component": "Challenges in the human environment",
+"title": "Challenges in the human environment",
+"calculator": true,
+"files": {
+"QP": "humanities/geography/pdfs/geo-s01-p2-QP.pdf",
+"MS": "humanities/geography/pdfs/geo-s01-p2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 4,
+"total_marks": 88,
+"label": "Original Mock Set 1 · Paper 2 (2026)",
+"subject": "geography",
+"time": "1 hour 30 minutes",
+"spag": 3,
+"units": [
+"URB",
+"ECO",
+"RES",
+"SKL"
+],
+"sections": [
+{
+"name": "Section A: Urban issues and challenges",
+"marks": 33,
+"spag": 3
+},
+{
+"name": "Section B: The changing economic world",
+"marks": 30,
+"spag": 0
+},
+{
+"name": "Section C: The challenge of resource management",
+"marks": 25,
+"spag": 0
+}
+],
+"cases": []
+},
+{
+"id": "geo-s01-p3",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "3",
+"tier": "Untiered",
+"component": "Geographical applications",
+"title": "Geographical applications",
+"calculator": true,
+"files": {
+"QP": "humanities/geography/pdfs/geo-s01-p3-QP.pdf",
+"MS": "humanities/geography/pdfs/geo-s01-p3-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 3,
+"total_marks": 76,
+"label": "Original Mock Set 1 · Paper 3 (2026)",
+"subject": "geography",
+"time": "1 hour 30 minutes",
+"spag": 6,
+"units": [
+"ISS",
+"FLD",
+"SKL"
+],
+"sections": [
+{
+"name": "Section A: Issue evaluation",
+"marks": 37,
+"spag": 3
+},
+{
+"name": "Section B: Fieldwork",
+"marks": 39,
+"spag": 3
+}
+],
+"cases": [
+"Fenmoor Reservoir",
+"Pedestrian counts"
+]
+},
+{
+"id": "geo-s02-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Untiered",
+"component": "Living with the physical environment",
+"title": "Living with the physical environment",
+"calculator": true,
+"files": {
+"QP": "humanities/geography/pdfs/geo-s02-p1-QP.pdf",
+"MS": "humanities/geography/pdfs/geo-s02-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 5,
+"total_marks": 88,
+"label": "Original Mock Set 2 · Paper 1 (2026)",
+"subject": "geography",
+"time": "1 hour 30 minutes",
+"spag": 3,
+"units": [
+"HAZ",
+"LIV",
+"COA",
+"RIV",
+"SKL"
+],
+"sections": [
+{
+"name": "Section A: The challenge of natural hazards",
+"marks": 33,
+"spag": 3
+},
+{
+"name": "Section B: The living world",
+"marks": 25,
+"spag": 0
+},
+{
+"name": "Section C: Physical landscapes in the UK",
+"marks": 30,
+"spag": 0
+}
+],
+"cases": []
+},
+{
+"id": "geo-s02-p2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "2",
+"tier": "Untiered",
+"component": "Challenges in the human environment",
+"title": "Challenges in the human environment",
+"calculator": true,
+"files": {
+"QP": "humanities/geography/pdfs/geo-s02-p2-QP.pdf",
+"MS": "humanities/geography/pdfs/geo-s02-p2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 4,
+"total_marks": 88,
+"label": "Original Mock Set 2 · Paper 2 (2026)",
+"subject": "geography",
+"time": "1 hour 30 minutes",
+"spag": 3,
+"units": [
+"URB",
+"ECO",
+"RES",
+"SKL"
+],
+"sections": [
+{
+"name": "Section A: Urban issues and challenges",
+"marks": 33,
+"spag": 3
+},
+{
+"name": "Section B: The changing economic world",
+"marks": 30,
+"spag": 0
+},
+{
+"name": "Section C: The challenge of resource management",
+"marks": 25,
+"spag": 0
+}
+],
+"cases": []
+},
+{
+"id": "geo-s02-p3",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "3",
+"tier": "Untiered",
+"component": "Geographical applications",
+"title": "Geographical applications",
+"calculator": true,
+"files": {
+"QP": "humanities/geography/pdfs/geo-s02-p3-QP.pdf",
+"MS": "humanities/geography/pdfs/geo-s02-p3-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 3,
+"total_marks": 76,
+"label": "Original Mock Set 2 · Paper 3 (2026)",
+"subject": "geography",
+"time": "1 hour 30 minutes",
+"spag": 6,
+"units": [
+"ISS",
+"FLD",
+"SKL"
+],
+"sections": [
+{
+"name": "Section A: Issue evaluation",
+"marks": 37,
+"spag": 3
+},
+{
+"name": "Section B: Fieldwork",
+"marks": 39,
+"spag": 3
+}
+],
+"cases": [
+"Saltby coast",
+"River velocity"
+]
+}
+]
+}

@@ -13,6 +13,8 @@ const Banks = (() => {
       subjects: { "computer-science": ["Computer Science", "💻"] } },
     business: { title: "Business & Economics", ico: "💼", blurb: "Original AQA-style GCSE Business (8132) and Economics (8136) mock papers — Business: operations, HR, marketing and finance (90 marks, two case studies per paper); Economics: how markets work and how the economy works (80 marks, data-response extract per paper) — with mark schemes, levels of response, Grade 8–9 model answers, supply-and-demand diagrams and fully checked calculations.",
       subjects: { business: ["Business", "💼"], economics: ["Economics", "📈"] } },
+    humanities: { title: "Humanities", ico: "🌍", blurb: "Original AQA-style GCSE Geography (8035) mock papers — Paper 1 (living with the physical environment, 88 marks), Paper 2 (challenges in the human environment, 88 marks) and Paper 3 (geographical applications: issue evaluation and fieldwork, 76 marks) — with OS-style maps, climate graphs, hydrographs and population pyramids, level-marked 6- and 9-mark questions with SPaG grids, Grade 8–9 model answers and worked calculations.",
+      subjects: { geography: ["Geography", "🌍"] } },
   };
   const GROUP_OF = {}, NAMES = {}, ICON = {};
   for (const [g, G] of Object.entries(GROUPS)) for (const [s, [n, i]] of Object.entries(G.subjects)) { GROUP_OF[s] = g; NAMES[s] = n; ICON[s] = i; }
@@ -50,7 +52,7 @@ const Banks = (() => {
   const html = (s) => esc(String(s == null ? "" : s)).replace(/&lt;(\/?)(b|i|br|sub|sup|p|ul|li|code|table|tr|td|th)\s*\/?&gt;/g, "<$1$2>").replace(/&lt;table class=&quot;qt trace&quot;&gt;/g, '<table class="qt trace">').replace(/&amp;(#x?[0-9a-f]+|[a-z]+);/gi, "&$1;");
   function levelsBox(levels, title, marks) {
     return h("div", { class: "lvbox" }, title ? h("div", { class: "small", style: { fontWeight: "bold", margin: "6px 0 2px" } }, `${title} · ${marks} marks`) : null,
-      [...levels].sort((a, b) => b.level - a.level).filter((l) => l.level > 0).map((l) => h("div", { class: "small", style: { margin: "4px 0" } }, h("b", {}, `Level ${l.level} (${l.min}–${l.max} marks)${l.title ? " · " + l.title : ""}: `), l.desc)));
+      [...levels].sort((a, b) => b.level - a.level).filter((l) => l.level > 0).map((l) => h("div", { class: "small", style: { margin: "4px 0" } }, h("b", {}, (l.min === l.max ? `${l.min} mark${l.min === 1 ? "" : "s"}` : `Level ${l.level} (${l.min}–${l.max} marks)`) + (l.title ? " · " + l.title : "") + ": "), l.desc)));
   }
   function msTable(q) {
     const t = h("table", { class: "t mst" }, h("tr", {}, h("th", {}, "Part"), h("th", {}, "Answer"), h("th", {}, "Mark"), h("th", {}, "Extra information")));
@@ -105,8 +107,8 @@ const Banks = (() => {
     const tips = panel("tips", "⚠️ Common mistakes & tip", () => h("div", {}, h("ul", {}, (q.mistakes || []).map((m) => h("li", { html: html(m) }))), h("p", { class: "small" }, h("b", {}, "Exam tip: "), html(q.examiner || q.tip || ""))));
     const tags = d.parts
       ? [h("span", { class: "tag y" }, q.marks + (q.marks === 1 ? " mark" : " marks")), h("span", { class: "tag g" }, "Grade " + q.grade_band), q.has_stretch ? h("span", { class: "tag H" }, "Grade 8–9 stretch") : null,
-        q.parts.some((x) => x.model) ? h("span", { class: "tag" }, "Write code") : null, q.has_extended ? h("span", { class: "tag H" }, Math.max(...q.parts.filter((x) => x.levels).map((x) => x.marks)) + "-mark question") : null,
-        q.case ? h("span", { class: "tag" }, "Case study: " + q.case) : q.section && pModels.length === 0 && d.meta.group === "business" ? h("span", { class: "tag" }, "Section " + q.section) : null]
+        q.parts.some((x) => x.model) ? h("span", { class: "tag" }, "Write code") : null, q.has_extended ? h("span", { class: "tag H" }, Math.max(...q.parts.filter((x) => x.levels).map((x) => x.marks - (x.spag || 0))) + "-mark question" + (q.spag ? " (+" + q.spag + " SPaG)" : "")) : null,
+        q.case ? h("span", { class: "tag" }, (d.meta.group === "humanities" ? "Resource: " : "Case study: ") + q.case) : q.section && pModels.length === 0 && d.meta.group === "business" ? h("span", { class: "tag" }, "Section " + q.section) : null]
       : eng
       ? [h("span", { class: "tag" }, "Section " + q.section), h("span", { class: "tag y" }, q.marks + " marks"), ...Object.entries(q.aos || {}).map(([a, m]) => h("span", { class: "tag g" }, `${a}${Object.keys(q.aos).length > 1 ? " " + m : ""}`)), h("span", { class: "tag" }, "Grade " + q.grade_band)]
       : [h("span", { class: "tag " + q.tier[0] }, q.tier), h("span", { class: "tag y" }, q.marks + (q.marks === 1 ? " mark" : " marks")), h("span", { class: "tag g" }, "Grade " + q.grade_band), q.has_extended ? h("span", { class: "tag H" }, "6-mark question") : null];
@@ -148,10 +150,10 @@ const Banks = (() => {
     const bar = h("div", { class: "row", style: { flexWrap: "wrap", gap: "12px", margin: "6px 0 12px" } },
       sel("sci-unit", d.meta.unit_label || (d.tiered ? "Topic" : "Skill"), [["", d.meta.unit_label ? "All " + d.meta.unit_label.toLowerCase() + "s" : d.tiered ? "All topics" : "All skills"], ...units.map(([k, v]) => [k, d.tiered ? k + " " + v : v])], "unit"),
       d.tiered ? sel("sci-tier", "Tier", [["", "Both tiers"], ["Foundation", "Foundation"], ["Higher", "Higher"]], "tier")
-        : sel("sci-paper", "Paper", [["", "Both papers"], ["1", "Paper 1"], ["2", "Paper 2"]], "paper"),
+        : sel("sci-paper", "Paper", (() => { const ps = [...new Set(d.papers.map((p) => p.paper))].sort(); return [["", ps.length > 2 ? "All papers" : "Both papers"], ...ps.map((p) => [p, "Paper " + p])]; })(), "paper"),
       sel("sci-band", "Grade", [["", "All grades"], ...bands.map((b) => [b, "Grade " + b])], "band"),
       d.tiered ? h("label", { class: "small" }, (() => { const cb = h("input", { type: "checkbox", id: "sci-ext", onchange: (e) => { f.ext = e.target.checked; st.limit = 20; render(); } }); cb.checked = f.ext; return cb; })(), " 6-mark questions only") : null,
-      d.parts && !hasCode ? h("label", { class: "small" }, (() => { const cb = h("input", { type: "checkbox", id: "sci-ext", onchange: (e) => { f.ext = e.target.checked; st.limit = 20; render(); } }); cb.checked = f.ext; return cb; })(), " Extended-writing (6, 9 and 12-mark) questions only") : null,
+      d.parts && !hasCode ? h("label", { class: "small" }, (() => { const cb = h("input", { type: "checkbox", id: "sci-ext", onchange: (e) => { f.ext = e.target.checked; st.limit = 20; render(); } }); cb.checked = f.ext; return cb; })(), " Extended-writing (6-mark and longer) questions only") : null,
       d.parts && hasCode ? h("label", { class: "small" }, (() => { const cb = h("input", { type: "checkbox", id: "sci-code", onchange: (e) => { f.code = e.target.checked; st.limit = 20; render(); } }); cb.checked = f.code; return cb; })(), " Write-code questions only") : null);
     const list = h("div", { id: "sci-list" });
     root.append(bar, list);
