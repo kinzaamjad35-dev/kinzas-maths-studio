@@ -22,7 +22,7 @@ const imgLoads = (page, sel) => page.$eval(sel, (i) => new Promise((r) => (i.com
     ok(await page.$('#nav-english') && await page.$('#nav-science'), 'nav: English and Science entries for a signed-in student');
     await page.click('#nav-english'); await page.waitForSelector('#sci-papers', { timeout: 10000 });
     ok(await page.$eval('h1', (e) => /English/.test(e.textContent)), 'English screen heading');
-    ok((await page.$$('#sci-subjects .chip')).length === 1 && await page.$('#sci-subjects .chip[data-subject="english-lang"].on'), 'subject selector: English Language (8700) chip');
+    ok((await page.$$('#sci-subjects .chip')).length === 2 && await page.$('#sci-subjects .chip[data-subject="english-lang"].on') && await page.$('#sci-subjects .chip[data-subject="english-lit"]'), 'subject selector: English Language (8700, selected) and English Literature (8702) chips');
     ok(await page.$('#sci-free'), 'free student: Free sample banner on English Language');
     ok((await page.$$('#sci-papers tr[data-paper]')).length === 4, 'papers table lists all 4 papers');
     const heads = await page.$$eval('#sci-papers th', (t) => t.map((x) => x.textContent));
@@ -57,7 +57,7 @@ const imgLoads = (page, sel) => page.$eval(sel, (i) => new Promise((r) => (i.com
     // My plan: English selectable alongside Maths and the sciences
     await page.click('#nav button[data-go="account"]'); await page.waitForSelector('#subjects'); await sleep(300);
     ok(await page.$eval('.subj[data-subject="english-lang"]', (e) => !e.classList.contains('soon')) && await page.$eval('.subj[data-subject="physics"]', (e) => !e.classList.contains('soon')), 'My plan: English Language selectable (with the sciences)');
-    ok(await page.$eval('.subj[data-subject="english-lit"]', (e) => e.classList.contains('soon')), 'My plan: English Literature still coming soon');
+    ok(await page.$eval('.subj[data-subject="english-lit"]', (e) => !e.classList.contains('soon')), 'My plan: English Literature selectable too');
     // pay for English Language via API (admin confirms) then reload
     const tok = await page.evaluate(() => localStorage.getItem('kms.session'));
     const call = (p, body, t) => fetch(BASE + p, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t }, body: JSON.stringify(body) }).then((r) => r.json());

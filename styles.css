@@ -170,5 +170,7 @@ tr.thin td{background:#fff3d6}
 .srcview .sl { display: flex; gap: 10px; white-space: pre-wrap; }
 .srcview .sl .ln { flex: 0 0 26px; text-align: right; color: #888; font: 11px/2 system-ui, sans-serif; }
 .srcview .sl.hl { background: rgba(255, 214, 0, .18); }
+.srcview .sl.gap { min-height: .8em; }
+.srcview .srclines.poem .sl .ln { flex-basis: 6px; }
 .model p { font-family: Georgia, 'Times New Roman', serif; line-height: 1.6; margin: 0 0 10px; }
 .model { border-left: 3px solid var(--accent, #6366f1); padding-left: 12px; }

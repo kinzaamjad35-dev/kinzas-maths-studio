@@ -7,8 +7,8 @@ const Banks = (() => {
   const GROUPS = {
     science: { title: "Science", ico: "🔬", blurb: "Original AQA-style GCSE science mock papers — Paper 1 and Paper 2, Foundation and Higher, 100 marks each — with mark schemes, worked explanations and 6-mark questions.",
       subjects: { biology: ["Biology", "🧬"], chemistry: ["Chemistry", "⚗️"], physics: ["Physics", "🧲"] } },
-    english: { title: "English", ico: "📚", blurb: "Original AQA-style GCSE English Language papers — Paper 1 and Paper 2, 80 marks each — with original reading sources, level-based mark schemes, indicative content and Grade 8–9 model answers.",
-      subjects: { "english-lang": ["English Language", "✍️"] } },
+    english: { title: "English", ico: "📚", blurb: "Original AQA-style GCSE English Language (Papers 1 and 2, 80 marks each) and English Literature (Paper 1, 64 marks; Paper 2, 96 marks) mock papers — with level-based mark schemes, indicative content and Grade 8–9 model answers.",
+      subjects: { "english-lang": ["English Language", "✍️"], "english-lit": ["English Literature", "📖"] } },
   };
   const GROUP_OF = {}, NAMES = {}, ICON = {};
   for (const [g, G] of Object.entries(GROUPS)) for (const [s, [n, i]] of Object.entries(G.subjects)) { GROUP_OF[s] = g; NAMES[s] = n; ICON[s] = i; }
@@ -70,8 +70,9 @@ const Banks = (() => {
       if (q.sources.length && !q.sources.includes(s.key)) continue;
       const hiOn = q.line_from && q.sources[0] === s.key;
       const lo = q.line_from || 0, hi = q.to_end ? s.lines.length : (q.line_to || 0);
-      box.append(h("div", { class: "small", style: { fontWeight: "bold", marginTop: "8px" } }, `Source ${s.key}: ${s.title}`), h("p", { class: "small muted", html: html(s.intro) }),
-        h("div", { class: "srclines" }, s.lines.map((l, i) => h("div", { class: "sl" + (hiOn && i + 1 >= lo && i + 1 <= hi ? " hl" : "") }, h("span", { class: "ln" }, (i + 1) % 5 === 0 ? String(i + 1) : ""), l))));
+      const numbered = s.numbered !== false;
+      box.append(h("div", { class: "small", style: { fontWeight: "bold", marginTop: "8px" } }, s.label ? `${s.label}: ${s.title}` : `Source ${s.key}: ${s.title}`), h("p", { class: "small muted", html: html(s.intro) }),
+        h("div", { class: "srclines" + (numbered ? "" : " poem") }, s.lines.map((l, i) => h("div", { class: "sl" + (hiOn && i + 1 >= lo && i + 1 <= hi ? " hl" : "") + (l.trim() ? "" : " gap") }, h("span", { class: "ln" }, numbered && (i + 1) % 5 === 0 ? String(i + 1) : ""), l))));
     }
     if (!box.children.length) box.append(h("p", { class: "muted small" }, p && p.locked ? "Unlock this subject to read the source." : "This question has no reading source."));
     return box;
@@ -94,7 +95,7 @@ const Banks = (() => {
       ? [h("span", { class: "tag" }, "Section " + q.section), h("span", { class: "tag y" }, q.marks + " marks"), ...Object.entries(q.aos || {}).map(([a, m]) => h("span", { class: "tag g" }, `${a}${Object.keys(q.aos).length > 1 ? " " + m : ""}`)), h("span", { class: "tag" }, "Grade " + q.grade_band)]
       : [h("span", { class: "tag " + q.tier[0] }, q.tier), h("span", { class: "tag y" }, q.marks + (q.marks === 1 ? " mark" : " marks")), h("span", { class: "tag g" }, "Grade " + q.grade_band), q.has_extended ? h("span", { class: "tag H" }, "6-mark question") : null];
     c.append(h("div", { class: "qhead" },
-      h("div", {}, h("span", { class: "tag orig" }, "✨ Original"), " ", h("b", {}, `Question ${eng ? "0" + q.n : q.n}`), " · ", h("span", { class: "muted" }, p ? p.label.replace(/^🔒 /, "") : ""), " ", ...tags),
+      h("div", {}, h("span", { class: "tag orig" }, "✨ Original"), " ", h("b", {}, `Question ${q.qlabel || (eng ? "0" + q.n : q.n)}`), " · ", h("span", { class: "muted" }, p ? p.label.replace(/^🔒 /, "") : ""), " ", ...tags),
       h("div", { class: "qbtns" },
         src ? h("button", { class: "btn ghost sm sci-src", onclick: () => toggle("src") }, "📖 Source") : null,
         h("button", { class: "btn ghost sm", onclick: () => toggle("hint") }, "💡 Hint"), h("button", { class: "btn ghost sm", onclick: () => toggle("sol") }, eng ? "🪜 How to answer" : "🪜 Explanation"),
@@ -103,7 +104,7 @@ const Banks = (() => {
         h("button", { class: "btn ghost sm", onclick: () => toggle("tips") }, "⚠️ Mistakes"),
         p && !p.locked ? h("button", { class: "btn line sm", onclick: () => openFile(p.files.QP, q.qp_page, subject) }, "Open paper") : null)));
     c.append(h("div", { class: "chips" }, (q.unit_names || []).map((u, i) => h("span", { class: "tag" }, (eng ? "" : q.units[i] + " ") + u))));
-    for (const im of q.images || []) c.append(h("img", { class: "qimg", src: imgSrc(im), loading: "lazy", alt: "Question " + q.n }));
+    for (const im of q.images || []) c.append(h("img", { class: "qimg", src: imgSrc(im), loading: "lazy", alt: "Question " + (q.qlabel || q.n) }));
     c.append(...[src, hint, sol, ms, model, tips].filter(Boolean));
     return c;
   }
@@ -126,7 +127,7 @@ const Banks = (() => {
     const units = Object.entries(d.meta.units || {});
     const bands = [...new Set(d.questions.map((q) => q.grade_band))].sort();
     const bar = h("div", { class: "row", style: { flexWrap: "wrap", gap: "12px", margin: "6px 0 12px" } },
-      sel("sci-unit", d.tiered ? "Topic" : "Skill", [["", d.tiered ? "All topics" : "All skills"], ...units.map(([k, v]) => [k, d.tiered ? k + " " + v : v])], "unit"),
+      sel("sci-unit", d.meta.unit_label || (d.tiered ? "Topic" : "Skill"), [["", d.meta.unit_label ? "All " + d.meta.unit_label.toLowerCase() + "s" : d.tiered ? "All topics" : "All skills"], ...units.map(([k, v]) => [k, d.tiered ? k + " " + v : v])], "unit"),
       d.tiered ? sel("sci-tier", "Tier", [["", "Both tiers"], ["Foundation", "Foundation"], ["Higher", "Higher"]], "tier")
         : sel("sci-paper", "Paper", [["", "Both papers"], ["1", "Paper 1"], ["2", "Paper 2"]], "paper"),
       sel("sci-band", "Grade", [["", "All grades"], ...bands.map((b) => [b, "Grade " + b])], "band"),
@@ -159,11 +160,11 @@ const Banks = (() => {
     const nP = d.papers.length, nQ = d.questions.length;
     const extra = d.tiered ? "every question has a hint, worked explanation, mark scheme and common mistakes." : "every question has its source, a hint, how-to-answer steps, a level-based mark scheme, a Grade 8–9 model answer and common mistakes.";
     body.append(h("div", { class: "card", style: { marginBottom: "12px" } }, h("b", {}, `${ICON[subject]} AQA GCSE ${NAMES[subject]} (${d.meta.spec_code}) · `), `${nP} mock papers · ${full(subject) ? nQ + " questions" : "sample questions"} · ${extra}`,
-      h("p", { class: "muted small", style: { margin: "8px 0 0" } }, `Independent practice material written in the style of AQA GCSE ${NAMES[subject]} (${d.meta.spec_code}). Not produced or endorsed by AQA.` + (d.tiered ? "" : " All reading sources are original texts."))));
+      h("p", { class: "muted small", style: { margin: "8px 0 0" } }, `Independent practice material written in the style of AQA GCSE ${NAMES[subject]} (${d.meta.spec_code}). Not produced or endorsed by AQA.` + (d.tiered ? "" : " " + (d.meta.source_note || "All reading sources are original texts.")))));
     const tabs = h("div", { class: "chips", style: { marginBottom: "12px" } });
     const pane = h("div", {});
     const show = (t) => { st.tab = t; [...tabs.children].forEach((c) => c.classList.toggle("on", c.dataset.tab === t)); pane.innerHTML = ""; (t === "papers" ? papersView : questionsView)(pane, d, subject); };
-    tabs.append(h("button", { class: "chip", "data-tab": "papers", id: "sci-tab-papers", onclick: () => show("papers") }, "📄 Mock papers"), h("button", { class: "chip", "data-tab": "questions", id: "sci-tab-questions", onclick: () => show("questions") }, d.tiered ? "🧩 Questions by topic" : "🧩 Questions by skill"));
+    tabs.append(h("button", { class: "chip", "data-tab": "papers", id: "sci-tab-papers", onclick: () => show("papers") }, "📄 Mock papers"), h("button", { class: "chip", "data-tab": "questions", id: "sci-tab-questions", onclick: () => show("questions") }, d.tiered ? "🧩 Questions by topic" : d.meta.unit_label ? "🧩 Questions by " + d.meta.unit_label.toLowerCase() : "🧩 Questions by skill"));
     body.append(tabs, pane);
     show(st.tab);
   }

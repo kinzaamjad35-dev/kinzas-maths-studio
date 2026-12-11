@@ -25,7 +25,7 @@ try {
   const en = cat.subjects.find(s => s.id === 'english-lang');
   ok(en && en.available === true && en.spec === '8700', 'catalogue: English Language (8700) is available');
   ok(['biology', 'chemistry', 'physics', 'maths'].every(s => cat.subjects.find(x => x.id === s).available === true), 'catalogue: Maths and the three sciences still available');
-  ok(cat.subjects.find(s => s.id === 'english-lit').available === false, 'catalogue: English Literature still “coming soon”');
+  ok(cat.subjects.find(s => s.id === 'english-lit').available === true, 'catalogue: English Literature (8702) now available alongside English Language');
   const pw = crypto.randomBytes(9).toString('hex');
   const su = async (n) => (await call('/api/auth/signup', { body: { email: `${n}-${rnd}@demo.test`, password: pw, name: n } })).j.token;
   const T = await su('free');
@@ -50,7 +50,7 @@ try {
   ok((await call('/api/file-url?path=' + encodeURIComponent(lp1.files.IMG), { token: T })).status === 402, 'locked picture prompt refused');
   // generic routing: wrong group / unknown subject / tricks
   ok((await call('/api/content/science/english-lang/original_papers.json', { token: T })).status === 404, 'English bank is not served under the science group');
-  ok((await call('/api/content/english/english-lit/original_papers.json', { token: T })).status === 404, 'subject without a bank → 404');
+  ok((await call('/api/content/english/english-xyz/original_papers.json', { token: T })).status === 404, 'unknown subject → 404');
   ok((await call('/api/content/english/..%2foriginal_questions.json', { token: T })).status === 404, 'path tricks refused');
   ok((await call('/api/file-url?path=english/english-lang/pdfs/../../codes.json', { token: T })).status === 400, 'file path traversal refused');
   ok((await call('/api/content/science/biology/original_papers.json', { token: T })).j.papers.length === 8, 'science banks still served after generalising');
