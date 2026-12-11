@@ -29,7 +29,7 @@ const cardIdx = (page, id) => page.$$eval('.sci-q', (c, id) => c.findIndex((x) =
     await signUp(page, `his-free-${rnd}@preview.kms`);
     ok(await page.$eval('#nav-humanities', (e) => /🌍/.test(e.textContent) && /Humanities/.test(e.textContent)).catch(() => false), 'nav: 🌍 Humanities button');
     await page.click('#nav-humanities'); await page.waitForSelector('#sci-subjects .chip[data-subject="history"]');
-    ok((await page.$$('#sci-subjects .chip')).length === 2 && await page.$eval('#sci-subjects .chip[data-subject="history"]', (e) => /📜/.test(e.textContent) && /History \(8145\)/.test(e.textContent)) && await page.$eval('#sci-subjects .chip[data-subject="geography"]', (e) => /Geography \(8035\)/.test(e.textContent)), 'Humanities screen: 📜 History (8145) and 🌍 Geography (8035) chips');
+    ok((await page.$$('#sci-subjects .chip')).length === 3 && await page.$eval('#sci-subjects .chip[data-subject="history"]', (e) => /📜/.test(e.textContent) && /History \(8145\)/.test(e.textContent)) && await page.$eval('#sci-subjects .chip[data-subject="geography"]', (e) => /Geography \(8035\)/.test(e.textContent)), 'Humanities screen: 📜 History (8145) and 🌍 Geography (8035) chips');
     ok(await page.$eval('.card', () => /History \(8145\)/.test(document.body.textContent) && /fictional historians/.test(document.body.textContent) && /4-mark SPaG/.test(document.body.textContent)), 'blurb mentions History (8145), fictional historians and 4-mark SPaG');
     await openHis(page);
     await page.click('#sci-tab-papers'); await page.waitForSelector('#sci-papers tr[data-paper^="his-"]');

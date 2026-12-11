@@ -13,8 +13,8 @@ const Banks = (() => {
       subjects: { "computer-science": ["Computer Science", "💻"] } },
     business: { title: "Business & Economics", ico: "💼", blurb: "Original AQA-style GCSE Business (8132) and Economics (8136) mock papers — Business: operations, HR, marketing and finance (90 marks, two case studies per paper); Economics: how markets work and how the economy works (80 marks, data-response extract per paper) — with mark schemes, levels of response, Grade 8–9 model answers, supply-and-demand diagrams and fully checked calculations.",
       subjects: { business: ["Business", "💼"], economics: ["Economics", "📈"] } },
-    humanities: { title: "Humanities", ico: "🌍", blurb: "Original AQA-style GCSE History (8145) and Geography (8035) mock papers. History: Paper 1 (understanding the modern world – Germany 1890–1945 and Conflict and tension 1918–1939, 84 marks) and Paper 2 (shaping the nation – Health and the people and Elizabethan England, 84 marks), with interpretations by fictional historians, illustrative cartoons and sources, chronologies, 4-mark SPaG grids and Grade 8–9 model essays. Geography: — Paper 1 (living with the physical environment, 88 marks), Paper 2 (challenges in the human environment, 88 marks) and Paper 3 (geographical applications: issue evaluation and fieldwork, 76 marks) — with OS-style maps, climate graphs, hydrographs and population pyramids, level-marked 6- and 9-mark questions with SPaG grids, Grade 8–9 model answers and worked calculations.",
-      subjects: { history: ["History", "📜"], geography: ["Geography", "🌍"] } },
+    humanities: { title: "Humanities", ico: "🌍", blurb: "Original AQA-style GCSE History (8145), Geography (8035) and Religious Studies A (8062) mock papers. History: Paper 1 (understanding the modern world – Germany 1890–1945 and Conflict and tension 1918–1939, 84 marks) and Paper 2 (shaping the nation – Health and the people and Elizabethan England, 84 marks), with interpretations by fictional historians, illustrative cartoons and sources, chronologies, 4-mark SPaG grids and Grade 8–9 model essays. Geography: — Paper 1 (living with the physical environment, 88 marks), Paper 2 (challenges in the human environment, 88 marks) and Paper 3 (geographical applications: issue evaluation and fieldwork, 76 marks) — with OS-style maps, climate graphs, hydrographs and population pyramids, level-marked 6- and 9-mark questions with SPaG grids, Grade 8–9 model answers and worked calculations. Religious Studies A: Paper 1 (Christianity and Islam beliefs and practices, 102 marks including 6 SPaG) and Paper 2 (thematic studies – relationships and families, religion and life, peace and conflict, crime and punishment, 99 marks including 3 SPaG), with KJV and Qur'an surah:ayah references, revision diagrams, 3-mark SPaG grids and two-sided Grade 8–9 model essays.",
+      subjects: { history: ["History", "📜"], geography: ["Geography", "🌍"], "religious-studies-a": ["Religious Studies A", "🕊️"] } },
   };
   const GROUP_OF = {}, NAMES = {}, ICON = {};
   for (const [g, G] of Object.entries(GROUPS)) for (const [s, [n, i]] of Object.entries(G.subjects)) { GROUP_OF[s] = g; NAMES[s] = n; ICON[s] = i; }
@@ -55,9 +55,10 @@ const Banks = (() => {
       [...levels].sort((a, b) => b.level - a.level).filter((l) => l.level > 0).map((l) => h("div", { class: "small", style: { margin: "4px 0" } }, h("b", {}, (l.min === l.max ? `${l.min} mark${l.min === 1 ? "" : "s"}` : `Level ${l.level} (${l.min}–${l.max} marks)`) + (l.title ? " · " + l.title : "") + ": "), l.desc)));
   }
   function msFig(pt, lab) {
-    const tl = /data-kind="timeline"/.test(pt.ms_svg);
-    return h("tr", { class: "ms-fig" }, h("td", {}, lab), h("td", { colspan: 3 }, h("div", { class: "small", style: { fontWeight: "bold" } }, tl ? "Chronology of key dates" : "Model diagram"),
-      h("img", { class: "ms-diagram", alt: tl ? "Chronology of key dates" : "Model supply and demand diagram", "data-kind": tl ? "timeline" : "diagram", src: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(pt.ms_svg), style: { maxWidth: "100%", background: "#fff" } })));
+    const tl = /data-kind="timeline"/.test(pt.ms_svg), rv = /data-kind="(pillars|articles|roots|acts|compare|balance|criteria|shield)"/.test(pt.ms_svg);
+    const cap = tl ? "Chronology of key dates" : rv ? "Revision diagram" : "Model diagram";
+    return h("tr", { class: "ms-fig" }, h("td", {}, lab), h("td", { colspan: 3 }, h("div", { class: "small", style: { fontWeight: "bold" } }, cap),
+      h("img", { class: "ms-diagram", alt: tl || rv ? cap : "Model supply and demand diagram", "data-kind": tl ? "timeline" : rv ? "revision" : "diagram", src: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(pt.ms_svg), style: { maxWidth: "100%", background: "#fff" } })));
   }
   function msTable(q) {
     const t = h("table", { class: "t mst" }, h("tr", {}, h("th", {}, "Part"), h("th", {}, "Answer"), h("th", {}, "Mark"), h("th", {}, "Extra information")));
@@ -76,6 +77,7 @@ const Banks = (() => {
       pt.markscheme.forEach((r, i) => t.append(h("tr", {}, h("td", {}, lab), h("td", { html: html(r.answer) }), h("td", { class: "mk" }, String((/\d+/.exec(r.mark) || [""])[0])),
         h("td", { class: "muted small" }, i === 0 && pt.stretch ? h("span", { class: "tag H stretch" }, "Stretch · Grade 8–9") : null, h("span", { html: html(r.comment || "") })))));
       if (pt.ms_svg) t.append(msFig(pt, lab));
+      if (pt.model_answer && pt.model_answer.length) t.append(h("tr", { class: "full-ans" }, h("td", {}, lab), h("td", { colspan: 3 }, h("div", { class: "small", style: { fontWeight: "bold" } }, "⭐ Full-mark answer"), h("div", { class: "model small" }, pt.model_answer.map((x) => h("p", { html: html(x) }))))));
       if (pt.model) t.append(h("tr", { class: "model-code" }, h("td", {}, lab), h("td", { colspan: 3 }, h("div", { class: "small", style: { fontWeight: "bold" } }, "Model answer (one possible solution)"), h("pre", { class: "code" }, pt.model))));
     }
     return t;

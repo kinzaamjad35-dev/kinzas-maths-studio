@@ -1,0 +1,276 @@
+{
+"subject": "religious-studies-a",
+"board": "AQA",
+"spec_code": "8062",
+"created": 2026,
+"tiered": false,
+"group": "humanities",
+"layout": "parts",
+"unit_label": "Topic",
+"source_note": "All questions and answers are original; scripture appears only as short paraphrases or public-domain wording (KJV Bible, Qur'an surah:ayah), and every reference has been checked against a table of verified references.",
+"units": {
+"CNG": "Christian beliefs: the nature of God and the Trinity",
+"CCR": "Christian beliefs: creation",
+"CAL": "Christian beliefs: the afterlife, evil and suffering",
+"CJS": "Christian beliefs: Jesus Christ and salvation",
+"CWP": "Christian practices: worship and prayer",
+"CSA": "Christian practices: the sacraments",
+"CPF": "Christian practices: pilgrimage and festivals",
+"CCW": "Christian practices: the church in the local and worldwide community",
+"ITW": "Islamic beliefs: Tawhid, the Six Articles and the Five Roots",
+"IAN": "Islamic beliefs: angels and predestination",
+"IAK": "Islamic beliefs: Akhirah (life after death)",
+"IPR": "Islamic beliefs: prophethood, holy books and the Imamate",
+"IPL": "Islamic practices: the Five Pillars, Ten Obligatory Acts, Shahadah and Salah",
+"ISZ": "Islamic practices: Sawm, Zakah and Khums",
+"IHJ": "Islamic practices: Hajj",
+"IJF": "Islamic practices: jihad and festivals",
+"RSX": "Relationships: sex, marriage and divorce",
+"RFM": "Families and gender equality",
+"LOR": "Religion and life: origins and value of the universe, the environment and animals",
+"LAB": "Religion and life: abortion, euthanasia and the afterlife",
+"PWR": "Peace and conflict: causes of war, Just War, holy war, terrorism and WMD",
+"PPC": "Peace and conflict: pacifism, peacemaking, protest and forgiveness",
+"CRM": "Crime: causes of crime, good and evil",
+"CPU": "Punishment: aims, treatment of criminals, forgiveness and the death penalty"
+},
+"extra": "every question has a hint, worked explanation and mark scheme; 4- and 5-mark questions have full-mark answers (5-mark answers cite sacred writings), and every 12-mark evaluation has levels of response (with the 3-mark SPaG grid where flagged), indicative content and a two-sided Grade 8–9 model essay with a justified conclusion.",
+"papers": [
+{
+"id": "rs-s01-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Untiered",
+"component": "The study of religions: beliefs, teachings and practices",
+"title": "The study of religions: beliefs, teachings and practices",
+"calculator": false,
+"files": {
+"QP": "humanities/religious-studies-a/pdfs/rs-s01-p1-QP.pdf",
+"MS": "humanities/religious-studies-a/pdfs/rs-s01-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 4,
+"total_marks": 102,
+"label": "Original Mock Set 1 · Paper 1 (2026)",
+"subject": "religious-studies-a",
+"time": "1 hour 45 minutes",
+"spag": 6,
+"units": [
+"CNG",
+"CCR",
+"CAL",
+"CJS",
+"CWP",
+"CSA",
+"CPF",
+"CCW",
+"ITW",
+"IAN",
+"IAK",
+"IPR",
+"IPL",
+"ISZ",
+"IHJ",
+"IJF"
+],
+"sections": [
+{
+"name": "Section A: Christianity",
+"marks": 51,
+"spag": 3
+},
+{
+"name": "Section B: Islam",
+"marks": 51,
+"spag": 3
+}
+],
+"cases": []
+},
+{
+"id": "rs-s01-p2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "2",
+"tier": "Untiered",
+"component": "Thematic studies",
+"title": "Thematic studies",
+"calculator": false,
+"files": {
+"QP": "humanities/religious-studies-a/pdfs/rs-s01-p2-QP.pdf",
+"MS": "humanities/religious-studies-a/pdfs/rs-s01-p2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 4,
+"total_marks": 99,
+"label": "Original Mock Set 1 · Paper 2 (2026)",
+"subject": "religious-studies-a",
+"time": "1 hour 45 minutes",
+"spag": 3,
+"units": [
+"RSX",
+"RFM",
+"LOR",
+"LAB",
+"PWR",
+"PPC",
+"CRM",
+"CPU"
+],
+"sections": [
+{
+"name": "Theme A: Relationships and families",
+"marks": 27,
+"spag": 3
+},
+{
+"name": "Theme B: Religion and life",
+"marks": 24,
+"spag": 0
+},
+{
+"name": "Theme D: Religion, peace and conflict",
+"marks": 24,
+"spag": 0
+},
+{
+"name": "Theme E: Religion, crime and punishment",
+"marks": 24,
+"spag": 0
+}
+],
+"cases": []
+},
+{
+"id": "rs-s02-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Untiered",
+"component": "The study of religions: beliefs, teachings and practices",
+"title": "The study of religions: beliefs, teachings and practices",
+"calculator": false,
+"files": {
+"QP": "humanities/religious-studies-a/pdfs/rs-s02-p1-QP.pdf",
+"MS": "humanities/religious-studies-a/pdfs/rs-s02-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 4,
+"total_marks": 102,
+"label": "Original Mock Set 2 · Paper 1 (2026)",
+"subject": "religious-studies-a",
+"time": "1 hour 45 minutes",
+"spag": 6,
+"units": [
+"CNG",
+"CCR",
+"CAL",
+"CJS",
+"CWP",
+"CSA",
+"CPF",
+"CCW",
+"ITW",
+"IAN",
+"IAK",
+"IPR",
+"IPL",
+"ISZ",
+"IHJ",
+"IJF"
+],
+"sections": [
+{
+"name": "Section A: Christianity",
+"marks": 51,
+"spag": 3
+},
+{
+"name": "Section B: Islam",
+"marks": 51,
+"spag": 3
+}
+],
+"cases": []
+},
+{
+"id": "rs-s02-p2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "2",
+"tier": "Untiered",
+"component": "Thematic studies",
+"title": "Thematic studies",
+"calculator": false,
+"files": {
+"QP": "humanities/religious-studies-a/pdfs/rs-s02-p2-QP.pdf",
+"MS": "humanities/religious-studies-a/pdfs/rs-s02-p2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 4,
+"total_marks": 99,
+"label": "Original Mock Set 2 · Paper 2 (2026)",
+"subject": "religious-studies-a",
+"time": "1 hour 45 minutes",
+"spag": 3,
+"units": [
+"RSX",
+"RFM",
+"LOR",
+"LAB",
+"PWR",
+"PPC",
+"CRM",
+"CPU"
+],
+"sections": [
+{
+"name": "Theme A: Relationships and families",
+"marks": 27,
+"spag": 3
+},
+{
+"name": "Theme B: Religion and life",
+"marks": 24,
+"spag": 0
+},
+{
+"name": "Theme D: Religion, peace and conflict",
+"marks": 24,
+"spag": 0
+},
+{
+"name": "Theme E: Religion, crime and punishment",
+"marks": 24,
+"spag": 0
+}
+],
+"cases": []
+}
+]
+}

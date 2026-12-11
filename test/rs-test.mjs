@@ -1,0 +1,105 @@
+// Religious Studies A (8062) bank — API test (🌍 Humanities, alongside History and Geography): catalogue, free sample, locks, plan entitlement, tutor access, paper structure as served. No browser.
+import { spawn } from 'node:child_process';
+import crypto from 'node:crypto';
+import { readFileSync } from 'node:fs';
+const port = 8900 + Math.floor(Math.random() * 300), BASE = 'http://127.0.0.1:' + port;
+const ADMIN = 'admin1@demo.test', ADMIN_PW = process.env.DEMO_ADMIN_PASSWORD || (process.env.DEMO_ADMIN_PASSWORD = crypto.randomBytes(12).toString('hex'));
+const env = { ...process.env }; delete env.GEMINI_API_KEY; delete env.XAI_API_KEY;
+const srv = spawn('node', ['dev/serve.mjs'], { env: { ...env, AI_PROVIDER: 'mock', PORT: String(port), ADMIN_EMAILS: ADMIN }, stdio: ['ignore', 'pipe', 'inherit'] });
+await new Promise(r => srv.stdout.on('data', d => /dev server/.test(d) && r()));
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) { pass++; console.log('PASS', m); } else { fail++; console.log('FAIL', m); } };
+async function call(path, { token, body } = {}) {
+  const h = {}; if (token) h.Authorization = 'Bearer ' + token; if (body) h['Content-Type'] = 'application/json';
+  const r = await fetch(BASE + path, { method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(body) : undefined, redirect: 'manual' });
+  let j = null; try { j = await r.json(); } catch {}
+  return { status: r.status, j };
+}
+const rnd = crypto.randomBytes(3).toString('hex');
+const S = 'religious-studies-a';
+const CQ = `/api/content/humanities/${S}/original_questions.json`, CP = `/api/content/humanities/${S}/original_papers.json`;
+const HQ = '/api/content/humanities/history/original_questions.json';
+try {
+  const FULL = JSON.parse(readFileSync(`data/humanities/${S}/original_questions.json`, 'utf8'));
+  const PAPERS = JSON.parse(readFileSync(`data/humanities/${S}/original_papers.json`, 'utf8')).papers;
+  const HIS = JSON.parse(readFileSync('data/humanities/history/original_questions.json', 'utf8'));
+  const TOT = { 1: 102, 2: 99 }, SPG = { 1: 6, 2: 3 }, SEC = { 1: '51,51', 2: '27,24,24,24' }, SPS = { 1: '3,3', 2: '3,0,0,0' }, LET = { 1: ['A', 'B'], 2: ['A', 'B', 'D', 'E'] };
+  ok(PAPERS.length === 4 && PAPERS.reduce((a, p) => a + p.total_marks, 0) === 402 && PAPERS.every(p => p.total_marks === TOT[p.paper]) && FULL.length === 16, 'RS bank: 4 papers (102 + 99 per set, 402 marks), 16 questions');
+  const cat = (await call('/api/catalog')).j;
+  const rs = cat.subjects.find(s => s.id === S);
+  ok(rs && rs.available === true && rs.spec === '8062' && rs.name === 'Religious Studies A', 'catalogue: Religious Studies A (8062) is available');
+  ok(['history', 'geography', 'business', 'economics', 'english-lang', 'english-lit', 'biology', 'chemistry', 'physics', 'maths', 'computer-science'].every(s => cat.subjects.find(x => x.id === s).available === true), 'catalogue: History, Geography, Business, Economics, Maths, English, sciences and CS still available');
+  const pw = crypto.randomBytes(9).toString('hex');
+  const su = async (n) => (await call('/api/auth/signup', { body: { email: `rs-${n}-${rnd}@demo.test`, password: pw, name: n } })).j.token;
+  const T = await su('free');
+  ok((await call(CP)).status === 401, 'RS content needs sign-in');
+  const sq = (await call(CQ, { token: T })).j, sp = (await call(CP, { token: T })).j;
+  const set1 = FULL.filter(q => q.set === 1);
+  ok(sq.length === set1.length && set1.length === 8 && sq.every(q => q.set === 1), `free tier: RS sample is Mock Set 1 (${sq.length} of ${FULL.length} questions)`);
+  ok(sp.papers.filter(p => !p.locked).length === 2 && sp.papers.filter(p => p.locked).length === 2, 'free tier: Set 1 papers (2) open, Set 2 (2) locked');
+  ok(sp.tiered === false && sp.layout === 'parts' && sp.group === 'humanities' && sp.spec_code === '8062' && sp.unit_label === 'Topic', 'papers file: untiered, multi-part RS bank in the humanities group, browsed by topic');
+  ok(Object.keys(sp.units).length === 24, 'all 24 topic areas listed (Christian beliefs/practices ×8, Islamic beliefs/practices ×8, Themes A, B, D, E ×8)');
+  ok(sp.papers.every(p => p.time === '1 hour 45 minutes' && p.spag === SPG[p.paper] && p.calculator === false), 'every paper: 1 hour 45 minutes, SPaG 6 (Paper 1) / 3 (Paper 2), no calculator');
+  ok(sp.papers.every(p => p.sections.map(x => x.marks).join() === SEC[p.paper] && p.sections.map(x => x.spag).join() === SPS[p.paper]), 'sections: P1 Christianity 51 / Islam 51 (3 SPaG each); P2 Theme A 27 (3 SPaG), B/D/E 24');
+  const comp = Object.fromEntries(sp.papers.map(p => [p.paper, p.component]));
+  ok(comp[1] === 'The study of religions: beliefs, teachings and practices' && comp[2] === 'Thematic studies', 'Paper 1/2 titles match the specification');
+  const p1 = sp.papers.find(p => p.paper === '1'), p2 = sp.papers.find(p => p.paper === '2');
+  ok(p1.sections.map(s => s.name).join('|') === 'Section A: Christianity|Section B: Islam' && p2.sections.map(s => s.name).join('|') === 'Theme A: Relationships and families|Theme B: Religion and life|Theme D: Religion, peace and conflict|Theme E: Religion, crime and punishment', 'options named: Christianity, Islam; Themes A, B, D, E');
+  const free1 = sp.papers.find(p => !p.locked && p.paper === '1'), locked = sp.papers.find(p => p.locked);
+  ok((await call('/api/file-url?path=' + encodeURIComponent(free1.files.QP), { token: T })).status === 200, 'free RS question paper opens');
+  ok((await call('/api/file-url?path=' + encodeURIComponent(free1.files.MS), { token: T })).status === 200, 'free RS mark scheme opens');
+  ok((await call('/api/file-url?path=' + encodeURIComponent(sq[0].images[0]), { token: T })).status === 200, 'free question image opens');
+  const lk = await call('/api/file-url?path=' + encodeURIComponent(locked.files.QP), { token: T });
+  ok(lk.status === 402 && lk.j.code === 'LOCKED' && lk.j.subject === S && /Religious Studies/.test(lk.j.error), 'locked RS paper → 402 LOCKED (subject religious-studies-a)');
+  const lockedQ = FULL.find(q => q.paper === locked.id);
+  ok((await call('/api/file-url?path=' + encodeURIComponent(lockedQ.images[0]), { token: T })).status === 402, 'locked RS question image refused');
+  ok((await call(`/api/content/business/${S}/original_papers.json`, { token: T })).status === 404, 'RS bank is not served under another group');
+  ok((await call(`/api/file-url?path=humanities/${S}/pdfs/../../../codes.json`, { token: T })).status === 400, 'file path traversal refused');
+  const AT = (await call('/api/auth/login', { body: { email: ADMIN, password: ADMIN_PW } })).j.token;
+  const pay = async (tok, subjects, plan = 's1') => {
+    const p = await call('/api/payments', { token: tok, body: { plan, ai: false, subjects, method: 'bank', txn_id: 'TXN' + crypto.randomBytes(3).toString('hex') } });
+    const ov = (await call('/api/admin/overview', { token: AT })).j;
+    return (await call(`/api/admin/payments/${ov.payments.find(x => x.ref === p.j.ref).id}/confirm`, { token: AT, body: { mode: 'activate' } })).j;
+  };
+  const R = await su('rs');
+  ok((await pay(R, [S])).activated, 'Religious Studies A plan activated');
+  const rq = (await call(CQ, { token: R })).j, rp = (await call(CP, { token: R })).j;
+  ok(rq.length === FULL.length && rp.papers.every(p => !p.locked), `RS plan: all ${rq.length} questions and 4 papers open`);
+  ok((await call('/api/file-url?path=' + encodeURIComponent(locked.files.MS), { token: R })).status === 200, 'RS plan opens a previously locked mark scheme');
+  ok((await call(HQ, { token: R })).j.length === HIS.filter(q => q.set === 1).length, 'RS plan does NOT unlock History');
+  const H = await su('his');
+  await pay(H, ['history']);
+  ok((await call(CQ, { token: H })).j.length === set1.length, 'History plan does NOT unlock RS');
+  const S5 = await su('five');
+  ok((await pay(S5, ['maths', 'english-lang', 'history', 'geography', S], 's5')).activated, 'five-subject plan with History, Geography and RS activated');
+  ok((await call(CQ, { token: S5 })).j.length === FULL.length && (await call(HQ, { token: S5 })).j.length === HIS.length, 'five-subject plan opens RS and History');
+  const ALL = await su('all');
+  ok((await pay(ALL, [], 'all')).activated && (await call(CQ, { token: ALL })).j.length === FULL.length, 'All-subjects plan has Religious Studies A');
+  ok((await call(CQ, { token: AT })).j.length === FULL.length, 'tutor/admin sees the full RS bank');
+  const SPQ = { 1: ['01.5', '03.5'], 2: ['01.5'] };
+  for (const p of rp.papers) {
+    const qs = rq.filter(q => q.paper === p.id), parts = qs.flatMap(q => q.parts);
+    ok(qs.reduce((a, q) => a + q.marks, 0) === TOT[p.paper] && qs.every(q => q.parts.reduce((a, x) => a + x.marks, 0) === q.marks), `${p.id}: questions and parts add up to exactly ${TOT[p.paper]}`);
+    ok(LET[p.paper].map(s => qs.filter(q => q.section === s).reduce((a, q) => a + q.marks, 0)).join() === SEC[p.paper], `${p.id}: section sums ${SEC[p.paper]}`);
+    ok(parts.map(x => x.label).join() === ['01', '02', '03', '04'].flatMap(n => [1, 2, 3, 4, 5].map(i => n + '.' + i)).join(), `${p.id}: questions 01–04, parts .1–.5`);
+    const content = qs.map(q => q.parts.map(x => x.marks - (x.spag || 0)).join('+'));
+    ok(content.every(c => c === '1+2+4+5+12'), `${p.id}: every question follows the 1 + 2 + 4 + 5 + 12 pattern`);
+    const spp = parts.filter(x => x.spag);
+    ok(spp.map(x => x.label).join() === SPQ[p.paper].join() && spp.every(x => x.spag === 3 && x.marks === 15 && x.grids.length === 2 && x.grids[1].marks === 3), `${p.id}: 3 SPaG marks on ${SPQ[p.paper].join(' and ')} (12 + 3) with a 3-mark SPaG grid`);
+    ok(parts.filter(x => x.qtype === 'mcq').every(x => x.options.length === 4 && 'ABCD'.includes(x.answer)), `${p.id}: four-option multiple-choice questions with a single answer`);
+    ok(qs.every(q => q.units.every(u => p.units.includes(u))), `${p.id}: every question is on this paper's content`);
+  }
+  const ev = rq.flatMap(q => q.parts.filter(x => x.levels));
+  ok(ev.length === 16 && ev.every(x => x.levels.map(l => l.min + '-' + l.max).sort((a, b) => parseInt(a) - parseInt(b)).join() === '1-3,4-6,7-9,10-12'), `every 12-mark evaluation has 4 levels: 1–3, 4–6, 7–9, 10–12 (${ev.length})`);
+  ok(ev.every(x => x.model_answer.length >= 5 && x.indicative.length >= 4 && x.stretch && x.grade >= 8 && /^In conclusion/.test(x.model_answer[x.model_answer.length - 1])), 'every 12-mark part: indicative content and a two-sided Grade 8–9 model essay ending in a justified conclusion');
+  const pts = rq.flatMap(q => q.parts.filter(x => x.qtype === 'explain4' || x.qtype === 'explain5'));
+  ok(pts.length === 32 && pts.every(x => x.model_answer.length === 2 && /Content may include/.test(x.ms_note) && x.markscheme.length === (x.qtype === 'explain5' ? 3 : 2)), '4- and 5-mark parts: full-mark answers, "Content may include" and point/development criteria (5-mark adds the sacred-writings mark)');
+  ok(rq.every(q => q.hint && q.mistakes.length >= 2 && q.solution.length === q.parts.length && q.images.length >= 1 && q.parts.every(x => x.levels || x.markscheme.length)), 'every question: hint, mistakes, worked explanation per part, mark scheme, images');
+  ok(rq.flatMap(q => q.parts).filter(x => x.ms_svg).length >= 12, 'mark schemes include revision diagrams (Five Pillars, Six Articles, Trinity shield, Just War, …)');
+  const txt = JSON.stringify(rq);
+  ok(/Trinity/.test(txt) && /Tawhid/.test(txt) && /Hajj/.test(txt) && /Eucharist/.test(txt) && /Just War/.test(txt) && /euthanasia/i.test(txt) && /death penalty/i.test(txt), 'content coverage: Trinity, Eucharist, Tawhid, Hajj, Just War, euthanasia, the death penalty');
+  ok(/\(Matthew 5:9\)/.test(txt) && /\(Qur'an 2:183\)/.test(txt), 'scripture cited as Bible book chapter:verse and Qur\'an surah:ayah');
+  ok(!/\bAQA Education\b|© AQA|8062\/[12]|AIza|sk-[A-Za-z0-9]{20}|Sahih International/.test(JSON.stringify([rq, rp])), 'no AQA copyright text, paper codes, translation copies or keys in served RS data');
+} catch (e) { fail++; console.log('FAIL exception', e.stack); }
+console.log(`\n${pass} passed, ${fail} failed`);
+srv.kill(); process.exit(fail ? 1 : 0);

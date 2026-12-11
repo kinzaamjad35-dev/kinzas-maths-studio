@@ -30,7 +30,7 @@ const cardIdx = (page, id) => page.$$eval('.sci-q', (c, id) => c.findIndex((x) =
     ok(await page.$eval('#nav-humanities', (e) => /🌍/.test(e.textContent) && /Humanities/.test(e.textContent)).catch(() => false), 'nav: 🌍 Humanities button');
     ok(await page.$('#nav-business') && await page.$('#nav-computing') && await page.$('#nav-english') && await page.$('#nav-science'), 'nav: Science, English, Computer Science and Business buttons still present');
     await page.click('#nav-humanities'); await page.waitForSelector('#sci-subjects .chip[data-subject="geography"]');
-    ok((await page.$$('#sci-subjects .chip')).length === 2 && await page.$eval('#sci-subjects .chip[data-subject="geography"]', (e) => /🌍/.test(e.textContent) && /Geography \(8035\)/.test(e.textContent)) && !!(await page.$('#sci-subjects .chip[data-subject="history"]')), 'Humanities screen: 🌍 Geography (8035) chip beside History');
+    ok((await page.$$('#sci-subjects .chip')).length === 3 && await page.$eval('#sci-subjects .chip[data-subject="geography"]', (e) => /🌍/.test(e.textContent) && /Geography \(8035\)/.test(e.textContent)) && !!(await page.$('#sci-subjects .chip[data-subject="history"]')), 'Humanities screen: 🌍 Geography (8035) chip beside History');
     await openGeo(page);
     await page.click('#sci-tab-papers'); await page.waitForSelector('#sci-papers tr[data-paper^="geo-"]');
     ok(await page.$('#sci-free') && await page.$eval('#sci-free', (e) => /Geography/.test(e.textContent)), 'free student: Free sample banner for Geography');
