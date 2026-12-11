@@ -1,0 +1,276 @@
+{
+"subject": "sociology",
+"board": "AQA",
+"spec_code": "8192",
+"created": 2026,
+"tiered": false,
+"group": "social",
+"layout": "parts",
+"unit_label": "Topic",
+"source_note": "All questions are original. Data Items are fictional and were created for this paper; research Items are illustrative summaries written for this paper (not quotations). Named sociologists, dates, perspectives and every data-reading answer have been checked automatically.",
+"units": {
+"FFN": "Families: functions of families and functionalist views",
+"FCP": "Families: Marxist and feminist views and criticisms of families",
+"FFD": "Families: family forms and family diversity",
+"FCR": "Families: conjugal role relationships and changing relationships",
+"FMD": "Families: marriage, divorce and cohabitation",
+"FRM": "Families: research methods in context",
+"ERO": "Education: roles and functions of education",
+"ESP": "Education: processes within schools (labelling, setting, subcultures)",
+"ECL": "Education: social class and educational achievement",
+"EGE": "Education: gender and ethnicity and educational achievement",
+"EPO": "Education: types of school, policy and marketisation",
+"ERM": "Education: research methods in context",
+"CSC": "Crime: crime, deviance and social construction",
+"CTH": "Crime: explanations of crime and deviance",
+"CSO": "Crime: social control",
+"CFA": "Crime: patterns of crime by gender, age, class and ethnicity",
+"CST": "Crime: measuring crime (official statistics, victim and self-report surveys)",
+"CRM": "Crime: research methods in context",
+"SFT": "Stratification: functionalist, Marxist and Weberian theories",
+"SCL": "Stratification: social class and life chances",
+"SWP": "Stratification: wealth, income and poverty",
+"SPA": "Stratification: power and authority",
+"SGE": "Stratification: gender, ethnicity and age inequalities",
+"SRM": "Stratification: research methods in context"
+},
+"extra": "every question has a hint, worked explanation and mark scheme; every point-marked question after the multiple choice has a full-mark answer, and every 12-mark question has AO1/AO2/AO3 levels of response (Levels 1–4), indicative content and a two-sided Grade 8–9 model essay with a justified conclusion.",
+"papers": [
+{
+"id": "soc-s01-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Untiered",
+"component": "The sociology of families and education",
+"title": "The sociology of families and education",
+"calculator": false,
+"files": {
+"QP": "social/sociology/pdfs/soc-s01-p1-QP.pdf",
+"MS": "social/sociology/pdfs/soc-s01-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 10,
+"total_marks": 100,
+"label": "Original Mock Set 1 · Paper 1 (2026)",
+"subject": "sociology",
+"time": "1 hour 45 minutes",
+"spag": 0,
+"units": [
+"FFN",
+"FCP",
+"FFD",
+"FCR",
+"FMD",
+"FRM",
+"ERO",
+"ESP",
+"ECL",
+"EGE",
+"EPO",
+"ERM"
+],
+"sections": [
+{
+"name": "Section A: Families",
+"marks": 50,
+"spag": 0
+},
+{
+"name": "Section B: Education",
+"marks": 50,
+"spag": 0
+}
+],
+"cases": [
+"Item A: marriage and divorce rates in Westmoor (fictional data)",
+"Item B: Young and Willmott (1973) – an illustrative summary",
+"Item C: grade 4+ by FSM eligibility and gender (fictional survey)",
+"Item D: Willis (1977) – an illustrative summary"
+]
+},
+{
+"id": "soc-s01-p2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "2",
+"tier": "Untiered",
+"component": "The sociology of crime and deviance and social stratification",
+"title": "The sociology of crime and deviance and social stratification",
+"calculator": false,
+"files": {
+"QP": "social/sociology/pdfs/soc-s01-p2-QP.pdf",
+"MS": "social/sociology/pdfs/soc-s01-p2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 10,
+"total_marks": 100,
+"label": "Original Mock Set 1 · Paper 2 (2026)",
+"subject": "sociology",
+"time": "1 hour 45 minutes",
+"spag": 0,
+"units": [
+"CSC",
+"CTH",
+"CSO",
+"CFA",
+"CST",
+"CRM",
+"SFT",
+"SCL",
+"SWP",
+"SPA",
+"SGE",
+"SRM"
+],
+"sections": [
+{
+"name": "Section A: Crime and deviance",
+"marks": 50,
+"spag": 0
+},
+{
+"name": "Section B: Social stratification",
+"marks": 50,
+"spag": 0
+}
+],
+"cases": [
+"Item A: recorded crime and a victim survey (fictional data)",
+"Item B: Carlen (1988) – an illustrative summary",
+"Item C: share of income by quintile (fictional survey)",
+"Item D: Townsend (1979) – an illustrative summary"
+]
+},
+{
+"id": "soc-s02-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Untiered",
+"component": "The sociology of families and education",
+"title": "The sociology of families and education",
+"calculator": false,
+"files": {
+"QP": "social/sociology/pdfs/soc-s02-p1-QP.pdf",
+"MS": "social/sociology/pdfs/soc-s02-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 10,
+"total_marks": 100,
+"label": "Original Mock Set 2 · Paper 1 (2026)",
+"subject": "sociology",
+"time": "1 hour 45 minutes",
+"spag": 0,
+"units": [
+"FFN",
+"FCP",
+"FFD",
+"FCR",
+"FMD",
+"FRM",
+"ERO",
+"ESP",
+"ECL",
+"EGE",
+"EPO",
+"ERM"
+],
+"sections": [
+{
+"name": "Section A: Families",
+"marks": 50,
+"spag": 0
+},
+{
+"name": "Section B: Education",
+"marks": 50,
+"spag": 0
+}
+],
+"cases": [
+"Item A: household types in Westmoor (fictional data)",
+"Item B: Oakley (1974) – an illustrative summary",
+"Item C: top-set placement by parental occupation (fictional survey)",
+"Item D: Ball (1981) – an illustrative summary"
+]
+},
+{
+"id": "soc-s02-p2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "2",
+"tier": "Untiered",
+"component": "The sociology of crime and deviance and social stratification",
+"title": "The sociology of crime and deviance and social stratification",
+"calculator": false,
+"files": {
+"QP": "social/sociology/pdfs/soc-s02-p2-QP.pdf",
+"MS": "social/sociology/pdfs/soc-s02-p2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 10,
+"total_marks": 100,
+"label": "Original Mock Set 2 · Paper 2 (2026)",
+"subject": "sociology",
+"time": "1 hour 45 minutes",
+"spag": 0,
+"units": [
+"CSC",
+"CTH",
+"CSO",
+"CFA",
+"CST",
+"CRM",
+"SFT",
+"SCL",
+"SWP",
+"SPA",
+"SGE",
+"SRM"
+],
+"sections": [
+{
+"name": "Section A: Crime and deviance",
+"marks": 50,
+"spag": 0
+},
+{
+"name": "Section B: Social stratification",
+"marks": 50,
+"spag": 0
+}
+],
+"cases": [
+"Item A: convictions by age group (fictional data)",
+"Item B: Becker (1963) – an illustrative summary",
+"Item C: child and pensioner poverty (fictional data)",
+"Item D: Devine (1992) – an illustrative summary"
+]
+}
+]
+}
