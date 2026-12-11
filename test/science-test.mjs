@@ -1,4 +1,4 @@
-// Science banks (Biology 8461) — API test: catalogue, free sample, lock, plan entitlement, tutor access, no leakage. No browser.
+// Science banks (Biology 8461, Chemistry 8462) — API test: catalogue, free sample, lock, plan entitlement, tutor access, no leakage. No browser.
 import { spawn } from 'node:child_process';
 import crypto from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -22,7 +22,9 @@ try {
   const cat = (await call('/api/catalog')).j;
   const bio = cat.subjects.find(s => s.id === 'biology'), chem = cat.subjects.find(s => s.id === 'chemistry');
   ok(bio && bio.available === true && bio.spec === '8461', 'catalogue: Biology (8461) is available');
-  ok(chem && chem.available === false, 'catalogue: Chemistry still “coming soon”');
+  ok(chem && chem.available === true && chem.spec === '8462', 'catalogue: Chemistry (8462) is available');
+  const phy = cat.subjects.find(s => s.id === 'physics');
+  ok(phy && phy.available === false, 'catalogue: Physics still “coming soon”');
   ok(cat.subjects.find(s => s.id === 'maths').available === true, 'catalogue: Maths untouched');
   const pw = crypto.randomBytes(9).toString('hex');
   const su = async (n) => (await call('/api/auth/signup', { body: { email: `${n}-${rnd}@demo.test`, password: pw, name: n } })).j.token;
@@ -33,7 +35,7 @@ try {
   ok(sq.length > 10 && sq.length < FULL.length, `free tier: Biology sample (Mock Set 1) (${sq.length} of ${FULL.length} questions)`);
   ok(sp.papers.filter(p => !p.locked).length === 4 && sp.papers.filter(p => p.locked).length === PAPERS.length - 4, 'free tier: Mock Set 1 open (4 papers), others locked');
   ok(sp.papers.every(p => p.total_marks === 100) && sp.papers.length === PAPERS.length, 'every paper is 100 marks');
-  ok((await call('/api/content/science/chemistry/original_papers.json', { token: T })).status === 404, 'Chemistry content not served yet (404)');
+  ok((await call('/api/content/science/physics/original_papers.json', { token: T })).status === 404, 'Physics content not served yet (404)');
   ok((await call('/api/content/science/..%2foriginal_questions.json', { token: T })).status === 404, 'path tricks refused');
   const me = (await call('/api/me', { token: T })).j;
   const locked = sp.papers.find(p => p.locked), free = sp.papers.find(p => !p.locked);
@@ -75,6 +77,28 @@ try {
   ok(ad.length === FULL.length, 'tutor/admin account sees the full Biology bank');
   const tx = JSON.stringify(sq);
   ok(!/\bAQA Education\b|© AQA/.test(tx), 'no AQA copyright text in served data');
+
+  // ---- Chemistry (8462): same rules, separate entitlement
+  const CF = JSON.parse(readFileSync('data/science/chemistry/original_questions.json', 'utf8'));
+  const CP = JSON.parse(readFileSync('data/science/chemistry/original_papers.json', 'utf8')).papers;
+  ok(CP.length === 8 && CP.every(p => p.total_marks === 100), 'Chemistry: 8 papers of 100 marks');
+  const cq = (await call('/api/content/science/chemistry/original_questions.json', { token: T })).j;
+  const cp = (await call('/api/content/science/chemistry/original_papers.json', { token: T })).j;
+  ok(cq.length > 10 && cq.length < CF.length && cp.papers.filter(p => !p.locked).length === 4, `free tier: Chemistry sample is Mock Set 1 (${cq.length} of ${CF.length} questions)`);
+  const clocked = cp.papers.find(p => p.locked);
+  const clk = await call('/api/file-url?path=' + encodeURIComponent(clocked.files.QP), { token: T });
+  ok(clk.status === 402 && clk.j.subject === 'chemistry', 'locked Chemistry paper → 402 LOCKED (subject chemistry)');
+  ok((await call('/api/content/science/chemistry/original_questions.json', { token: B })).j.length === CF.length, 'All-subjects plan has Chemistry');
+  ok((await call('/api/content/science/chemistry/original_questions.json', { token: M })).j.length === cq.length, 'Maths plan does NOT unlock Chemistry');
+  const CH = await su('chem');
+  ok((await pay(CH, ['chemistry'])).activated, 'Chemistry plan activated');
+  const chq = (await call('/api/content/science/chemistry/original_questions.json', { token: CH })).j;
+  ok(chq.length === CF.length && (await call('/api/content/science/chemistry/original_papers.json', { token: CH })).j.papers.every(p => !p.locked), `Chemistry plan: all ${chq.length} questions and papers open`);
+  ok((await call('/api/file-url?path=' + encodeURIComponent(clocked.files.MS), { token: CH })).status === 200, 'Chemistry plan opens a previously locked Chemistry paper');
+  ok((await call('/api/content/science/biology/original_questions.json', { token: CH })).j.length === sq.length, 'Chemistry plan does NOT unlock Biology');
+  ok((await call('/api/content/original_questions.json', { token: CH })).j.length < 1000, 'Chemistry plan does not unlock the Maths bank');
+  ok((await call('/api/content/science/chemistry/original_questions.json', { token: AT })).j.length === CF.length, 'tutor/admin sees the full Chemistry bank');
+  ok(!/\bAQA Education\b|© AQA/.test(JSON.stringify(cq)), 'no AQA copyright text in served Chemistry data');
 } catch (e) { fail++; console.log('FAIL exception', e.stack); }
 console.log(`\n${pass} passed, ${fail} failed`);
 srv.kill(); process.exit(fail ? 1 : 0);

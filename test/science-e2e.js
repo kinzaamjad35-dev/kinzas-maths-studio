@@ -33,7 +33,7 @@ async function ready(page) { await page.waitForFunction('window.__ready === true
     const cnt = await page.$eval('#sci-count', (e) => e.textContent); ok(/\d+ question/.test(cnt) && (await page.$$eval('.sci-q', (x) => x.length)) > 0, 'filters: Higher + 6-mark only → ' + cnt.trim());
     await page.screenshot({ path: path.join(SHOTS, 'sci-02-free-questions.png') });
     await page.click('#nav button[data-go="account"]'); await page.waitForSelector('#subjects'); await sleep(300);
-    ok(await page.$eval('.subj[data-subject="biology"]', (e) => !e.classList.contains('soon')) && (await page.$eval('.subj[data-subject="chemistry"]', (e) => e.classList.contains('soon'))), 'My plan: Biology selectable, Chemistry “coming soon”');
+    ok(await page.$eval('.subj[data-subject="biology"]', (e) => !e.classList.contains('soon')) && await page.$eval('.subj[data-subject="chemistry"]', (e) => !e.classList.contains('soon')) && (await page.$eval('.subj[data-subject="physics"]', (e) => e.classList.contains('soon'))), 'My plan: Biology and Chemistry selectable, Physics “coming soon”');
     await page.screenshot({ path: path.join(SHOTS, 'sci-03-my-plan-subjects.png') });
     // pay for Biology via API (admin confirms) then reload
     const tok = await page.evaluate(() => localStorage.getItem('kms.session'));
@@ -52,6 +52,16 @@ async function ready(page) { await page.waitForFunction('window.__ready === true
     await page.click('#nav button[data-go="originals"]'); await sleep(800);
     ok(await page.$('#free-banner'), 'Maths: still the free sample for a Biology-only plan');
     await page.screenshot({ path: path.join(SHOTS, 'sci-04-biology-plan-questions.png') });
+    // Chemistry: chip switches subject; still locked for a Biology-only plan
+    await page.click('#nav-science'); await page.waitForSelector('#sci-subjects');
+    ok((await page.$$('#sci-subjects .chip')).length === 2, 'subject selector shows Biology and Chemistry');
+    await page.click('#sci-subjects .chip[data-subject="chemistry"]'); await page.waitForSelector('#sci-free', { timeout: 10000 });
+    ok(await page.$('#sci-free'), 'Biology-only plan: Chemistry shows the Free sample banner');
+    await page.click('#sci-tab-papers'); await page.waitForSelector('#sci-papers');
+    ok((await page.$$eval('#sci-papers tr[data-paper]', (r) => r.length)) === 8, 'Chemistry papers table lists 8 papers');
+    await page.screenshot({ path: path.join(SHOTS, 'sci-04b-chemistry-free.png') });
+    await page.click('#sci-tab-questions'); await page.waitForSelector('.sci-q');
+    ok(await page.$eval('.sci-q img.qimg', (i) => new Promise((r) => (i.complete ? r(i.naturalWidth > 100) : (i.onload = () => r(i.naturalWidth > 100), i.onerror = () => r(false))))), 'Chemistry sample question image loads');
     const phone = await mk(390, 844); await signUp(phone, `sci-ph-${rnd}@preview.kms`);
     await phone.evaluate(() => go('science')); await phone.waitForSelector('#sci-papers'); await sleep(300);
     await phone.screenshot({ path: path.join(SHOTS, 'sci-05-phone.png') });

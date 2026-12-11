@@ -1,0 +1,276 @@
+{
+"subject": "chemistry",
+"board": "AQA",
+"spec_code": "8462",
+"created": 2026,
+"units": {
+"C1": "Atomic structure and the periodic table",
+"C2": "Bonding, structure, and the properties of matter",
+"C3": "Quantitative chemistry",
+"C4": "Chemical changes",
+"C5": "Energy changes",
+"C6": "The rate and extent of chemical change",
+"C7": "Organic chemistry",
+"C8": "Chemical analysis",
+"C9": "Chemistry of the atmosphere",
+"C10": "Using resources"
+},
+"papers": [
+{
+"id": "chem-s01-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": true,
+"files": {
+"QP": "science/chemistry/pdfs/chem-s01-1F-QP.pdf",
+"MS": "science/chemistry/pdfs/chem-s01-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 11,
+"total_marks": 100,
+"label": "Original Mock Set 1 · Paper 1F (2026)",
+"subject": "chemistry",
+"time": "1 hour 45 minutes",
+"units": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5"
+]
+},
+{
+"id": "chem-s01-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": true,
+"files": {
+"QP": "science/chemistry/pdfs/chem-s01-1H-QP.pdf",
+"MS": "science/chemistry/pdfs/chem-s01-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 12,
+"total_marks": 100,
+"label": "Original Mock Set 1 · Paper 1H (2026)",
+"subject": "chemistry",
+"time": "1 hour 45 minutes",
+"units": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5"
+]
+},
+{
+"id": "chem-s01-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "science/chemistry/pdfs/chem-s01-2F-QP.pdf",
+"MS": "science/chemistry/pdfs/chem-s01-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 9,
+"total_marks": 100,
+"label": "Original Mock Set 1 · Paper 2F (2026)",
+"subject": "chemistry",
+"time": "1 hour 45 minutes",
+"units": [
+"C6",
+"C7",
+"C8",
+"C9",
+"C10"
+]
+},
+{
+"id": "chem-s01-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "science/chemistry/pdfs/chem-s01-2H-QP.pdf",
+"MS": "science/chemistry/pdfs/chem-s01-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 9,
+"total_marks": 100,
+"label": "Original Mock Set 1 · Paper 2H (2026)",
+"subject": "chemistry",
+"time": "1 hour 45 minutes",
+"units": [
+"C6",
+"C7",
+"C8",
+"C9",
+"C10"
+]
+},
+{
+"id": "chem-s02-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": true,
+"files": {
+"QP": "science/chemistry/pdfs/chem-s02-1F-QP.pdf",
+"MS": "science/chemistry/pdfs/chem-s02-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 11,
+"total_marks": 100,
+"label": "Original Mock Set 2 · Paper 1F (2026)",
+"subject": "chemistry",
+"time": "1 hour 45 minutes",
+"units": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5"
+]
+},
+{
+"id": "chem-s02-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": true,
+"files": {
+"QP": "science/chemistry/pdfs/chem-s02-1H-QP.pdf",
+"MS": "science/chemistry/pdfs/chem-s02-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 12,
+"total_marks": 100,
+"label": "Original Mock Set 2 · Paper 1H (2026)",
+"subject": "chemistry",
+"time": "1 hour 45 minutes",
+"units": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5"
+]
+},
+{
+"id": "chem-s02-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "science/chemistry/pdfs/chem-s02-2F-QP.pdf",
+"MS": "science/chemistry/pdfs/chem-s02-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 8,
+"total_marks": 100,
+"label": "Original Mock Set 2 · Paper 2F (2026)",
+"subject": "chemistry",
+"time": "1 hour 45 minutes",
+"units": [
+"C6",
+"C7",
+"C8",
+"C9",
+"C10"
+]
+},
+{
+"id": "chem-s02-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "science/chemistry/pdfs/chem-s02-2H-QP.pdf",
+"MS": "science/chemistry/pdfs/chem-s02-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 10,
+"total_marks": 100,
+"label": "Original Mock Set 2 · Paper 2H (2026)",
+"subject": "chemistry",
+"time": "1 hour 45 minutes",
+"units": [
+"C6",
+"C7",
+"C8",
+"C9",
+"C10"
+]
+}
+]
+}
