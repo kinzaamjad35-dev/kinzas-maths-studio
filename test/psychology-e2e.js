@@ -32,7 +32,7 @@ const msText = (card) => card.$eval('.opanel:not(.hidden) table.mst', (t) => t.t
     ok(await page.$eval('#nav-social', (b) => /🧠/.test(b.textContent) && /Social Sciences/.test(b.textContent)).catch(() => false), 'nav: new 🧠 Social Sciences button');
     ok(await page.$('#nav-humanities') && await page.$('#nav-business'), 'nav: Humanities and Business screens still present');
     await page.click('#nav-social'); await page.waitForSelector(CHIP);
-    ok((await page.$$('#sci-subjects .chip')).length === 2 && await page.$eval(CHIP, (e) => /🧠/.test(e.textContent) && /Psychology \(8182\)/.test(e.textContent)), 'Social Sciences screen: 🧠 Psychology (8182) chip (alongside Sociology)');
+    ok((await page.$$('#sci-subjects .chip')).length === 3 && await page.$eval(CHIP, (e) => /🧠/.test(e.textContent) && /Psychology \(8182\)/.test(e.textContent)), 'Social Sciences screen: 🧠 Psychology (8182) chip (alongside Sociology and Citizenship Studies)');
     ok(await page.evaluate(() => /Psychology \(8182\)/.test(document.body.textContent) && /Grade 8–9 model answers/.test(document.body.textContent) && /research-methods calculations/.test(document.body.textContent)), 'blurb mentions Psychology (8182), research-methods calculations and Grade 8–9 model answers');
     await openPsy(page);
     await page.click('#sci-tab-papers'); await page.waitForSelector('#sci-papers tr[data-paper^="psy-"]');

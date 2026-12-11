@@ -1,0 +1,107 @@
+// Citizenship Studies (8100) bank — API test (🧠 Social Sciences, alongside Psychology and Sociology): catalogue, free sample, locks, plan entitlement, tutor access, paper structure as served. No browser.
+import { spawn } from 'node:child_process';
+import crypto from 'node:crypto';
+import { readFileSync } from 'node:fs';
+const port = 8900 + Math.floor(Math.random() * 300), BASE = 'http://127.0.0.1:' + port;
+const ADMIN = 'admin1@demo.test', ADMIN_PW = process.env.DEMO_ADMIN_PASSWORD || (process.env.DEMO_ADMIN_PASSWORD = crypto.randomBytes(12).toString('hex'));
+const env = { ...process.env }; delete env.GEMINI_API_KEY; delete env.XAI_API_KEY;
+const srv = spawn('node', ['dev/serve.mjs'], { env: { ...env, AI_PROVIDER: 'mock', PORT: String(port), ADMIN_EMAILS: ADMIN }, stdio: ['ignore', 'pipe', 'inherit'] });
+await new Promise(r => srv.stdout.on('data', d => /dev server/.test(d) && r()));
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) { pass++; console.log('PASS', m); } else { fail++; console.log('FAIL', m); } };
+async function call(path, { token, body } = {}) {
+  const h = {}; if (token) h.Authorization = 'Bearer ' + token; if (body) h['Content-Type'] = 'application/json';
+  const r = await fetch(BASE + path, { method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(body) : undefined, redirect: 'manual' });
+  let j = null; try { j = await r.json(); } catch {}
+  return { status: r.status, j };
+}
+const rnd = crypto.randomBytes(3).toString('hex');
+const S = 'citizenship';
+const CQ = `/api/content/social/${S}/original_questions.json`, CP = `/api/content/social/${S}/original_papers.json`;
+const PQ = '/api/content/social/psychology/original_questions.json', SQ = '/api/content/social/sociology/original_questions.json';
+try {
+  const FULL = JSON.parse(readFileSync(`data/social/${S}/original_questions.json`, 'utf8'));
+  const PAPERS = JSON.parse(readFileSync(`data/social/${S}/original_papers.json`, 'utf8')).papers;
+  const PSY = JSON.parse(readFileSync('data/social/psychology/original_questions.json', 'utf8'));
+  const SOC = JSON.parse(readFileSync('data/social/sociology/original_questions.json', 'utf8'));
+  const SECN = { 1: 'Section A: Active citizenship|Section B: Politics and participation', 2: 'Section A: Life in modern Britain|Section B: Rights and responsibilities' };
+  const TPL = { 1: '1+1+2+4+8,2+2+8+12,1+1+2+4,1+2+4+8,1+4+4,8', 2: '1+1+2+4,1+2+4+8,1+4+4,8,1+1+2+4,1+2+4+8,1+4+4,8' };
+  ok(PAPERS.length === 4 && PAPERS.reduce((a, p) => a + p.total_marks, 0) === 320 && PAPERS.every(p => p.total_marks === 80) && FULL.length === 28, 'Citizenship bank: 4 papers × 80 marks (320), 28 question groups');
+  ok(FULL.reduce((a, q) => a + q.parts.length, 0) === 90, 'Citizenship bank: 90 numbered questions (21 in each Paper 1, 24 in each Paper 2)');
+  const cat = (await call('/api/catalog')).j;
+  const ss = cat.subjects.find(s => s.id === S);
+  ok(ss && ss.available === true && ss.spec === '8100' && ss.name === 'Citizenship Studies', 'catalogue: Citizenship Studies (8100) is available');
+  ok(['psychology', 'sociology', 'religious-studies-a', 'history', 'geography', 'business', 'economics', 'english-lang', 'english-lit', 'biology', 'chemistry', 'physics', 'maths', 'computer-science'].every(s => cat.subjects.find(x => x.id === s).available === true), 'catalogue: Psychology, Sociology, RS, History, Geography, Business, Economics, Maths, English, sciences and CS still available');
+  const pw = crypto.randomBytes(9).toString('hex');
+  const su = async (n) => (await call('/api/auth/signup', { body: { email: `cit-${n}-${rnd}@demo.test`, password: pw, name: n } })).j.token;
+  const T = await su('free');
+  ok((await call(CP)).status === 401, 'Citizenship content needs sign-in');
+  const sq = (await call(CQ, { token: T })).j, sp = (await call(CP, { token: T })).j;
+  const set1 = FULL.filter(q => q.set === 1);
+  ok(sq.length === set1.length && set1.length === 14 && sq.every(q => q.set === 1), `free tier: Citizenship sample is Mock Set 1 (${sq.length} of ${FULL.length} question groups)`);
+  ok(sp.papers.filter(p => !p.locked).length === 2 && sp.papers.filter(p => p.locked).length === 2, 'free tier: Set 1 papers (2) open, Set 2 (2) locked');
+  ok(sp.tiered === false && sp.layout === 'parts' && sp.group === 'social' && sp.spec_code === '8100' && sp.unit_label === 'Topic', 'papers file: untiered Citizenship bank in the social group, browsed by topic');
+  ok(Object.keys(sp.units).length === 21, 'all 21 topic areas listed (active citizenship, politics, life in modern Britain, rights and responsibilities)');
+  ok(sp.papers.every(p => p.time === '1 hour 45 minutes' && p.spag === 0 && p.calculator === false), 'every paper: 1 hour 45 minutes, no SPaG, no calculator');
+  ok(sp.papers.every(p => p.sections.map(x => x.marks).join() === '40,40' && p.sections.map(x => x.name).join('|') === SECN[p.paper]), 'sections: two 40-mark sections named as in the specification');
+  const comp = Object.fromEntries(sp.papers.map(p => [p.paper, p.component]));
+  ok(comp[1] === 'Active citizenship and Politics and participation' && comp[2] === 'Life in modern Britain and Rights and responsibilities', 'Paper 1/2 titles match the specification');
+  ok(sp.papers.every(p => p.cases.length === 2 && p.cases.every(c => (p.paper === '1' ? /^Source [AB]: / : /^Source [CD]: /).test(c))), 'every paper has two Sources (A and B in Paper 1, C and D in Paper 2)');
+  const free1 = sp.papers.find(p => !p.locked && p.paper === '1'), locked = sp.papers.find(p => p.locked);
+  ok((await call('/api/file-url?path=' + encodeURIComponent(free1.files.QP), { token: T })).status === 200, 'free Citizenship question paper opens');
+  ok((await call('/api/file-url?path=' + encodeURIComponent(free1.files.MS), { token: T })).status === 200, 'free Citizenship mark scheme opens');
+  ok((await call('/api/file-url?path=' + encodeURIComponent(sq[0].images[0]), { token: T })).status === 200, 'free question image opens');
+  const lk = await call('/api/file-url?path=' + encodeURIComponent(locked.files.QP), { token: T });
+  ok(lk.status === 402 && lk.j.code === 'LOCKED' && lk.j.subject === S && /Citizenship/.test(lk.j.error), 'locked Citizenship paper → 402 LOCKED (subject citizenship)');
+  const lockedQ = FULL.find(q => q.paper === locked.id);
+  ok((await call('/api/file-url?path=' + encodeURIComponent(lockedQ.images[0]), { token: T })).status === 402, 'locked Citizenship question image refused');
+  ok((await call(`/api/content/humanities/${S}/original_papers.json`, { token: T })).status === 404, 'Citizenship bank is not served under another group');
+  ok((await call(`/api/file-url?path=social/${S}/pdfs/../../../codes.json`, { token: T })).status === 400, 'file path traversal refused');
+  const AT = (await call('/api/auth/login', { body: { email: ADMIN, password: ADMIN_PW } })).j.token;
+  const pay = async (tok, subjects, plan = 's1') => {
+    const p = await call('/api/payments', { token: tok, body: { plan, ai: false, subjects, method: 'bank', txn_id: 'TXN' + crypto.randomBytes(3).toString('hex') } });
+    const ov = (await call('/api/admin/overview', { token: AT })).j;
+    return (await call(`/api/admin/payments/${ov.payments.find(x => x.ref === p.j.ref).id}/confirm`, { token: AT, body: { mode: 'activate' } })).j;
+  };
+  const P = await su('cit');
+  ok((await pay(P, [S])).activated, 'Citizenship Studies plan activated');
+  const pq = (await call(CQ, { token: P })).j, pp = (await call(CP, { token: P })).j;
+  ok(pq.length === FULL.length && pp.papers.every(p => !p.locked), `Citizenship plan: all ${pq.length} question groups and 4 papers open`);
+  ok((await call('/api/file-url?path=' + encodeURIComponent(locked.files.MS), { token: P })).status === 200, 'Citizenship plan opens a previously locked mark scheme');
+  ok((await call(PQ, { token: P })).j.length === PSY.filter(q => q.set === 1).length, 'Citizenship plan does NOT unlock Psychology');
+  ok((await call(SQ, { token: P })).j.length === SOC.filter(q => q.set === 1).length, 'Citizenship plan does NOT unlock Sociology');
+  const Y = await su('soc');
+  await pay(Y, ['sociology']);
+  ok((await call(CQ, { token: Y })).j.length === set1.length && (await call(SQ, { token: Y })).j.length === SOC.length, 'Sociology plan does NOT unlock Citizenship');
+  const S5 = await su('five');
+  ok((await pay(S5, ['maths', 'english-lang', 'psychology', 'sociology', S], 's5')).activated, 'five-subject plan with Psychology, Sociology and Citizenship activated');
+  ok((await call(CQ, { token: S5 })).j.length === FULL.length && (await call(SQ, { token: S5 })).j.length === SOC.length && (await call(PQ, { token: S5 })).j.length === PSY.length, 'five-subject plan opens Citizenship, Sociology and Psychology');
+  const ALL = await su('all');
+  ok((await pay(ALL, [], 'all')).activated && (await call(CQ, { token: ALL })).j.length === FULL.length, 'All-subjects plan has Citizenship Studies');
+  ok((await call(CQ, { token: AT })).j.length === FULL.length, 'tutor/admin sees the full Citizenship bank');
+  for (const p of pp.papers) {
+    const qs = pq.filter(q => q.paper === p.id), parts = qs.flatMap(q => q.parts), n = p.paper === '1' ? 21 : 24;
+    ok(qs.reduce((a, q) => a + q.marks, 0) === 80 && ['A', 'B'].every(s => qs.filter(q => q.section === s).reduce((a, q) => a + q.marks, 0) === 40), `${p.id}: two 40-mark sections, exactly 80 marks`);
+    ok(parts.map(x => x.label).join() === Array.from({ length: n }, (_, i) => String(i + 1).padStart(2, '0')).join(), `${p.id}: questions numbered 01–${n}`);
+    ok(qs.map(q => q.template).join() === TPL[p.paper] && qs.every(q => q.template === q.parts.map(x => x.marks).join('+')), `${p.id}: section pattern (${TPL[p.paper]})`);
+    ok(qs.every(q => q.qlabel === q.parts[0].label && q.qnums.join() === q.parts.map(x => x.label).join()), `${p.id}: question groups labelled by their first question`);
+    ok(parts.filter(x => x.qtype === 'mcq').every(x => x.options.length === 4 && 'ABCD'.includes(x.answer)) && parts.filter(x => x.qtype === 'mcq').length === (p.paper === '1' ? 5 : 6), `${p.id}: 1-mark multiple-choice questions with four options`);
+    ok(qs.every(q => q.units.every(u => p.units.includes(u))), `${p.id}: every question is on this paper's content`);
+    ok(parts.every(x => x.spag === 0), `${p.id}: no SPaG marks`);
+    ok(parts.filter(x => !x.levels && x.qtype !== 'mcq').every(x => x.model_answer && x.model_answer.length >= 1 && x.markscheme.reduce((a, m) => a + Number(m.mark), 0) === x.marks), `${p.id}: every point-marked question has a mark scheme adding to its marks and a full-mark answer`);
+    if (p.paper === '1') ok(parts.filter(x => /^own/.test(x.qtype)).length === 4 && parts.some(x => x.qtype === 'owneval' && x.marks === 12), `${p.id}: own-investigation questions including a 12-mark own-action evaluation`);
+  }
+  const ev = pq.flatMap(q => q.parts.filter(x => x.levels));
+  ok(ev.length === 18 && ev.filter(x => x.marks === 12).length === 2 && ev.filter(x => x.marks === 8).length === 16, `18 levelled questions: 16 eight-mark and 2 twelve-mark (${ev.length})`);
+  ok(ev.every(x => x.levels.map(l => l.min + '-' + l.max).sort((a, b) => parseInt(a) - parseInt(b)).join() === (x.marks === 8 ? '1-2,3-4,5-6,7-8' : '1-3,4-6,7-9,10-12')), 'levels: 1–2 / 3–4 / 5–6 / 7–8 (8 marks) and 1–3 / 4–6 / 7–9 / 10–12 (12 marks)');
+  ok(ev.every(x => x.aos && x.aos.AO1 === 2 && x.aos.AO2 === (x.marks === 8 ? 2 : 4) && x.aos.AO3 === (x.marks === 8 ? 4 : 6) && x.indicative.length >= 3 && x.stretch && x.grade >= 8), 'every levelled question: AO1/AO2/AO3 split, indicative content, Grade 8–9 stretch');
+  ok(ev.every(x => x.model_answer.length >= 4 && /^In conclusion/.test(x.model_answer[x.model_answer.length - 1]) && /However|On the other hand/.test(x.model_answer.join(' '))), 'every levelled question: two-sided Grade 8–9 model answer ending with a justified conclusion');
+  ok(pq.every(q => q.hint && q.mistakes.length >= 2 && q.solution.length === q.parts.length && q.images.length >= 1), 'every question group: hint, mistakes, worked explanation per question, images');
+  const txt = JSON.stringify(pq);
+  ok((txt.match(/for this paper/g) || []).length >= 8 && (txt.match(/fictional/g) || []).length >= 8, 'Sources: every Source labelled as fictional or drawn for this paper');
+  ok(['Magna Carta', '1215', 'Police and Criminal Evidence Act 1984', 'Rights of the Child (1989)', 'Human Rights Act 1998', 'Equality Act 2010', '650', 'Senedd has 96 members', 'currently 18', 'King Charles III', 'First Past the Post', 'Single Transferable Vote', 'Additional Member System', 'Closed Party List', 'IPSO', 'Ofcom', 'NATO', 'Council of Europe', 'Royal Assent', 'Crown Court', 'Supreme Court'].every(s => txt.includes(s)), 'key laws, dates, bodies and voting systems covered');
+  ok(pq.filter(q => q.case).every(q => (q.text.match(/\[figure\]/g) || []).length === 1 && q.images.length >= 1), 'every Source has an original figure (shown in the question image)');
+  ok(!/\bAQA Education\b|© AQA|8100\/[12]|AIza|sk-[A-Za-z0-9]{20}|\$/.test(JSON.stringify([pq, pp]).replace(/data:image[^"]*/g, '')), 'no AQA copyright text, paper codes, dollar signs or keys in served Citizenship data');
+} catch (e) { fail++; console.log('FAIL exception', e.stack); }
+console.log(`\n${pass} passed, ${fail} failed`);
+srv.kill(); process.exit(fail ? 1 : 0);

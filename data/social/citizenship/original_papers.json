@@ -1,0 +1,259 @@
+{
+"subject": "citizenship",
+"board": "AQA",
+"spec_code": "8100",
+"created": 2026,
+"tiered": false,
+"group": "social",
+"layout": "parts",
+"unit_label": "Topic",
+"source_note": "All questions are original. Every source (campaigns, councils, surveys, elections and charts) is fictional or illustrative and was created for this paper. Laws, dates, civic facts and every data-reading answer have been checked automatically.",
+"units": {
+"AOA": "Active citizenship: the citizenship actions of others",
+"AIN": "Active citizenship: own investigation – planning and research",
+"AEV": "Active citizenship: own investigation – taking action and evaluating",
+"PPW": "Politics: where power lies – Parliament, government, the monarch and the constitution",
+"PLD": "Politics: local and devolved government",
+"PEL": "Politics: elections, voting systems and the right to vote",
+"PPA": "Politics: political parties, pressure groups and the media",
+"POG": "Politics: how others govern themselves",
+"PCH": "Politics: how citizens can bring about political change",
+"LBV": "Life in modern Britain: British values and democracy",
+"LID": "Life in modern Britain: identity, diversity and migration",
+"LME": "Life in modern Britain: the media and the free press",
+"LIO": "Life in modern Britain: the UK's role in international organisations",
+"LCH": "Life in modern Britain: making your voice heard – NGOs, campaigns and aid",
+"RLW": "Rights: why we need laws, the rule of law, criminal and civil law",
+"RCT": "Rights: courts, judges, magistrates and juries",
+"RPO": "Rights: police powers and citizens' rights",
+"RJS": "Rights: youth justice, sentencing and the aims of punishment",
+"RDV": "Rights: how the law has developed over time",
+"RHR": "Rights: human rights and equality law",
+"RCH": "Rights: how citizens can change the law"
+},
+"extra": "every question has a hint, worked explanation and mark scheme; every point-marked question after the multiple choice has a full-mark answer, and every 8- and 12-mark question has AO1/AO2/AO3 levels of response (Levels 1–4), indicative content and a two-sided Grade 8–9 model answer with a justified conclusion.",
+"papers": [
+{
+"id": "cit-s01-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Untiered",
+"component": "Active citizenship and Politics and participation",
+"title": "Active citizenship and Politics and participation",
+"calculator": false,
+"files": {
+"QP": "social/citizenship/pdfs/cit-s01-p1-QP.pdf",
+"MS": "social/citizenship/pdfs/cit-s01-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 6,
+"total_marks": 80,
+"label": "Original Mock Set 1 · Paper 1 (2026)",
+"subject": "citizenship",
+"time": "1 hour 45 minutes",
+"spag": 0,
+"units": [
+"AOA",
+"AIN",
+"AEV",
+"PPW",
+"PLD",
+"PEL",
+"PPA",
+"POG",
+"PCH"
+],
+"sections": [
+{
+"name": "Section A: Active citizenship",
+"marks": 40,
+"spag": 0
+},
+{
+"name": "Section B: Politics and participation",
+"marks": 40,
+"spag": 0
+}
+],
+"cases": [
+"Source A: the Keep Ashford Lane Library Open campaign (fictional)",
+"Source B: First Past the Post election results (fictional)"
+]
+},
+{
+"id": "cit-s01-p2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "2",
+"tier": "Untiered",
+"component": "Life in modern Britain and Rights and responsibilities",
+"title": "Life in modern Britain and Rights and responsibilities",
+"calculator": false,
+"files": {
+"QP": "social/citizenship/pdfs/cit-s01-p2-QP.pdf",
+"MS": "social/citizenship/pdfs/cit-s01-p2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 8,
+"total_marks": 80,
+"label": "Original Mock Set 1 · Paper 2 (2026)",
+"subject": "citizenship",
+"time": "1 hour 45 minutes",
+"spag": 0,
+"units": [
+"LBV",
+"LID",
+"LME",
+"LIO",
+"LCH",
+"RLW",
+"RCT",
+"RPO",
+"RJS",
+"RDV",
+"RHR",
+"RCH"
+],
+"sections": [
+{
+"name": "Section A: Life in modern Britain",
+"marks": 40,
+"spag": 0
+},
+{
+"name": "Section B: Rights and responsibilities",
+"marks": 40,
+"spag": 0
+}
+],
+"cases": [
+"Source C: trust in news among young people (fictional survey)",
+"Source D: the court hierarchy in England and Wales (simplified diagram)"
+]
+},
+{
+"id": "cit-s02-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Untiered",
+"component": "Active citizenship and Politics and participation",
+"title": "Active citizenship and Politics and participation",
+"calculator": false,
+"files": {
+"QP": "social/citizenship/pdfs/cit-s02-p1-QP.pdf",
+"MS": "social/citizenship/pdfs/cit-s02-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 6,
+"total_marks": 80,
+"label": "Original Mock Set 2 · Paper 1 (2026)",
+"subject": "citizenship",
+"time": "1 hour 45 minutes",
+"spag": 0,
+"units": [
+"AOA",
+"AIN",
+"AEV",
+"PPW",
+"PLD",
+"PEL",
+"PPA",
+"POG",
+"PCH"
+],
+"sections": [
+{
+"name": "Section A: Active citizenship",
+"marks": 40,
+"spag": 0
+},
+{
+"name": "Section B: Politics and participation",
+"marks": 40,
+"spag": 0
+}
+],
+"cases": [
+"Source A: the Safe Streets to School campaign (fictional)",
+"Source B: how a Bill becomes an Act (simplified diagram)"
+]
+},
+{
+"id": "cit-s02-p2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "2",
+"tier": "Untiered",
+"component": "Life in modern Britain and Rights and responsibilities",
+"title": "Life in modern Britain and Rights and responsibilities",
+"calculator": false,
+"files": {
+"QP": "social/citizenship/pdfs/cit-s02-p2-QP.pdf",
+"MS": "social/citizenship/pdfs/cit-s02-p2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 8,
+"total_marks": 80,
+"label": "Original Mock Set 2 · Paper 2 (2026)",
+"subject": "citizenship",
+"time": "1 hour 45 minutes",
+"spag": 0,
+"units": [
+"LBV",
+"LID",
+"LME",
+"LIO",
+"LCH",
+"RLW",
+"RCT",
+"RPO",
+"RJS",
+"RDV",
+"RHR",
+"RCH"
+],
+"sections": [
+{
+"name": "Section A: Life in modern Britain",
+"marks": 40,
+"spag": 0
+},
+{
+"name": "Section B: Rights and responsibilities",
+"marks": 40,
+"spag": 0
+}
+],
+"cases": [
+"Source C: international organisations (simplified comparison chart)",
+"Source D: first-time entrants to youth justice (fictional data)"
+]
+}
+]
+}

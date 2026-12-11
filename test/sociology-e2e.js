@@ -31,7 +31,7 @@ const msText = (card) => card.$eval('.opanel:not(.hidden) table.mst', (t) => t.t
     await signUp(page, `soc-free-${rnd}@preview.kms`);
     ok(await page.$eval('#nav-social', (b) => /🧠/.test(b.textContent) && /Social Sciences/.test(b.textContent)).catch(() => false), 'nav: 🧠 Social Sciences button');
     await page.click('#nav-social'); await page.waitForSelector(CHIP);
-    ok((await page.$$('#sci-subjects .chip')).length === 2 && await page.$eval(CHIP, (e) => /👥/.test(e.textContent) && /Sociology \(8192\)/.test(e.textContent)) && await page.$eval('#sci-subjects .chip[data-subject="psychology"]', (e) => /Psychology \(8182\)/.test(e.textContent)), 'Social Sciences screen: 🧠 Psychology (8182) and 👥 Sociology (8192) chips');
+    ok((await page.$$('#sci-subjects .chip')).length === 3 && await page.$eval(CHIP, (e) => /👥/.test(e.textContent) && /Sociology \(8192\)/.test(e.textContent)) && await page.$eval('#sci-subjects .chip[data-subject="psychology"]', (e) => /Psychology \(8182\)/.test(e.textContent)), 'Social Sciences screen: 🧠 Psychology (8182) and 👥 Sociology (8192) chips');
     ok(await page.evaluate(() => /Sociology \(8192\)/.test(document.body.textContent) && /two-sided Grade 8–9 model essays/.test(document.body.textContent) && /crime and deviance and social stratification/.test(document.body.textContent)), 'blurb mentions Sociology (8192), both papers and two-sided Grade 8–9 model essays');
     await openSoc(page);
     await page.click('#sci-tab-papers'); await page.waitForSelector('#sci-papers tr[data-paper^="soc-"]');
