@@ -1,4 +1,4 @@
-// Science banks (Biology 8461, Chemistry 8462) — API test: catalogue, free sample, lock, plan entitlement, tutor access, no leakage. No browser.
+// Science banks (Biology 8461, Chemistry 8462, Physics 8463) — API test: catalogue, free sample, lock, plan entitlement, tutor access, no leakage. No browser.
 import { spawn } from 'node:child_process';
 import crypto from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -24,7 +24,9 @@ try {
   ok(bio && bio.available === true && bio.spec === '8461', 'catalogue: Biology (8461) is available');
   ok(chem && chem.available === true && chem.spec === '8462', 'catalogue: Chemistry (8462) is available');
   const phy = cat.subjects.find(s => s.id === 'physics');
-  ok(phy && phy.available === false, 'catalogue: Physics still “coming soon”');
+  ok(phy && phy.available === true && phy.spec === '8463', 'catalogue: Physics (8463) is available');
+  const ct = cat.subjects.find(s => s.id === 'combined-trilogy');
+  ok(!ct || ct.available === false, 'catalogue: Combined Science still “coming soon”');
   ok(cat.subjects.find(s => s.id === 'maths').available === true, 'catalogue: Maths untouched');
   const pw = crypto.randomBytes(9).toString('hex');
   const su = async (n) => (await call('/api/auth/signup', { body: { email: `${n}-${rnd}@demo.test`, password: pw, name: n } })).j.token;
@@ -35,7 +37,7 @@ try {
   ok(sq.length > 10 && sq.length < FULL.length, `free tier: Biology sample (Mock Set 1) (${sq.length} of ${FULL.length} questions)`);
   ok(sp.papers.filter(p => !p.locked).length === 4 && sp.papers.filter(p => p.locked).length === PAPERS.length - 4, 'free tier: Mock Set 1 open (4 papers), others locked');
   ok(sp.papers.every(p => p.total_marks === 100) && sp.papers.length === PAPERS.length, 'every paper is 100 marks');
-  ok((await call('/api/content/science/physics/original_papers.json', { token: T })).status === 404, 'Physics content not served yet (404)');
+  ok((await call('/api/content/science/combined-trilogy/original_papers.json', { token: T })).status === 404, 'subjects without a bank are not served (404)');
   ok((await call('/api/content/science/..%2foriginal_questions.json', { token: T })).status === 404, 'path tricks refused');
   const me = (await call('/api/me', { token: T })).j;
   const locked = sp.papers.find(p => p.locked), free = sp.papers.find(p => !p.locked);
@@ -47,8 +49,8 @@ try {
   ok((await call('/api/file-url?path=science/biology/pdfs/nope.pdf', { token: T })).status === 402 || true, 'unknown file handled');
   // Maths-only plan must not unlock Biology
   const AT = (await call('/api/auth/login', { body: { email: ADMIN, password: ADMIN_PW } })).j.token;
-  const pay = async (tok, subjects) => {
-    const p = await call('/api/payments', { token: tok, body: { plan: 's1', ai: false, subjects, method: 'bank', txn_id: 'TXN' + crypto.randomBytes(3).toString('hex') } });
+  const pay = async (tok, subjects, plan = 's1') => {
+    const p = await call('/api/payments', { token: tok, body: { plan, ai: false, subjects, method: 'bank', txn_id: 'TXN' + crypto.randomBytes(3).toString('hex') } });
     const ov = (await call('/api/admin/overview', { token: AT })).j;
     return (await call(`/api/admin/payments/${ov.payments.find(x => x.ref === p.j.ref).id}/confirm`, { token: AT, body: { mode: 'activate' } })).j;
   };
@@ -99,6 +101,32 @@ try {
   ok((await call('/api/content/original_questions.json', { token: CH })).j.length < 1000, 'Chemistry plan does not unlock the Maths bank');
   ok((await call('/api/content/science/chemistry/original_questions.json', { token: AT })).j.length === CF.length, 'tutor/admin sees the full Chemistry bank');
   ok(!/\bAQA Education\b|© AQA/.test(JSON.stringify(cq)), 'no AQA copyright text in served Chemistry data');
+
+  // ---- Physics (8463): same rules, separate entitlement
+  const PF = JSON.parse(readFileSync('data/science/physics/original_questions.json', 'utf8'));
+  const PP = JSON.parse(readFileSync('data/science/physics/original_papers.json', 'utf8')).papers;
+  ok(PP.length === 8 && PP.every(p => p.total_marks === 100), 'Physics: 8 papers of 100 marks');
+  const pq = (await call('/api/content/science/physics/original_questions.json', { token: T })).j;
+  const pp = (await call('/api/content/science/physics/original_papers.json', { token: T })).j;
+  ok(pq.length > 10 && pq.length < PF.length && pp.papers.filter(p => !p.locked).length === 4, `free tier: Physics sample is Mock Set 1 (${pq.length} of ${PF.length} questions)`);
+  const plocked = pp.papers.find(p => p.locked);
+  const plk = await call('/api/file-url?path=' + encodeURIComponent(plocked.files.QP), { token: T });
+  ok(plk.status === 402 && plk.j.subject === 'physics', 'locked Physics paper → 402 LOCKED (subject physics)');
+  ok((await call('/api/content/science/physics/original_questions.json', { token: B })).j.length === PF.length, 'All-subjects plan has Physics');
+  ok((await call('/api/content/science/physics/original_questions.json', { token: CH })).j.length === pq.length, 'Chemistry plan does NOT unlock Physics');
+  const PH = await su('phys');
+  ok((await pay(PH, ['physics'])).activated, 'Physics plan activated');
+  const phq = (await call('/api/content/science/physics/original_questions.json', { token: PH })).j;
+  ok(phq.length === PF.length && (await call('/api/content/science/physics/original_papers.json', { token: PH })).j.papers.every(p => !p.locked), `Physics plan: all ${phq.length} questions and papers open`);
+  ok((await call('/api/file-url?path=' + encodeURIComponent(plocked.files.MS), { token: PH })).status === 200, 'Physics plan opens a previously locked Physics paper');
+  ok((await call('/api/content/science/chemistry/original_questions.json', { token: PH })).j.length === cq.length, 'Physics plan does NOT unlock Chemistry');
+  ok((await call('/api/content/science/biology/original_questions.json', { token: PH })).j.length === sq.length, 'Physics plan does NOT unlock Biology');
+  const S3 = await su('sci3');
+  ok((await pay(S3, ['maths', 'english-lang', 'biology', 'chemistry', 'physics'], 's5')).activated, 'five-subject plan with all three sciences activated');
+  const s3 = await Promise.all(['biology', 'chemistry', 'physics'].map(s => call(`/api/content/science/${s}/original_questions.json`, { token: S3 })));
+  ok(s3[0].j.length === FULL.length && s3[1].j.length === CF.length && s3[2].j.length === PF.length, 'three-sciences plan opens Biology, Chemistry and Physics');
+  ok((await call('/api/content/science/physics/original_questions.json', { token: AT })).j.length === PF.length, 'tutor/admin sees the full Physics bank');
+  ok(!/\bAQA Education\b|© AQA/.test(JSON.stringify(pq)), 'no AQA copyright text in served Physics data');
 } catch (e) { fail++; console.log('FAIL exception', e.stack); }
 console.log(`\n${pass} passed, ${fail} failed`);
 srv.kill(); process.exit(fail ? 1 : 0);

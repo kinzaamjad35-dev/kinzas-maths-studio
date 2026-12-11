@@ -1,0 +1,266 @@
+{
+"subject": "physics",
+"board": "AQA",
+"spec_code": "8463",
+"created": 2026,
+"units": {
+"P1": "Energy",
+"P2": "Electricity",
+"P3": "Particle model of matter",
+"P4": "Atomic structure",
+"P5": "Forces",
+"P6": "Waves",
+"P7": "Magnetism and electromagnetism",
+"P8": "Space physics"
+},
+"papers": [
+{
+"id": "phy-s01-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": true,
+"files": {
+"QP": "science/physics/pdfs/phy-s01-1F-QP.pdf",
+"MS": "science/physics/pdfs/phy-s01-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 12,
+"total_marks": 100,
+"label": "Original Mock Set 1 · Paper 1F (2026)",
+"subject": "physics",
+"time": "1 hour 45 minutes",
+"units": [
+"P1",
+"P2",
+"P3",
+"P4"
+]
+},
+{
+"id": "phy-s01-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": true,
+"files": {
+"QP": "science/physics/pdfs/phy-s01-1H-QP.pdf",
+"MS": "science/physics/pdfs/phy-s01-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 12,
+"total_marks": 100,
+"label": "Original Mock Set 1 · Paper 1H (2026)",
+"subject": "physics",
+"time": "1 hour 45 minutes",
+"units": [
+"P1",
+"P2",
+"P3",
+"P4"
+]
+},
+{
+"id": "phy-s01-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "science/physics/pdfs/phy-s01-2F-QP.pdf",
+"MS": "science/physics/pdfs/phy-s01-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 10,
+"total_marks": 100,
+"label": "Original Mock Set 1 · Paper 2F (2026)",
+"subject": "physics",
+"time": "1 hour 45 minutes",
+"units": [
+"P5",
+"P6",
+"P7",
+"P8"
+]
+},
+{
+"id": "phy-s01-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "science/physics/pdfs/phy-s01-2H-QP.pdf",
+"MS": "science/physics/pdfs/phy-s01-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 12,
+"total_marks": 100,
+"label": "Original Mock Set 1 · Paper 2H (2026)",
+"subject": "physics",
+"time": "1 hour 45 minutes",
+"units": [
+"P5",
+"P6",
+"P7",
+"P8"
+]
+},
+{
+"id": "phy-s02-1F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Foundation",
+"component": "Original 1F",
+"calculator": true,
+"files": {
+"QP": "science/physics/pdfs/phy-s02-1F-QP.pdf",
+"MS": "science/physics/pdfs/phy-s02-1F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 11,
+"total_marks": 100,
+"label": "Original Mock Set 2 · Paper 1F (2026)",
+"subject": "physics",
+"time": "1 hour 45 minutes",
+"units": [
+"P1",
+"P2",
+"P3",
+"P4"
+]
+},
+{
+"id": "phy-s02-1H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Higher",
+"component": "Original 1H",
+"calculator": true,
+"files": {
+"QP": "science/physics/pdfs/phy-s02-1H-QP.pdf",
+"MS": "science/physics/pdfs/phy-s02-1H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 12,
+"total_marks": 100,
+"label": "Original Mock Set 2 · Paper 1H (2026)",
+"subject": "physics",
+"time": "1 hour 45 minutes",
+"units": [
+"P1",
+"P2",
+"P3",
+"P4"
+]
+},
+{
+"id": "phy-s02-2F",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "2",
+"tier": "Foundation",
+"component": "Original 2F",
+"calculator": true,
+"files": {
+"QP": "science/physics/pdfs/phy-s02-2F-QP.pdf",
+"MS": "science/physics/pdfs/phy-s02-2F-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 10,
+"total_marks": 100,
+"label": "Original Mock Set 2 · Paper 2F (2026)",
+"subject": "physics",
+"time": "1 hour 45 minutes",
+"units": [
+"P5",
+"P6",
+"P7",
+"P8"
+]
+},
+{
+"id": "phy-s02-2H",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "2",
+"tier": "Higher",
+"component": "Original 2H",
+"calculator": true,
+"files": {
+"QP": "science/physics/pdfs/phy-s02-2H-QP.pdf",
+"MS": "science/physics/pdfs/phy-s02-2H-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 11,
+"total_marks": 100,
+"label": "Original Mock Set 2 · Paper 2H (2026)",
+"subject": "physics",
+"time": "1 hour 45 minutes",
+"units": [
+"P5",
+"P6",
+"P7",
+"P8"
+]
+}
+]
+}
