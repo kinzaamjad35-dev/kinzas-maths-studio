@@ -1,0 +1,319 @@
+{
+"subject": "combined-synergy",
+"board": "AQA",
+"spec_code": "8465",
+"created": 2026,
+"group": "science",
+"tiered": true,
+"units": {
+"4.1": "Building blocks",
+"4.2": "Transport over larger distances",
+"4.3": "Interactions with the environment",
+"4.4": "Explaining change",
+"4.5": "Building blocks for understanding",
+"4.6": "Interactions over small and large distances",
+"4.7": "Movement and interactions",
+"4.8": "Guiding Spaceship Earth towards a sustainable future"
+},
+"ext_label": "Extended-response (4- and 6-mark) questions only",
+"free_note": "You're seeing the free sample: Paper 1F (Life and environmental sciences) and Paper 3F (Physical sciences) from Original Mock Set 1 (the other six papers are locked).",
+"extra": "8 papers (Papers 1 and 2: Life and environmental sciences; Papers 3 and 4: Physical sciences; Foundation and Higher, 100 marks and 1 hour 45 minutes each). Papers 2 and 4 focus on practical work, data and evaluation. Every question has a hint, worked explanation, mark scheme and common mistakes — every calculation, graph, circuit and diagram has been checked by recalculating it, and nothing goes beyond the Synergy specification.",
+"papers": [
+{
+"id": "csyn-s01-l1f",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"mock_set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"paper_name": "Paper 1: Life and environmental sciences",
+"code": "L1",
+"science": "Life and environmental sciences",
+"tier": "Foundation",
+"component": "Original Paper 1: Life and environmental sciencesF",
+"title": "Paper 1: Life and environmental sciences",
+"calculator": true,
+"files": {
+"QP": "science/combined-synergy/pdfs/csyn-s01-l1f-QP.pdf",
+"MS": "science/combined-synergy/pdfs/csyn-s01-l1f-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 7,
+"total_marks": 100,
+"label": "Original Mock Set 1 · Paper 1: Life and environmental sciencesF (2026)",
+"subject": "combined-synergy",
+"time": "1 hour 45 minutes",
+"units": [
+"4.1",
+"4.2",
+"4.3",
+"4.4"
+],
+"free_sample": true
+},
+{
+"id": "csyn-s01-l1h",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"mock_set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"paper_name": "Paper 1: Life and environmental sciences",
+"code": "L1",
+"science": "Life and environmental sciences",
+"tier": "Higher",
+"component": "Original Paper 1: Life and environmental sciencesH",
+"title": "Paper 1: Life and environmental sciences",
+"calculator": true,
+"files": {
+"QP": "science/combined-synergy/pdfs/csyn-s01-l1h-QP.pdf",
+"MS": "science/combined-synergy/pdfs/csyn-s01-l1h-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 7,
+"total_marks": 100,
+"label": "Original Mock Set 1 · Paper 1: Life and environmental sciencesH (2026)",
+"subject": "combined-synergy",
+"time": "1 hour 45 minutes",
+"units": [
+"4.1",
+"4.2",
+"4.3",
+"4.4"
+],
+"free_sample": false
+},
+{
+"id": "csyn-s01-l2f",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"mock_set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "2",
+"paper_name": "Paper 2: Life and environmental sciences",
+"code": "L2",
+"science": "Life and environmental sciences",
+"tier": "Foundation",
+"component": "Original Paper 2: Life and environmental sciencesF",
+"title": "Paper 2: Life and environmental sciences",
+"calculator": true,
+"files": {
+"QP": "science/combined-synergy/pdfs/csyn-s01-l2f-QP.pdf",
+"MS": "science/combined-synergy/pdfs/csyn-s01-l2f-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 7,
+"total_marks": 100,
+"label": "Original Mock Set 1 · Paper 2: Life and environmental sciencesF (2026)",
+"subject": "combined-synergy",
+"time": "1 hour 45 minutes",
+"units": [
+"4.1",
+"4.2",
+"4.3",
+"4.4"
+],
+"free_sample": false
+},
+{
+"id": "csyn-s01-l2h",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"mock_set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "2",
+"paper_name": "Paper 2: Life and environmental sciences",
+"code": "L2",
+"science": "Life and environmental sciences",
+"tier": "Higher",
+"component": "Original Paper 2: Life and environmental sciencesH",
+"title": "Paper 2: Life and environmental sciences",
+"calculator": true,
+"files": {
+"QP": "science/combined-synergy/pdfs/csyn-s01-l2h-QP.pdf",
+"MS": "science/combined-synergy/pdfs/csyn-s01-l2h-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 7,
+"total_marks": 100,
+"label": "Original Mock Set 1 · Paper 2: Life and environmental sciencesH (2026)",
+"subject": "combined-synergy",
+"time": "1 hour 45 minutes",
+"units": [
+"4.1",
+"4.2",
+"4.3",
+"4.4"
+],
+"free_sample": false
+},
+{
+"id": "csyn-s01-p3f",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"mock_set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "3",
+"paper_name": "Paper 3: Physical sciences",
+"code": "P3",
+"science": "Physical sciences",
+"tier": "Foundation",
+"component": "Original Paper 3: Physical sciencesF",
+"title": "Paper 3: Physical sciences",
+"calculator": true,
+"files": {
+"QP": "science/combined-synergy/pdfs/csyn-s01-p3f-QP.pdf",
+"MS": "science/combined-synergy/pdfs/csyn-s01-p3f-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 7,
+"total_marks": 100,
+"label": "Original Mock Set 1 · Paper 3: Physical sciencesF (2026)",
+"subject": "combined-synergy",
+"time": "1 hour 45 minutes",
+"units": [
+"4.5",
+"4.6",
+"4.7",
+"4.8"
+],
+"free_sample": true
+},
+{
+"id": "csyn-s01-p3h",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"mock_set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "3",
+"paper_name": "Paper 3: Physical sciences",
+"code": "P3",
+"science": "Physical sciences",
+"tier": "Higher",
+"component": "Original Paper 3: Physical sciencesH",
+"title": "Paper 3: Physical sciences",
+"calculator": true,
+"files": {
+"QP": "science/combined-synergy/pdfs/csyn-s01-p3h-QP.pdf",
+"MS": "science/combined-synergy/pdfs/csyn-s01-p3h-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 7,
+"total_marks": 100,
+"label": "Original Mock Set 1 · Paper 3: Physical sciencesH (2026)",
+"subject": "combined-synergy",
+"time": "1 hour 45 minutes",
+"units": [
+"4.5",
+"4.6",
+"4.7",
+"4.8"
+],
+"free_sample": false
+},
+{
+"id": "csyn-s01-p4f",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"mock_set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "4",
+"paper_name": "Paper 4: Physical sciences",
+"code": "P4",
+"science": "Physical sciences",
+"tier": "Foundation",
+"component": "Original Paper 4: Physical sciencesF",
+"title": "Paper 4: Physical sciences",
+"calculator": true,
+"files": {
+"QP": "science/combined-synergy/pdfs/csyn-s01-p4f-QP.pdf",
+"MS": "science/combined-synergy/pdfs/csyn-s01-p4f-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 7,
+"total_marks": 100,
+"label": "Original Mock Set 1 · Paper 4: Physical sciencesF (2026)",
+"subject": "combined-synergy",
+"time": "1 hour 45 minutes",
+"units": [
+"4.5",
+"4.6",
+"4.7",
+"4.8"
+],
+"free_sample": false
+},
+{
+"id": "csyn-s01-p4h",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"mock_set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "4",
+"paper_name": "Paper 4: Physical sciences",
+"code": "P4",
+"science": "Physical sciences",
+"tier": "Higher",
+"component": "Original Paper 4: Physical sciencesH",
+"title": "Paper 4: Physical sciences",
+"calculator": true,
+"files": {
+"QP": "science/combined-synergy/pdfs/csyn-s01-p4h-QP.pdf",
+"MS": "science/combined-synergy/pdfs/csyn-s01-p4h-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 7,
+"total_marks": 100,
+"label": "Original Mock Set 1 · Paper 4: Physical sciencesH (2026)",
+"subject": "combined-synergy",
+"time": "1 hour 45 minutes",
+"units": [
+"4.5",
+"4.6",
+"4.7",
+"4.8"
+],
+"free_sample": false
+}
+]
+}

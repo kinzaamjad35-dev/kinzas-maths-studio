@@ -32,7 +32,7 @@ const msText = (card) => card.$eval('.opanel:not(.hidden) table.mst', (t) => t.t
     const page = await mk();
     await signUp(page, `ctri-free-${rnd}@preview.kms`);
     await page.click('#nav-science'); await page.waitForSelector(CHIP);
-    ok((await page.$$('#sci-subjects .chip')).length === 4 && await page.$eval(CHIP, (e) => /🔬/.test(e.textContent) && /Combined Science: Trilogy \(8464\)/.test(e.textContent)) && !!(await page.$('#sci-subjects .chip[data-subject="biology"]')) && !!(await page.$('#sci-subjects .chip[data-subject="physics"]')), 'Science screen: four chips – Biology, Chemistry, Physics and 🔬 Combined Science: Trilogy (8464)');
+    ok((await page.$$('#sci-subjects .chip')).length === 5 && await page.$eval(CHIP, (e) => /🔬/.test(e.textContent) && /Combined Science: Trilogy \(8464\)/.test(e.textContent)) && !!(await page.$('#sci-subjects .chip[data-subject="biology"]')) && !!(await page.$('#sci-subjects .chip[data-subject="physics"]')), 'Science screen: five chips – Biology, Chemistry, Physics, 🔬 Combined Science: Trilogy (8464) and Synergy');
     ok(await page.evaluate(() => /Combined Science: Trilogy \(8464\)/.test(document.body.textContent) && /70 marks and 1 hour 15 minutes/.test(document.body.textContent) && /100 marks each/.test(document.body.textContent)), 'blurb: separate sciences 100 marks; Trilogy 70 marks and 1 hour 15 minutes');
     await openTri(page);
     await page.click('#sci-tab-papers'); await page.waitForSelector('#sci-papers tr[data-paper^="ctri-"]');
@@ -110,7 +110,7 @@ const msText = (card) => card.$eval('.opanel:not(.hidden) table.mst', (t) => t.t
     ok(await page.$('#sci-free'), 'Trilogy-only plan: separate Biology still shows the Free sample banner');
     await page.click('#nav button[data-go="account"]'); await page.waitForSelector('#subjects'); await sleep(300);
     ok(await page.$eval(`.subj[data-subject="${S}"]`, (e) => !e.classList.contains('soon')).catch(() => false), 'My plan: Combined Science: Trilogy listed as available');
-    ok(await page.$eval('.subj[data-subject="combined-synergy"]', (e) => e.classList.contains('soon')).catch(() => true), 'My plan: Synergy still coming soon');
+    ok(await page.$eval('.subj[data-subject="combined-synergy"]', (e) => !e.classList.contains('soon')).catch(() => false), 'My plan: Synergy listed as available (not coming soon)');
     const phone = await mk(390, 844); await signUp(phone, `ctri-ph-${rnd}@preview.kms`);
     await phone.evaluate(() => go('science')); await phone.waitForSelector(CHIP);
     await phone.click(CHIP); await phone.waitForSelector('#sci-tab-questions');

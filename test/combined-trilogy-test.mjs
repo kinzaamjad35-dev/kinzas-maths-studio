@@ -34,7 +34,7 @@ try {
   const ss = cat.subjects.find(s => s.id === S);
   ok(ss && ss.available === true && ss.spec === '8464' && ss.name === 'Combined Science: Trilogy', 'catalogue: Combined Science: Trilogy (8464) is available');
   ok(['biology', 'chemistry', 'physics', 'art-design', 'drama', 'media-studies', 'food-nutrition', 'physical-education', 'design-technology', 'statistics', 'citizenship', 'psychology', 'sociology', 'religious-studies-a', 'history', 'geography', 'business', 'economics', 'english-lang', 'english-lit', 'maths', 'computer-science'].every(s => cat.subjects.find(x => x.id === s).available === true), 'catalogue: every other subject still available');
-  const syn = cat.subjects.find(s => s.id === 'combined-synergy'); ok(!syn || syn.available === false, 'catalogue: Synergy (8465) still coming soon');
+  const syn = cat.subjects.find(s => s.id === 'combined-synergy'); ok(syn && syn.available === true, 'catalogue: Synergy (8465) now available too');
   const pw = crypto.randomBytes(9).toString('hex');
   const su = async (n) => (await call('/api/auth/signup', { body: { email: `ctri-${n}-${rnd}@demo.test`, password: pw, name: n } })).j.token;
   const T = await su('free');
