@@ -82,7 +82,7 @@ const imgLoads = (page, sel) => page.$eval(sel, (i) => new Promise((r) => (i.com
     ok(await cards[s2].$eval('.opanel:not(.hidden) .srclines', (e) => e.querySelectorAll('.sl').length > 20).catch(() => false), 'English plan: Set 2 source text opens');
     // Science untouched
     await page.click('#nav-science'); await page.waitForSelector('#sci-tab-papers');
-    ok((await page.$$('#sci-subjects .chip')).length === 3 && await page.$('#sci-free'), 'Science screen: 3 chips, still free sample for an English-only plan');
+    ok((await page.$$('#sci-subjects .chip')).length === 4 && await page.$('#sci-free'), 'Science screen: 4 chips (incl. Combined Science: Trilogy), still free sample for an English-only plan');
     await page.click('#nav button[data-go="originals"]'); await sleep(800);
     ok(await page.$('#free-banner'), 'Maths: still the free sample for an English-only plan');
     const phone = await mk(390, 844); await signUp(phone, `eng-ph-${rnd}@preview.kms`);

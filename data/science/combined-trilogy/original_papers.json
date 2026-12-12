@@ -1,0 +1,483 @@
+{
+"subject": "combined-trilogy",
+"board": "AQA",
+"spec_code": "8464",
+"created": 2026,
+"group": "science",
+"tiered": true,
+"units": {
+"T1": "Cell biology",
+"T2": "Organisation",
+"T3": "Infection and response",
+"T4": "Bioenergetics",
+"T5": "Homeostasis and response",
+"T6": "Inheritance, variation and evolution",
+"T7": "Ecology",
+"T8": "Atomic structure and the periodic table",
+"T9": "Bonding, structure and the properties of matter",
+"T10": "Quantitative chemistry",
+"T11": "Chemical changes",
+"T12": "Energy changes",
+"T13": "The rate and extent of chemical change",
+"T14": "Organic chemistry",
+"T15": "Chemical analysis",
+"T16": "Chemistry of the atmosphere",
+"T17": "Using resources",
+"T18": "Energy",
+"T19": "Electricity",
+"T20": "Particle model of matter",
+"T21": "Atomic structure",
+"T22": "Forces",
+"T23": "Waves",
+"T24": "Magnetism and electromagnetism"
+},
+"ext_label": "Extended-response (4- and 6-mark) questions only",
+"free_note": "You're seeing the free sample: Biology Paper 1F, Chemistry Paper 1F and Physics Paper 1F from Original Mock Set 1 (the other nine papers are locked).",
+"extra": "12 papers (Biology, Chemistry and Physics Papers 1 and 2, Foundation and Higher, 70 marks and 1 hour 15 minutes each). Every question has a hint, worked explanation, mark scheme and common mistakes — every calculation, graph, chromatogram, circuit and diagram has been checked by recalculating it, and nothing goes beyond the Trilogy specification.",
+"papers": [
+{
+"id": "ctri-s01-b1f",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"mock_set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "Biology 1",
+"paper_name": "Biology Paper 1",
+"code": "B1",
+"science": "Biology",
+"tier": "Foundation",
+"component": "Original Biology Paper 1F",
+"title": "Biology Paper 1",
+"calculator": true,
+"files": {
+"QP": "science/combined-trilogy/pdfs/ctri-s01-b1f-QP.pdf",
+"MS": "science/combined-trilogy/pdfs/ctri-s01-b1f-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 7,
+"total_marks": 70,
+"label": "Original Mock Set 1 · Biology Paper 1F (2026)",
+"subject": "combined-trilogy",
+"time": "1 hour 15 minutes",
+"units": [
+"T1",
+"T2",
+"T3",
+"T4"
+],
+"free_sample": true
+},
+{
+"id": "ctri-s01-b1h",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"mock_set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "Biology 1",
+"paper_name": "Biology Paper 1",
+"code": "B1",
+"science": "Biology",
+"tier": "Higher",
+"component": "Original Biology Paper 1H",
+"title": "Biology Paper 1",
+"calculator": true,
+"files": {
+"QP": "science/combined-trilogy/pdfs/ctri-s01-b1h-QP.pdf",
+"MS": "science/combined-trilogy/pdfs/ctri-s01-b1h-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 7,
+"total_marks": 70,
+"label": "Original Mock Set 1 · Biology Paper 1H (2026)",
+"subject": "combined-trilogy",
+"time": "1 hour 15 minutes",
+"units": [
+"T1",
+"T2",
+"T3",
+"T4"
+],
+"free_sample": false
+},
+{
+"id": "ctri-s01-b2f",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"mock_set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "Biology 2",
+"paper_name": "Biology Paper 2",
+"code": "B2",
+"science": "Biology",
+"tier": "Foundation",
+"component": "Original Biology Paper 2F",
+"title": "Biology Paper 2",
+"calculator": true,
+"files": {
+"QP": "science/combined-trilogy/pdfs/ctri-s01-b2f-QP.pdf",
+"MS": "science/combined-trilogy/pdfs/ctri-s01-b2f-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 7,
+"total_marks": 70,
+"label": "Original Mock Set 1 · Biology Paper 2F (2026)",
+"subject": "combined-trilogy",
+"time": "1 hour 15 minutes",
+"units": [
+"T5",
+"T6",
+"T7"
+],
+"free_sample": false
+},
+{
+"id": "ctri-s01-b2h",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"mock_set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "Biology 2",
+"paper_name": "Biology Paper 2",
+"code": "B2",
+"science": "Biology",
+"tier": "Higher",
+"component": "Original Biology Paper 2H",
+"title": "Biology Paper 2",
+"calculator": true,
+"files": {
+"QP": "science/combined-trilogy/pdfs/ctri-s01-b2h-QP.pdf",
+"MS": "science/combined-trilogy/pdfs/ctri-s01-b2h-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 7,
+"total_marks": 70,
+"label": "Original Mock Set 1 · Biology Paper 2H (2026)",
+"subject": "combined-trilogy",
+"time": "1 hour 15 minutes",
+"units": [
+"T5",
+"T6",
+"T7"
+],
+"free_sample": false
+},
+{
+"id": "ctri-s01-c1f",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"mock_set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "Chemistry 1",
+"paper_name": "Chemistry Paper 1",
+"code": "C1",
+"science": "Chemistry",
+"tier": "Foundation",
+"component": "Original Chemistry Paper 1F",
+"title": "Chemistry Paper 1",
+"calculator": true,
+"files": {
+"QP": "science/combined-trilogy/pdfs/ctri-s01-c1f-QP.pdf",
+"MS": "science/combined-trilogy/pdfs/ctri-s01-c1f-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 7,
+"total_marks": 70,
+"label": "Original Mock Set 1 · Chemistry Paper 1F (2026)",
+"subject": "combined-trilogy",
+"time": "1 hour 15 minutes",
+"units": [
+"T8",
+"T9",
+"T10",
+"T11",
+"T12"
+],
+"free_sample": true
+},
+{
+"id": "ctri-s01-c1h",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"mock_set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "Chemistry 1",
+"paper_name": "Chemistry Paper 1",
+"code": "C1",
+"science": "Chemistry",
+"tier": "Higher",
+"component": "Original Chemistry Paper 1H",
+"title": "Chemistry Paper 1",
+"calculator": true,
+"files": {
+"QP": "science/combined-trilogy/pdfs/ctri-s01-c1h-QP.pdf",
+"MS": "science/combined-trilogy/pdfs/ctri-s01-c1h-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 7,
+"total_marks": 70,
+"label": "Original Mock Set 1 · Chemistry Paper 1H (2026)",
+"subject": "combined-trilogy",
+"time": "1 hour 15 minutes",
+"units": [
+"T8",
+"T9",
+"T10",
+"T11",
+"T12"
+],
+"free_sample": false
+},
+{
+"id": "ctri-s01-c2f",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"mock_set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "Chemistry 2",
+"paper_name": "Chemistry Paper 2",
+"code": "C2",
+"science": "Chemistry",
+"tier": "Foundation",
+"component": "Original Chemistry Paper 2F",
+"title": "Chemistry Paper 2",
+"calculator": true,
+"files": {
+"QP": "science/combined-trilogy/pdfs/ctri-s01-c2f-QP.pdf",
+"MS": "science/combined-trilogy/pdfs/ctri-s01-c2f-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 7,
+"total_marks": 70,
+"label": "Original Mock Set 1 · Chemistry Paper 2F (2026)",
+"subject": "combined-trilogy",
+"time": "1 hour 15 minutes",
+"units": [
+"T13",
+"T14",
+"T15",
+"T16",
+"T17"
+],
+"free_sample": false
+},
+{
+"id": "ctri-s01-c2h",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"mock_set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "Chemistry 2",
+"paper_name": "Chemistry Paper 2",
+"code": "C2",
+"science": "Chemistry",
+"tier": "Higher",
+"component": "Original Chemistry Paper 2H",
+"title": "Chemistry Paper 2",
+"calculator": true,
+"files": {
+"QP": "science/combined-trilogy/pdfs/ctri-s01-c2h-QP.pdf",
+"MS": "science/combined-trilogy/pdfs/ctri-s01-c2h-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 7,
+"total_marks": 70,
+"label": "Original Mock Set 1 · Chemistry Paper 2H (2026)",
+"subject": "combined-trilogy",
+"time": "1 hour 15 minutes",
+"units": [
+"T13",
+"T14",
+"T15",
+"T16",
+"T17"
+],
+"free_sample": false
+},
+{
+"id": "ctri-s01-p1f",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"mock_set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "Physics 1",
+"paper_name": "Physics Paper 1",
+"code": "P1",
+"science": "Physics",
+"tier": "Foundation",
+"component": "Original Physics Paper 1F",
+"title": "Physics Paper 1",
+"calculator": true,
+"files": {
+"QP": "science/combined-trilogy/pdfs/ctri-s01-p1f-QP.pdf",
+"MS": "science/combined-trilogy/pdfs/ctri-s01-p1f-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 7,
+"total_marks": 70,
+"label": "Original Mock Set 1 · Physics Paper 1F (2026)",
+"subject": "combined-trilogy",
+"time": "1 hour 15 minutes",
+"units": [
+"T18",
+"T19",
+"T20",
+"T21"
+],
+"free_sample": true
+},
+{
+"id": "ctri-s01-p1h",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"mock_set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "Physics 1",
+"paper_name": "Physics Paper 1",
+"code": "P1",
+"science": "Physics",
+"tier": "Higher",
+"component": "Original Physics Paper 1H",
+"title": "Physics Paper 1",
+"calculator": true,
+"files": {
+"QP": "science/combined-trilogy/pdfs/ctri-s01-p1h-QP.pdf",
+"MS": "science/combined-trilogy/pdfs/ctri-s01-p1h-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 7,
+"total_marks": 70,
+"label": "Original Mock Set 1 · Physics Paper 1H (2026)",
+"subject": "combined-trilogy",
+"time": "1 hour 15 minutes",
+"units": [
+"T18",
+"T19",
+"T20",
+"T21"
+],
+"free_sample": false
+},
+{
+"id": "ctri-s01-p2f",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"mock_set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "Physics 2",
+"paper_name": "Physics Paper 2",
+"code": "P2",
+"science": "Physics",
+"tier": "Foundation",
+"component": "Original Physics Paper 2F",
+"title": "Physics Paper 2",
+"calculator": true,
+"files": {
+"QP": "science/combined-trilogy/pdfs/ctri-s01-p2f-QP.pdf",
+"MS": "science/combined-trilogy/pdfs/ctri-s01-p2f-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 7,
+"total_marks": 70,
+"label": "Original Mock Set 1 · Physics Paper 2F (2026)",
+"subject": "combined-trilogy",
+"time": "1 hour 15 minutes",
+"units": [
+"T22",
+"T23",
+"T24"
+],
+"free_sample": false
+},
+{
+"id": "ctri-s01-p2h",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"mock_set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "Physics 2",
+"paper_name": "Physics Paper 2",
+"code": "P2",
+"science": "Physics",
+"tier": "Higher",
+"component": "Original Physics Paper 2H",
+"title": "Physics Paper 2",
+"calculator": true,
+"files": {
+"QP": "science/combined-trilogy/pdfs/ctri-s01-p2h-QP.pdf",
+"MS": "science/combined-trilogy/pdfs/ctri-s01-p2h-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 7,
+"total_marks": 70,
+"label": "Original Mock Set 1 · Physics Paper 2H (2026)",
+"subject": "combined-trilogy",
+"time": "1 hour 15 minutes",
+"units": [
+"T22",
+"T23",
+"T24"
+],
+"free_sample": false
+}
+]
+}

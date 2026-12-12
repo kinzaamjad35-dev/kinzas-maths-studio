@@ -5,8 +5,8 @@
 // Adding a subject: add it to GROUPS below (and to server/banks.mjs) and export its bank to data/<group>/<subject>/.
 const Banks = (() => {
   const GROUPS = {
-    science: { title: "Science", ico: "🔬", blurb: "Original AQA-style GCSE science mock papers — Paper 1 and Paper 2, Foundation and Higher, 100 marks each — with mark schemes, worked explanations and 6-mark questions.",
-      subjects: { biology: ["Biology", "🧬"], chemistry: ["Chemistry", "⚗️"], physics: ["Physics", "🧲"] } },
+    science: { title: "Science", ico: "🔬", blurb: "Original AQA-style GCSE science mock papers. Biology (8461), Chemistry (8462) and Physics (8463): Paper 1 and Paper 2, Foundation and Higher, 100 marks each. Combined Science: Trilogy (8464): six papers (Biology, Chemistry and Physics Papers 1 and 2), Foundation and Higher, 70 marks and 1 hour 15 minutes each, Trilogy content only, with original cell, enzyme, quadrat, atomic-structure, dot-and-cross, electrolysis, rates, chromatography, circuit, I–V, velocity–time, wave and motor-effect figures, an original Physics equations sheet, worked calculations and 6-mark questions. All with mark schemes, worked explanations, hints and common mistakes.",
+      subjects: { biology: ["Biology", "🧬"], chemistry: ["Chemistry", "⚗️"], physics: ["Physics", "🧲"], "combined-trilogy": ["Combined Science: Trilogy", "🔬"] } },
     english: { title: "English", ico: "📚", blurb: "Original AQA-style GCSE English Language (Papers 1 and 2, 80 marks each) and English Literature (Paper 1, 64 marks; Paper 2, 96 marks) mock papers — with level-based mark schemes, indicative content and Grade 8–9 model answers.",
       subjects: { "english-lang": ["English Language", "✍️"], "english-lit": ["English Literature", "📖"] } },
     computing: { title: "Computer Science", ico: "💻", blurb: "Original AQA-style GCSE Computer Science mock papers — Paper 1 (computational thinking and Python programming) and Paper 2 (computing concepts), 90 marks each — with point-based mark schemes, model code, worked explanations and Grade 8–9 stretch parts.",
@@ -151,11 +151,11 @@ const Banks = (() => {
     const t = h("table", { class: "t", id: "sci-papers" }, h("tr", {}, head.map((x) => h("th", {}, x))));
     for (const s of sets) for (const p of d.papers.filter((x) => x.set === s).sort((a, b) => (a.paper + a.tier).localeCompare(b.paper + b.tier))) {
       const cells = d.tiered
-        ? [h("td", {}, "Paper " + p.paper), h("td", {}, h("span", { class: "tag " + p.tier[0] }, p.tier)), h("td", { class: "small muted" }, (p.units || []).map((u) => d.meta.units[u]).join(", "))]
+        ? [h("td", {}, p.paper_name || "Paper " + p.paper), h("td", {}, h("span", { class: "tag " + p.tier[0] }, p.tier)), h("td", { class: "small muted" }, (p.units || []).map((u) => d.meta.units[u]).join(", "))]
         : [h("td", {}, h("b", {}, "Paper " + p.paper), h("div", { class: "small muted" }, p.title || "")), h("td", { class: "small muted" }, (p.sections || []).map((x) => `${x.name} (${x.marks})`).join(" · "))];
-      if (d.parts) { t.append(h("tr", { "data-paper": p.id }, h("td", {}, "Original Mock Set " + p.set), h("td", {}, h("b", {}, "Paper " + p.paper), h("div", { class: "small muted" }, p.component || "")),
+      if (d.parts) { t.append(h("tr", { "data-paper": p.id }, h("td", {}, p.series || "Original Mock Set " + p.set), h("td", {}, h("b", {}, "Paper " + p.paper), h("div", { class: "small muted" }, p.component || "")),
         h("td", { class: "small muted" }, (p.units || []).map((u) => d.meta.units[u]).join(", ")), h("td", {}, String(p.total_marks)), h("td", { class: "small" }, p.time || ""), h("td", {}, btn(p, "QP")), h("td", {}, btn(p, "MS")))); continue; }
-      t.append(h("tr", { "data-paper": p.id }, h("td", {}, "Original Mock Set " + p.set), ...cells, h("td", {}, String(p.total_marks)), h("td", {}, btn(p, "QP")), h("td", {}, btn(p, "MS"))));
+      t.append(h("tr", { "data-paper": p.id }, h("td", {}, p.series || "Original Mock Set " + p.set), ...cells, h("td", {}, String(p.total_marks)), h("td", {}, btn(p, "QP")), h("td", {}, btn(p, "MS"))));
     }
     root.append(h("div", { class: "card", style: { overflowX: "auto" } }, t));
   }
@@ -197,7 +197,7 @@ const Banks = (() => {
     const subject = cur;
     const d = await load(subject);
     body.innerHTML = "";
-    if (!full(subject)) body.append(h("div", { class: "banner info", id: "sci-free" }, h("div", {}, h("b", {}, "Free sample"), h("div", {}, `You're seeing the free sample: Original Mock Set 1 (${((n) => (n === 1 ? "1 paper" : "all " + n + " papers"))(d.papers.filter((p) => p.set === 1).length)}). Unlock ${NAMES[subject]} for every question and mock paper.`)), h("button", { class: "btn", onclick: () => { Account._pre = subject; go("plans"); } }, "🔓 Unlock " + NAMES[subject])));
+    if (!full(subject)) body.append(h("div", { class: "banner info", id: "sci-free" }, h("div", {}, h("b", {}, "Free sample"), h("div", {}, (d.meta.free_note || `You're seeing the free sample: Original Mock Set 1 (${((n) => (n === 1 ? "1 paper" : "all " + n + " papers"))(d.papers.filter((p) => p.set === 1).length)}).`) + ` Unlock ${NAMES[subject]} for every question and mock paper.`)), h("button", { class: "btn", onclick: () => { Account._pre = subject; go("plans"); } }, "🔓 Unlock " + NAMES[subject])));
     const nP = d.papers.length, nQ = d.questions.length;
     const extra = d.tiered ? (d.meta.extra || "every question has a hint, worked explanation, mark scheme and common mistakes.") : d.parts && d.meta.extra ? d.meta.extra : d.parts ? "every question has a hint, worked explanation, point-based mark scheme (with model code where needed), Grade 8–9 stretch parts and common mistakes — every program, trace table, calculation, truth table and SQL query has been checked by running it." : "every question has its source, a hint, how-to-answer steps, a level-based mark scheme, a Grade 8–9 model answer and common mistakes.";
     body.append(h("div", { class: "card", style: { marginBottom: "12px" } }, h("b", {}, `${ICON[subject]} AQA GCSE ${NAMES[subject]} (${d.meta.spec_code}) · `), `${nP} mock papers · ${full(subject) ? nQ + " questions" : "sample questions"} · ${extra}`,

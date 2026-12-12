@@ -26,7 +26,9 @@ try {
   const phy = cat.subjects.find(s => s.id === 'physics');
   ok(phy && phy.available === true && phy.spec === '8463', 'catalogue: Physics (8463) is available');
   const ct = cat.subjects.find(s => s.id === 'combined-trilogy');
-  ok(!ct || ct.available === false, 'catalogue: Combined Science still “coming soon”');
+  ok(ct && ct.available === true && ct.spec === '8464', 'catalogue: Combined Science: Trilogy (8464) is available');
+  const cs = cat.subjects.find(s => s.id === 'combined-synergy');
+  ok(!cs || cs.available === false, 'catalogue: Combined Science: Synergy still “coming soon”');
   ok(cat.subjects.find(s => s.id === 'maths').available === true, 'catalogue: Maths untouched');
   const pw = crypto.randomBytes(9).toString('hex');
   const su = async (n) => (await call('/api/auth/signup', { body: { email: `${n}-${rnd}@demo.test`, password: pw, name: n } })).j.token;
@@ -37,7 +39,7 @@ try {
   ok(sq.length > 10 && sq.length < FULL.length, `free tier: Biology sample (Mock Set 1) (${sq.length} of ${FULL.length} questions)`);
   ok(sp.papers.filter(p => !p.locked).length === 4 && sp.papers.filter(p => p.locked).length === PAPERS.length - 4, 'free tier: Mock Set 1 open (4 papers), others locked');
   ok(sp.papers.every(p => p.total_marks === 100) && sp.papers.length === PAPERS.length, 'every paper is 100 marks');
-  ok((await call('/api/content/science/combined-trilogy/original_papers.json', { token: T })).status === 404, 'subjects without a bank are not served (404)');
+  ok((await call('/api/content/science/combined-synergy/original_papers.json', { token: T })).status === 404, 'subjects without a bank are not served (404)');
   ok((await call('/api/content/science/..%2foriginal_questions.json', { token: T })).status === 404, 'path tricks refused');
   const me = (await call('/api/me', { token: T })).j;
   const locked = sp.papers.find(p => p.locked), free = sp.papers.find(p => !p.locked);

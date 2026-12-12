@@ -54,7 +54,7 @@ async function ready(page) { await page.waitForFunction('window.__ready === true
     await page.screenshot({ path: path.join(SHOTS, 'sci-04-biology-plan-questions.png') });
     // Chemistry: chip switches subject; still locked for a Biology-only plan
     await page.click('#nav-science'); await page.waitForSelector('#sci-subjects');
-    ok((await page.$$('#sci-subjects .chip')).length === 3, 'subject selector shows Biology, Chemistry and Physics');
+    ok((await page.$$('#sci-subjects .chip')).length === 4 && !!(await page.$('#sci-subjects .chip[data-subject="combined-trilogy"]')), 'subject selector shows Biology, Chemistry, Physics and Combined Science: Trilogy');
     await page.click('#sci-subjects .chip[data-subject="chemistry"]'); await page.waitForSelector('#sci-free', { timeout: 10000 });
     ok(await page.$('#sci-free'), 'Biology-only plan: Chemistry shows the Free sample banner');
     await page.click('#sci-tab-papers'); await page.waitForSelector('#sci-papers');
