@@ -1,0 +1,256 @@
+{
+"subject": "design-technology",
+"board": "AQA",
+"spec_code": "8552",
+"created": 2026,
+"tiered": false,
+"group": "practical",
+"layout": "parts",
+"unit_label": "Topic",
+"source_note": "All questions, products, scenarios, data and figures are original and fictional; every calculation (gear and pulley ratios, levers and mechanical advantage, tolerances, nesting waste, volumes, scales, costs and data analysis) and every figure has been checked automatically.",
+"units": {
+"NET": "Core: new and emerging technologies",
+"EGS": "Core: energy generation and storage",
+"NMT": "Core: developments in new materials (modern, smart and composite)",
+"SYS": "Core: systems approach to designing (electronic systems)",
+"MEC": "Core: mechanical devices (levers, linkages, cams, gears and pulleys)",
+"MAT": "Core: materials and their working properties",
+"SEL": "Specialist: selection of materials or components",
+"FOR": "Specialist: forces and stresses",
+"ECO": "Specialist: ecological and social footprint",
+"SRC": "Specialist: sources and origins",
+"WRK": "Specialist: using and working with materials",
+"STK": "Specialist: stock forms, types and sizes",
+"SCP": "Specialist: scales of production",
+"PRO": "Specialist: specialist techniques and processes",
+"FIN": "Specialist: surface treatments and finishes",
+"INV": "Designing and making: investigation, primary and secondary data",
+"ESE": "Designing and making: environmental, social and economic challenge",
+"WOO": "Designing and making: the work of others",
+"DST": "Designing and making: design strategies",
+"COM": "Designing and making: communication of design ideas",
+"PRT": "Designing and making: prototype development",
+"SMC": "Designing and making: selection of materials and components",
+"TOL": "Designing and making: tolerances",
+"MMG": "Designing and making: material management",
+"STE": "Designing and making: specialist tools and equipment",
+"STP": "Designing and making: specialist techniques and processes"
+},
+"extra": "every question has a hint, worked explanation and mark scheme; calculations have worked solutions; longer short-answer questions have full-mark answers, and every 6-, 8- and 12-mark question has AO3/AO4 levels of response, indicative content and a Grade 8–9 model answer.",
+"ext_label": "6-, 8- and 12-mark extended questions only",
+"papers": [
+{
+"id": "dt-s01-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Untiered",
+"component": "Written paper: core technical, specialist technical, and designing and making principles",
+"title": "Written paper: core technical, specialist technical, and designing and making principles",
+"calculator": true,
+"files": {
+"QP": "practical/design-technology/pdfs/dt-s01-p1-QP.pdf",
+"MS": "practical/design-technology/pdfs/dt-s01-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 13,
+"total_marks": 100,
+"label": "Original Mock Set 1 · Paper 1 (2026)",
+"subject": "design-technology",
+"time": "2 hours",
+"spag": 0,
+"units": [
+"EGS",
+"NMT",
+"SYS",
+"MEC",
+"MAT",
+"SEL",
+"ECO",
+"SRC",
+"WRK",
+"STK",
+"SCP",
+"PRO",
+"FIN",
+"INV",
+"ESE",
+"WOO",
+"DST",
+"COM",
+"PRT",
+"SMC",
+"MMG",
+"STE",
+"STP"
+],
+"sections": [
+{
+"name": "Section A: Core technical principles",
+"marks": 20,
+"spag": 0
+},
+{
+"name": "Section B: Specialist technical principles",
+"marks": 30,
+"spag": 0
+},
+{
+"name": "Section C: Designing and making principles",
+"marks": 50,
+"spag": 0
+}
+],
+"cases": []
+},
+{
+"id": "dt-s02-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Untiered",
+"component": "Written paper: core technical, specialist technical, and designing and making principles",
+"title": "Written paper: core technical, specialist technical, and designing and making principles",
+"calculator": true,
+"files": {
+"QP": "practical/design-technology/pdfs/dt-s02-p1-QP.pdf",
+"MS": "practical/design-technology/pdfs/dt-s02-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 13,
+"total_marks": 100,
+"label": "Original Mock Set 2 · Paper 1 (2026)",
+"subject": "design-technology",
+"time": "2 hours",
+"spag": 0,
+"units": [
+"NET",
+"EGS",
+"NMT",
+"SYS",
+"MEC",
+"MAT",
+"SEL",
+"FOR",
+"ECO",
+"SRC",
+"WRK",
+"STK",
+"SCP",
+"PRO",
+"FIN",
+"INV",
+"ESE",
+"WOO",
+"DST",
+"COM",
+"PRT",
+"SMC",
+"TOL",
+"MMG",
+"STP"
+],
+"sections": [
+{
+"name": "Section A: Core technical principles",
+"marks": 20,
+"spag": 0
+},
+{
+"name": "Section B: Specialist technical principles",
+"marks": 30,
+"spag": 0
+},
+{
+"name": "Section C: Designing and making principles",
+"marks": 50,
+"spag": 0
+}
+],
+"cases": []
+},
+{
+"id": "dt-s03-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 3,
+"year": 2026,
+"series": "Original Mock Set 3",
+"paper": "1",
+"tier": "Untiered",
+"component": "Written paper: core technical, specialist technical, and designing and making principles",
+"title": "Written paper: core technical, specialist technical, and designing and making principles",
+"calculator": true,
+"files": {
+"QP": "practical/design-technology/pdfs/dt-s03-p1-QP.pdf",
+"MS": "practical/design-technology/pdfs/dt-s03-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 13,
+"total_marks": 100,
+"label": "Original Mock Set 3 · Paper 1 (2026)",
+"subject": "design-technology",
+"time": "2 hours",
+"spag": 0,
+"units": [
+"NET",
+"EGS",
+"NMT",
+"SYS",
+"MEC",
+"MAT",
+"SEL",
+"ECO",
+"SRC",
+"WRK",
+"STK",
+"SCP",
+"PRO",
+"FIN",
+"INV",
+"ESE",
+"WOO",
+"DST",
+"COM",
+"PRT",
+"SMC",
+"TOL",
+"MMG",
+"STE"
+],
+"sections": [
+{
+"name": "Section A: Core technical principles",
+"marks": 20,
+"spag": 0
+},
+{
+"name": "Section B: Specialist technical principles",
+"marks": 30,
+"spag": 0
+},
+{
+"name": "Section C: Designing and making principles",
+"marks": 50,
+"spag": 0
+}
+],
+"cases": []
+}
+]
+}

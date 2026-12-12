@@ -32,7 +32,7 @@ const msText = (card) => card.$eval('.opanel:not(.hidden) table.mst', (t) => t.t
     ok(await page.$eval('#nav-practical', (b) => /🏃/.test(b.textContent) && /Practical & PE/.test(b.textContent)).catch(() => false), 'nav: new 🏃 Practical & PE button');
     ok(await page.$('#nav-statistics') && await page.$('#nav-social') && await page.$('#nav-humanities'), 'nav: Statistics, Social Sciences and Humanities screens still present');
     await page.click('#nav-practical'); await page.waitForSelector(CHIP);
-    ok((await page.$$('#sci-subjects .chip')).length === 1 && await page.$eval(CHIP, (e) => /🏃/.test(e.textContent) && /Physical Education \(8582\)/.test(e.textContent)), 'Practical & PE screen: 🏃 Physical Education (8582) chip');
+    ok((await page.$$('#sci-subjects .chip')).length === 2 && await page.$eval(CHIP, (e) => /🏃/.test(e.textContent) && /Physical Education \(8582\)/.test(e.textContent)) && await page.$('#sci-subjects .chip[data-subject="design-technology"]'), 'Practical & PE screen: 🏃 Physical Education (8582) chip plus the Design and Technology chip');
     ok(await page.evaluate(() => /Physical Education \(8582\)/.test(document.body.textContent) && /Grade 8–9 model answers/.test(document.body.textContent) && /AO1\/AO2\/AO3/.test(document.body.textContent)), 'blurb mentions Physical Education (8582), AO1/AO2/AO3 levels and Grade 8–9 model answers');
     await openPE(page);
     await page.click('#sci-tab-papers'); await page.waitForSelector('#sci-papers tr[data-paper^="pe-"]');
