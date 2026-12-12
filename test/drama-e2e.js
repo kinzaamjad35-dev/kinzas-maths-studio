@@ -1,0 +1,122 @@
+// Browser test: 🎭 Arts & Media screen with the 🎭 Drama (8261) chip beside Media Studies, for a free student and a Drama-plan student. Never prints codes/passwords/keys.
+const puppeteer = require('puppeteer-core'); const { spawn } = require('child_process'); const crypto = require('crypto'); const fs = require('fs'); const path = require('path');
+const SHOTS = process.env.SHOTS || '/workspace/nms-accounts-shots'; fs.mkdirSync(SHOTS, { recursive: true });
+const ADMIN = 'admin1@demo.test', ADMIN_PW = crypto.randomBytes(12).toString('hex'), PW = crypto.randomBytes(9).toString('hex'), rnd = crypto.randomBytes(3).toString('hex');
+const S = 'drama', CHIP = `#sci-subjects .chip[data-subject="${S}"]`;
+const Q = JSON.parse(fs.readFileSync(path.join(__dirname, '..', `data/arts/${S}/original_questions.json`), 'utf8'));
+const FULL = Q.length, S1 = Q.filter((q) => q.set === 1);
+let BASE, srv, pass = 0, fail = 0; const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const ok = (c, m) => { if (c) { pass++; console.log('PASS', m); } else { fail++; console.log('FAIL', m); } };
+async function ready(page) { await page.waitForFunction('window.__ready === true', { timeout: 60000 }); await sleep(400); }
+const count = (page) => page.$eval('#sci-count', (e) => parseInt(e.textContent, 10));
+const imgOk = (el, sel) => el.$eval(sel, (i) => new Promise((r) => (i.complete ? r(i.naturalWidth > 100) : (i.onload = () => r(i.naturalWidth > 100), i.onerror = () => r(false))))).catch(() => false);
+async function openDrama(page) {
+  await page.click('#nav-arts'); await page.waitForSelector(CHIP, { timeout: 10000 });
+  await page.click(CHIP);
+  await page.waitForFunction((s) => document.querySelector(`#sci-subjects .chip.on[data-subject="${s}"]`) && document.querySelector('#sci-tab-papers'), { timeout: 10000 }, S);
+}
+const cardIdx = (page, id) => page.$$eval('.sci-q', (c, id) => c.findIndex((x) => x.dataset.qid === id), id);
+const msText = (card) => card.$eval('.opanel:not(.hidden) table.mst', (t) => t.textContent).catch(() => '');
+(async () => {
+  const port = 9700 + Math.floor(Math.random() * 90); BASE = 'http://127.0.0.1:' + port + '/';
+  const env = { ...process.env, PORT: String(port), ADMIN_EMAILS: ADMIN, DEMO_ADMIN_PASSWORD: ADMIN_PW, AI_PROVIDER: 'mock' }; delete env.GEMINI_API_KEY; delete env.XAI_API_KEY;
+  srv = spawn('node', ['dev/serve.mjs'], { cwd: path.join(__dirname, '..'), env, stdio: ['ignore', 'pipe', 'inherit'] });
+  await new Promise((r) => srv.stdout.on('data', (d) => /dev server/.test(d) && r()));
+  const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox'] });
+  const errs = [];
+  const mk = async (w = 1400, h = 900) => { const c = await browser.createBrowserContext(); const p = await c.newPage(); await p.setViewport({ width: w, height: h }); p.on('pageerror', (e) => { errs.push(e.message); console.log('  [pageerror]', String(e.message).slice(0, 200)); }); p.on('dialog', (d) => d.accept()); return p; };
+  const signUp = async (page, email) => { await page.goto(BASE, { waitUntil: 'networkidle2' }); await page.waitForSelector('#acct-email'); await page.click('#acct-switch'); await page.type('#acct-name', 'Drama Student'); await page.type('#acct-email', email); await page.type('#acct-password', PW); await page.click('#acct-submit'); await ready(page); };
+  try {
+    const page = await mk();
+    await signUp(page, `drama-free-${rnd}@preview.kms`);
+    ok(await page.$eval('#nav-arts', (b) => /🎭/.test(b.textContent) && /Arts & Media/.test(b.textContent)).catch(() => false), 'nav: 🎭 Arts & Media button');
+    await page.click('#nav-arts'); await page.waitForSelector(CHIP);
+    ok((await page.$$('#sci-subjects .chip')).length === 2 && await page.$eval(CHIP, (e) => /🎭/.test(e.textContent) && /Drama \(8261\)/.test(e.textContent)) && !!(await page.$('#sci-subjects .chip[data-subject="media-studies"]')), 'Arts & Media screen: two chips – 🎬 Media Studies and 🎭 Drama (8261)');
+    ok(await page.evaluate(() => /Drama \(8261\)/.test(document.body.textContent) && /Understanding drama/.test(document.body.textContent) && /AO3\/AO4/.test(document.body.textContent)), 'blurb mentions Drama (8261), Understanding drama and AO3/AO4 levels');
+    await openDrama(page);
+    await page.click('#sci-tab-papers'); await page.waitForSelector('#sci-papers tr[data-paper^="drama-"]');
+    ok(await page.$('#sci-free') && await page.$eval('#sci-free', (e) => /Drama/.test(e.textContent)), 'free student: Free sample banner for Drama');
+    ok((await page.$$('#sci-papers tr[data-paper^="drama-"]')).length === 3, 'papers table lists the 3 Drama papers');
+    const cells = await page.$$eval('#sci-papers tr[data-paper] td', (t) => t.map((x) => x.textContent).join(' | '));
+    ok((cells.match(/Understanding drama/g) || []).length >= 3, 'component title shown (Understanding drama)');
+    ok((cells.match(/\| 80 \|/g) || []).length === 3, 'mark totals of 80 shown for all 3 papers');
+    ok((cells.match(/1 hour 45 minutes/g) || []).length === 3, 'paper times (1 hour 45 minutes) shown');
+    ok(!/Foundation|Higher/.test(cells), 'untiered: no Foundation/Higher tiers');
+    ok((await page.$$eval('#sci-papers button', (b) => b.filter((x) => x.textContent.includes('🔒')).length)) === 4, 'free student: Sets 2–3 (2 papers × 2 buttons) show 🔒 Unlock');
+    await page.screenshot({ path: path.join(SHOTS, 'drama-01-free-papers.png') });
+    await page.click('#sci-tab-questions'); await page.waitForSelector('.sci-q');
+    ok(await count(page) === S1.length, `free sample: ${S1.length} Set 1 questions (${await count(page)})`);
+    ok(await page.$eval('label:has(#sci-unit)', (e) => /^Topic/.test(e.textContent.trim())) && (await page.$$eval('#sci-unit option', (o) => o.length)) === 17, 'filter is by topic (16 areas)');
+    ok(!(await page.$('#sci-tier')), 'no tier filter (untiered)');
+    ok(await page.$eval('label:has(#sci-ext)', (e) => /4-, 8-, 12-, 20- and 32-mark extended questions only/.test(e.textContent)), 'extended filter label: 4-, 8-, 12-, 20- and 32-mark');
+    // Section A
+    let cards = await page.$$('.sci-q');
+    const ia = await cardIdx(page, 'drama-s01-p1-q01');
+    ok(ia >= 0 && await imgOk(cards[ia], 'img.qimg'), 'Section A card with its stage-grid / floor-plan image');
+    await (await cards[ia].$('.sci-ms')).click(); await sleep(200);
+    let t = await msText(cards[ia]);
+    ok(/A – Thrust/.test(t) && /C – Actor 3/.test(t) && /D – Stage manager/.test(t) && /B – Traverse/.test(t), 'Section A mark scheme: thrust, actor 3 (downstage left), stage manager, traverse');
+    // Section B with the extract source
+    const ib = await cardIdx(page, 'drama-s01-p1-q02');
+    ok(ib >= 0 && await cards[ib].$eval('.qhead', (e) => /44 marks/.test(e.textContent) && /20-mark question/.test(e.textContent)), 'Salt and Static card: 44 marks, longest part 20 marks');
+    ok(!!(await cards[ib].$('.sci-src')), 'Section B card has a 📖 Source button');
+    await (await cards[ib].$('.sci-src')).click(); await sleep(250);
+    ok(await cards[ib].$eval('.opanel:not(.hidden) .srcview', (e) => /Original practice play extract created for this paper/.test(e.textContent) && /Salt and Static/.test(e.textContent) && e.querySelectorAll('.sl').length >= 30 && e.querySelectorAll('.sl.hl').length >= 12 && /Every woman on this island/.test(e.textContent)).catch(() => false), 'Source panel: the numbered original extract with the shaded lines highlighted');
+    await (await cards[ib].$('.sci-ms')).click(); await sleep(200);
+    t = await msText(cards[ib]);
+    ok(/Level 4 \(16–20 marks\)/.test(t) && /Level 1 \(1–3 marks\)/.test(t) && /4 marks/.test(t) && /AO3/.test(t) && /Indicative content/.test(t), 'Section B mark scheme: four-level AO3 grids (4, 8, 12 and 20 marks) with indicative content');
+    await (await cards[ib].$('.sci-model')).click(); await sleep(200);
+    ok(await cards[ib].$eval('.opanel:not(.hidden) > .model', (m) => /Ellen/.test(m.textContent) && /Margaret/.test(m.textContent) && /Overall/.test(m.textContent)).catch(() => false), '⭐ Model answers panel: Grade 8–9 answers for the extract questions');
+    await page.setViewport({ width: 1400, height: 5000 }); await sleep(300);
+    await page.screenshot({ path: path.join(SHOTS, 'drama-02-free-extract.png') });
+    await page.setViewport({ width: 1400, height: 900 });
+    // Section C
+    const ic = await cardIdx(page, 'drama-s01-p1-q04');
+    cards = await page.$$('.sci-q');
+    ok(ic >= 0 && await cards[ic].$eval('.qhead', (e) => /32 marks/.test(e.textContent)).catch(() => false) && !(await cards[ic].$('.sci-src')), 'Section C lighting option: 32 marks, no extract source');
+    await (await cards[ic].$('.sci-ms')).click(); await sleep(200);
+    t = await msText(cards[ic]);
+    ok(/Level 4 \(25–32 marks\)/.test(t) && /Level 1 \(1–8 marks\)/.test(t) && /AO4/.test(t), 'Section C mark scheme: 32-mark AO4 levels 1–4');
+    await (await cards[ic].$('.sci-model')).click(); await sleep(200);
+    ok(await cards[ic].$eval('.opanel:not(.hidden) > .model', (m) => /Illustrative example/.test(m.textContent) && /Night Ferry/.test(m.textContent) && /gobo/.test(m.textContent)).catch(() => false), '⭐ Section C model answer labelled as an illustrative example (Night Ferry)');
+    await page.click('#sci-ext'); await sleep(250);
+    ok(await count(page) === S1.filter((q) => q.has_extended).length, 'extended filter: Sections B and C');
+    await page.click('#sci-ext'); await sleep(250);
+    await page.$$eval('.sci-q', (c) => c[0].querySelectorAll('button').forEach((b) => /Hint|Explanation|Mistakes/.test(b.textContent) && b.click())); await sleep(250);
+    const firstParts = await page.$eval('.sci-q', (c) => c.dataset.qid).then((id) => Q.find((q) => q.id === id).parts.length);
+    ok(await page.$eval('.sci-q', (c, n) => /Hint/.test(c.textContent) && c.querySelectorAll('ol.steps li').length === n && /Common mistakes/.test(c.textContent), firstParts), 'hint, explanation (per part) and common mistakes open');
+    // Drama plan
+    const tok = await page.evaluate(() => localStorage.getItem('kms.session'));
+    const call = (p, body, tk) => fetch(BASE + p, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tk }, body: JSON.stringify(body) }).then((r) => r.json());
+    const AT = (await call('api/auth/login', { email: ADMIN, password: ADMIN_PW }, '')).token;
+    const pay = await call('api/payments', { plan: 's1', ai: false, subjects: [S], method: 'bank', txn_id: 'TXN' + rnd }, tok);
+    const ov = await fetch(BASE + 'api/admin/overview', { headers: { Authorization: 'Bearer ' + AT } }).then((r) => r.json());
+    await call(`api/admin/payments/${ov.payments.find((x) => x.ref === pay.ref).id}/confirm`, { mode: 'activate' }, AT);
+    await page.reload({ waitUntil: 'networkidle2' }); await ready(page);
+    await openDrama(page);
+    await page.click('#sci-tab-papers'); await page.waitForSelector('#sci-papers tr[data-paper^="drama-"]');
+    ok(!(await page.$('#sci-free')), 'Drama plan: no free-sample banner');
+    ok((await page.$$eval('#sci-papers button', (b) => b.filter((x) => x.textContent.includes('🔒')).length)) === 0, 'Drama plan: no locked papers');
+    await page.screenshot({ path: path.join(SHOTS, 'drama-03-plan-papers.png') });
+    await page.click('#sci-tab-questions'); await page.waitForSelector('#sci-count');
+    await page.select('#sci-unit', ''); await sleep(200);
+    ok(await count(page) === FULL, `Drama plan: all ${FULL} questions listed`);
+    await page.select('#sci-unit', 'COS'); await sleep(250);
+    const i2 = await cardIdx(page, 'drama-s02-p1-q02');
+    ok(i2 >= 0, 'Drama plan: Set 2 Twelve Floors Up question under costume');
+    cards = await page.$$('.sci-q'); await (await cards[i2].$('.sci-src')).click(); await sleep(250);
+    ok(await cards[i2].$eval('.opanel:not(.hidden) .srcview', (e) => /Twelve Floors Up/.test(e.textContent) && /Grace Adeyemi/.test(e.textContent)).catch(() => false), 'Drama plan: Set 2 extract opens');
+    await page.click('#nav button[data-go="account"]'); await page.waitForSelector('#subjects'); await sleep(300);
+    ok(await page.$eval(`.subj[data-subject="${S}"]`, (e) => !e.classList.contains('soon')).catch(() => false), 'My plan: Drama listed as available');
+    const phone = await mk(390, 844); await signUp(phone, `drama-ph-${rnd}@preview.kms`);
+    await phone.evaluate(() => go('arts')); await phone.waitForSelector(CHIP);
+    await phone.click(CHIP); await phone.waitForSelector('#sci-tab-questions');
+    await phone.click('#sci-tab-questions'); await phone.waitForSelector('.sci-q'); await sleep(400);
+    await phone.$$eval('.sci-q', (c) => { const k = c.find((x) => x.dataset.qid.endsWith('q02')) || c[0]; (k.querySelector('.sci-src') || k.querySelector('.sci-ms')).click(); }); await sleep(300);
+    const fit = await phone.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2);
+    await phone.screenshot({ path: path.join(SHOTS, 'drama-04-phone.png') });
+    ok(fit, 'phone layout: no horizontal overflow (with the extract open)');
+    ok(errs.length === 0, 'no page errors');
+  } catch (e) { fail++; console.log('FAIL exception', e.stack); }
+  console.log(`\n${pass} passed, ${fail} failed`); await browser.close(); srv.kill(); process.exit(fail ? 1 : 0);
+})();

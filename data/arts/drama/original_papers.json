@@ -1,0 +1,434 @@
+{
+"subject": "drama",
+"board": "AQA",
+"spec_code": "8261",
+"created": 2026,
+"tiered": false,
+"group": "arts",
+"layout": "parts",
+"unit_label": "Topic",
+"source_note": "All questions, play extracts, plays, playwrights, characters and productions are original and fictional; the Section B extracts are original practice play extracts created for these papers (not AQA set texts), and the Section C model answers discuss fictional productions as illustrative examples. Every stage position, staging configuration, theatre role and lighting fact, and every figure (stage grids, staging floor plans, lighting rigs, ground plans and costume sketches), has been checked automatically.",
+"units": {
+"CFG": "Staging configurations and the performance space",
+"POS": "Stage positioning",
+"ROL": "Roles and responsibilities of theatre makers",
+"CTX": "Social, historical and cultural context",
+"GEN": "Genre, style and theatrical conventions",
+"STR": "Structure, plot and form",
+"CHR": "Character, motivation and interpretation",
+"VOC": "Vocal skills",
+"PHY": "Physical skills",
+"SPC": "Use of space, proxemics and interaction",
+"MOO": "Mood, atmosphere and tension",
+"SET": "Set and props design",
+"COS": "Costume, hair and make-up design",
+"LGT": "Lighting design",
+"SND": "Sound design",
+"LIV": "Live theatre: analysis and evaluation"
+},
+"extra": "every question has a hint, explanation and mark scheme; multiple-choice answers are explained, and every 4-, 8-, 12-, 20- and 32-mark question has four-level AO3/AO4 levels of response, indicative content and a Grade 8–9 model answer.",
+"ext_label": "4-, 8-, 12-, 20- and 32-mark extended questions only",
+"papers": [
+{
+"id": "drama-s01-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Untiered",
+"component": "Component 1: Understanding drama",
+"title": "Understanding drama",
+"calculator": false,
+"files": {
+"QP": "arts/drama/pdfs/drama-s01-p1-QP.pdf",
+"MS": "arts/drama/pdfs/drama-s01-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 5,
+"total_marks": 80,
+"label": "Original Mock Set 1 · Component 1 (2026)",
+"subject": "drama",
+"time": "1 hour 45 minutes",
+"spag": 0,
+"units": [
+"CFG",
+"POS",
+"ROL",
+"CTX",
+"STR",
+"CHR",
+"VOC",
+"PHY",
+"SPC",
+"MOO",
+"SET",
+"LGT",
+"LIV"
+],
+"sections": [
+{
+"name": "Section A: Theatre roles and terminology",
+"marks": 4,
+"spag": 0,
+"choose": "all"
+},
+{
+"name": "Section B: Study of set text",
+"marks": 44,
+"spag": 0,
+"choose": "all"
+},
+{
+"name": "Section C: Live theatre production",
+"marks": 32,
+"spag": 0,
+"choose": "one"
+}
+],
+"cases": [],
+"play": {
+"title": "Salt and Static",
+"author": "Morwenna Teague",
+"setting": "1962. The kitchen of the Penrose family’s cottage on Carrick Isle, a small fishing island off the Cornish coast, on a night of violent storms.",
+"synopsis": "Act 1: Ellen Penrose, sixteen, has secretly won a place at a secretarial college in Plymouth. Her father Jack’s fishing boat, the Morning Star, fails to return as a gale hits the island, and Ellen, her mother Margaret and their neighbour Tom Hoskin, a retired fisherman, keep watch through the night by the wireless (this extract). Act 2: at dawn the lifeboat brings back Jack’s young crewman, Billy, alive, but Jack is lost. The island gathers for a memorial on the quay. Margaret, grieving, insists that Ellen must stay to help run the family’s net-mending business, and Ellen agrees. Tom quietly tells Ellen that Jack had been saving to pay for her college place. In the final scene Ellen boards the September ferry while Margaret stands alone on the quay; Margaret finally lifts her hand to wave as the light fades.",
+"characters": [
+[
+"MARGARET PENROSE",
+"forties; Jack’s wife; proud, practical and frightened"
+],
+[
+"ELLEN PENROSE",
+"sixteen; their daughter; clever and restless"
+],
+[
+"TOM HOSKIN",
+"sixties; a retired fisherman and neighbour who runs a radio set"
+]
+]
+},
+"sources": [
+{
+"key": "02",
+"label": "Question 02",
+"title": "Salt and Static – Original practice play extract created for this paper to practise AQA 8261 Section B skills",
+"intro": "Act 1, Scene 3. Close to midnight. Jack has not returned from sea and the women are listening to the wireless for news. Shaded section: lines 19–36.",
+"lines": [
+"(Night. The kitchen of the Penrose cottage. Rain hammers the single window upstage centre. A wireless set sits on a dresser upstage left. MARGARET stands at the window, a shawl clutched at her throat. ELLEN sits at the table centre stage, a letter in her hands.)",
+"MARGARET: Turn it up.",
+"ELLEN: It’s as loud as it goes, Mum.",
+"MARGARET: Then turn it louder.",
+"(ELLEN crosses upstage left to the wireless and twists the dial. A hiss of static, a fragment of a shipping forecast, then nothing.)",
+"ELLEN: There’s nothing. Just the weather, same as an hour ago.",
+"MARGARET: Your father’s been out in worse than this.",
+"ELLEN: You said that at nine o’clock.",
+"MARGARET: And it was true at nine o’clock.",
+"(A knock. TOM enters downstage right, shaking water from his oilskin. He carries a storm lantern.)",
+"TOM: Harbour’s lit. Every lamp on the quay. If the Morning Star’s within ten mile, Jack’ll see it.",
+"MARGARET: Any word on the set at your place?",
+"TOM: Coastguard called the lifeboat out at half ten. That’s all I had before my aerial went.",
+"(Silence. MARGARET turns back to the window. ELLEN quietly slips the letter under the bread tin.)",
+"TOM: (Noticing.) What’s that you’re hiding, maid?",
+"ELLEN: Nothing.",
+"TOM: Nothing with a college stamp on it.",
+"(MARGARET turns sharply.)",
+"MARGARET: What college?",
+"ELLEN: It came Tuesday. I was going to tell you both when Dad got back.",
+"MARGARET: Tell me now.",
+"ELLEN: Plymouth. The secretarial course. They’ve given me a place, and a room in a hostel. September.",
+"(MARGARET moves slowly downstage centre, keeping the table between herself and ELLEN.)",
+"MARGARET: Tonight. You choose tonight.",
+"ELLEN: I didn’t choose anything! Tom found it!",
+"TOM: I’ll go. I should go.",
+"MARGARET: Stay where you are, Tom Hoskin. You started it.",
+"(The wireless crackles. All three freeze and turn upstage left. Static. A voice too faint to make out. Then it fades.)",
+"ELLEN: (Barely audible.) Was that them?",
+"TOM: Could be anyone. Could be a trawler off the Lizard.",
+"MARGARET: (Not turning from the wireless.) Every woman on this island has waited at a window. My mother did. Her mother did. And you want to be on the first boat out.",
+"ELLEN: I want to be something other than the one who waits.",
+"(MARGARET strikes the table with her palm. The storm lantern rocks. A long pause.)",
+"MARGARET: Put the kettle on, Ellen. We’ll be up all night.",
+"(ELLEN does not move. TOM picks up the kettle himself and crosses downstage left to the range.)",
+"TOM: I’ll do it. Sit down, Margaret. Sit down, both of you.",
+"(MARGARET sits. After a moment ELLEN sits opposite her. Neither speaks. The rain grows louder. The lights fade slowly until only the glow of the wireless dial remains.)"
+],
+"kind": "play",
+"numbered": true,
+"public_domain": false
+}
+]
+},
+{
+"id": "drama-s02-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Untiered",
+"component": "Component 1: Understanding drama",
+"title": "Understanding drama",
+"calculator": false,
+"files": {
+"QP": "arts/drama/pdfs/drama-s02-p1-QP.pdf",
+"MS": "arts/drama/pdfs/drama-s02-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 5,
+"total_marks": 80,
+"label": "Original Mock Set 2 · Component 1 (2026)",
+"subject": "drama",
+"time": "1 hour 45 minutes",
+"spag": 0,
+"units": [
+"CFG",
+"POS",
+"ROL",
+"CTX",
+"STR",
+"CHR",
+"VOC",
+"PHY",
+"SPC",
+"MOO",
+"SET",
+"COS",
+"SND",
+"LIV"
+],
+"sections": [
+{
+"name": "Section A: Theatre roles and terminology",
+"marks": 4,
+"spag": 0,
+"choose": "all"
+},
+{
+"name": "Section B: Study of set text",
+"marks": 44,
+"spag": 0,
+"choose": "all"
+},
+{
+"name": "Section C: Live theatre production",
+"marks": 32,
+"spag": 0,
+"choose": "one"
+}
+],
+"cases": [],
+"play": {
+"title": "Twelve Floors Up",
+"author": "Adaeze Brennan",
+"setting": "The present day. The living room of a council flat on the twelfth floor of a tower block in Leeds. The lift is often broken.",
+"synopsis": "Act 1: fifteen-year-old Jay Campbell secretly cares for his grandmother, Nana Rose, a retired nurse who came to Britain from Jamaica in 1962 and is now living with dementia. Jay has been missing school to manage her tablets and meals. After eleven days of absence the school contacts the council, and a social worker, Ms Okafor, makes a home visit (this extract). Act 2: Jay tries harder to hide the truth, but one night Nana Rose wanders out of the flat and is found by neighbours on a freezing stairwell. At the hospital Jay finally breaks down and tells Ms Okafor everything. Ms Okafor arranges a day centre for Nana Rose and a young carers’ group for Jay, who at first refuses to go. In the final scene Jay and Nana Rose sit on the balcony at sunset; Nana Rose remembers arriving by ship at Southampton and sings the hymn she sang on the dock, and Jay records her on his phone before setting off for school the next morning.",
+"characters": [
+[
+"JAY CAMPBELL",
+"fifteen; a young carer; quick-witted, proud and exhausted"
+],
+[
+"NANA ROSE CAMPBELL",
+"seventy-eight; Jay’s grandmother; a retired nurse living with dementia; warm and funny"
+],
+[
+"MS OKAFOR",
+"forties; a council social worker; patient and observant"
+]
+]
+},
+"sources": [
+{
+"key": "02",
+"label": "Question 02",
+"title": "Twelve Floors Up – Original practice play extract created for this paper to practise AQA 8261 Section B skills",
+"intro": "Act 1, Scene 2. A weekday afternoon. Ms Okafor has arranged to visit the flat after the school reported Jay’s absences. Shaded section: lines 18–34.",
+"lines": [
+"(Late afternoon. The living room of a twelfth-floor flat. A sliding door upstage right leads to a narrow balcony. A sofa stands centre stage, facing the audience; a cluttered table with a pill organiser stands stage left. The front door is downstage left. NANA ROSE dozes on the sofa under a crocheted blanket. JAY, still in school uniform with his tie loosened, shoves dirty plates into a carrier bag.)",
+"JAY: Nana. Nana, wake up. She’ll be here in a minute.",
+"NANA ROSE: (Eyes still closed.) Who will?",
+"JAY: The lady from the council. I told you this morning.",
+"NANA ROSE: You tell me a lot of things in the morning.",
+"(The doorbell buzzes. JAY freezes, hides the carrier bag behind the sofa, smooths his hair and crosses downstage left to open the door. MS OKAFOR enters, out of breath, carrying a folder.)",
+"MS OKAFOR: Twelve floors. Is the lift ever working?",
+"JAY: Tuesdays, sometimes.",
+"MS OKAFOR: You must be Jay. And this is your grandmother?",
+"JAY: Nana Rose. She’s just resting. She’s fine. We’re both fine.",
+"MS OKAFOR: That’s good to hear. (She perches on the edge of a chair stage right and opens the folder.) Your school says you’ve missed eleven days this term.",
+"JAY: I’ve had a cold.",
+"MS OKAFOR: Eleven days of cold.",
+"JAY: It’s a bad cold.",
+"(NANA ROSE wakes, sits up and stares at MS OKAFOR with sudden delight.)",
+"NANA ROSE: Grace? Grace Adeyemi! Look at you!",
+"(JAY moves quickly to stand behind the sofa, between his grandmother and the visitor.)",
+"JAY: Nana, this is Ms Okafor. From the council.",
+"NANA ROSE: Don’t be silly. Grace and I did nights together on Ward Nine. Nineteen seventy-four. (To MS OKAFOR.) Did Sister Hughes ever forgive you for the bedpans?",
+"(MS OKAFOR glances at JAY, then closes her folder and leans forward gently.)",
+"MS OKAFOR: I’m afraid I’m not Grace, Mrs Campbell. My name is Adanna.",
+"NANA ROSE: (Laughing.) Adanna! That’s a pretty name. Grace, you never told me you had another name.",
+"JAY: (Too loud.) She does this sometimes. She’s joking. She likes jokes.",
+"MS OKAFOR: Jay, it’s all right.",
+"JAY: It’s not like – she’s not – I do everything. Her tablets, her dinner. I know which ones are the pink ones.",
+"(NANA ROSE reaches up and takes JAY’s hand without looking at him.)",
+"NANA ROSE: This one is my grandson. He makes very bad tea.",
+"JAY: (Quietly.) I make good tea, Nana.",
+"NANA ROSE: Very bad tea. But he makes it every day.",
+"(A pause. MS OKAFOR watches them. JAY lets go of his grandmother’s hand and walks upstage right to the balcony door, his back to the room.)",
+"MS OKAFOR: Who looks after you, Jay?",
+"JAY: (Not turning round.) I don’t need looking after.",
+"MS OKAFOR: Everyone needs looking after. Even the ones who do the looking after.",
+"(JAY presses his forehead against the glass. Far below, the sound of traffic and a distant siren. NANA ROSE begins to hum an old hymn, softly.)",
+"MS OKAFOR: (Writing in the folder.) I’ll come back on Thursday. I’ll take the stairs.",
+"(She exits downstage left. JAY does not move. NANA ROSE keeps humming. The lights fade.)"
+],
+"kind": "play",
+"numbered": true,
+"public_domain": false
+}
+]
+},
+{
+"id": "drama-s03-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 3,
+"year": 2026,
+"series": "Original Mock Set 3",
+"paper": "1",
+"tier": "Untiered",
+"component": "Component 1: Understanding drama",
+"title": "Understanding drama",
+"calculator": false,
+"files": {
+"QP": "arts/drama/pdfs/drama-s03-p1-QP.pdf",
+"MS": "arts/drama/pdfs/drama-s03-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 5,
+"total_marks": 80,
+"label": "Original Mock Set 3 · Component 1 (2026)",
+"subject": "drama",
+"time": "1 hour 45 minutes",
+"spag": 0,
+"units": [
+"CFG",
+"POS",
+"ROL",
+"CTX",
+"GEN",
+"STR",
+"CHR",
+"VOC",
+"PHY",
+"SPC",
+"MOO",
+"SET",
+"COS",
+"LGT",
+"SND",
+"LIV"
+],
+"sections": [
+{
+"name": "Section A: Theatre roles and terminology",
+"marks": 4,
+"spag": 0,
+"choose": "all"
+},
+{
+"name": "Section B: Study of set text",
+"marks": 44,
+"spag": 0,
+"choose": "all"
+},
+{
+"name": "Section C: Live theatre production",
+"marks": 32,
+"spag": 0,
+"choose": "one"
+}
+],
+"cases": [],
+"play": {
+"title": "The Last Turn",
+"author": "Edwin Marchbank",
+"setting": "1899. A cramped shared dressing room backstage at the Gaiety Palace, a music hall in Bradford, on its final night as a variety theatre.",
+"synopsis": "Act 1: the Gaiety Palace is to close as a music hall; its manager, Samuel Greaves, has sold it to a company that will show the new “animated pictures”. On the last night, the hall’s star, Lil Dawson, discovers that her voice is failing, and Albie, the fourteen-year-old call boy who secretly knows every one of her songs, is told he will lose his job (this extract). Act 2: Lil tries to perform her famous closing number but her voice breaks; the audience begins to jeer. Albie runs on and finishes the song, and the crowd cheers him. Greaves, moved, tears up the contract with the picture company, but the hall closes anyway a month later because of debts. The epilogue jumps to 1914: Albie, now a famous comedian about to leave to entertain troops in France, visits the empty, dusty hall and finds Lil, older and poor, sweeping the stage. They sing her song together as the lights fade.",
+"characters": [
+[
+"LIL DAWSON",
+"thirties; the music hall’s star singer; glamorous, witty and secretly frightened"
+],
+[
+"SAMUEL GREAVES",
+"fifties; the manager; a showman who has run out of money"
+],
+[
+"ALBIE FLINT",
+"fourteen; the call boy, who calls performers to the stage; quick, cheeky and stage-struck"
+]
+]
+},
+"sources": [
+{
+"key": "02",
+"label": "Question 02",
+"title": "The Last Turn – Original practice play extract created for this paper to practise AQA 8261 Section B skills",
+"intro": "Act 1, Scene 2. Twenty minutes before the final performance. Lil is preparing for her closing number. Shaded section: lines 16–33.",
+"lines": [
+"(A shared dressing room. A dressing table with a cracked mirror and gas lamps stands downstage right. A rail of costumes is upstage left, beside a battered travelling trunk. A door upstage centre leads to the stage; muffled laughter and a piano drift through it. LIL sits at the dressing table in a silk wrap, applying stage make-up. ALBIE perches on the trunk, polishing a pair of boots.)",
+"ALBIE: Twenty minutes, Miss Dawson.",
+"LIL: I heard you the first time, Albie, and the second.",
+"ALBIE: Mr Greaves says I’m to call everyone three times tonight. Last night and all.",
+"LIL: (Looking at him in the mirror.) Last night and all.",
+"(She hums a scale. On the top note her voice cracks into a rasp. She stops, presses her hand to her throat and tries again, more quietly. It cracks again.)",
+"ALBIE: Is it the smoke, miss? From the gas?",
+"LIL: It’s nothing. Fetch me some water. Warm, mind.",
+"(ALBIE goes to the door upstage centre as SAMUEL GREAVES bursts in, wearing a top hat and a loud checked waistcoat. ALBIE dodges past him and exits.)",
+"GREAVES: Lil! Full house! Standing room at the back and they’re still queuing round the corner!",
+"LIL: Come to see the funeral, have they?",
+"GREAVES: Come to see a legend. Your last turn at the Gaiety. They’ll talk about it for fifty years.",
+"LIL: They’ll talk about the pictures for fifty years, Samuel. Flickering shadows of trains.",
+"GREAVES: Don’t start. I had no choice and you know it.",
+"(ALBIE returns with a cup of water and hands it to LIL. GREAVES notices him.)",
+"GREAVES: And you, lad. The picture people won’t need a call boy. Nobody to call. I’ll give you a shilling extra tonight, but after that you’re finished.",
+"(ALBIE stands very still. LIL watches him in the mirror.)",
+"ALBIE: But I know the shows, sir. Every turn. Every song.",
+"GREAVES: Then sing for your supper somewhere else.",
+"(GREAVES crosses to the costume rail upstage left and starts pulling out LIL’s spangled gown.)",
+"LIL: Every song, Albie?",
+"ALBIE: (Quietly.) Yours too, miss. I listen from the wings.",
+"LIL: Go on then. The last verse of “The Lamplighter’s Girl”.",
+"(ALBIE hesitates, then sings two lines, clear and true. GREAVES stops, the gown over his arm.)",
+"GREAVES: Well, I’ll be blowed.",
+"(LIL stands, moves slowly downstage centre and tries the same two lines. Her voice cracks badly. Silence.)",
+"LIL: (Not turning round.) Don’t say anything, Samuel.",
+"GREAVES: Lil – how long?",
+"LIL: A month. Maybe more. I thought I could get through tonight. Just tonight.",
+"(GREAVES drops the gown on the trunk and crosses towards her, then stops, unsure. ALBIE looks from one to the other.)",
+"GREAVES: Two thousand people out there, Lil.",
+"LIL: (Turning, with a brilliant, false smile.) Then we had better give them a show. Albie – my gown. Samuel – get out.",
+"(GREAVES hesitates, then exits upstage centre. ALBIE holds out the gown. LIL stares at her reflection in the cracked mirror.)",
+"ALBIE: Ten minutes, Miss Dawson.",
+"LIL: (Softly, still looking at the mirror.) Stay in the wings tonight, Albie. Right at the front. Whatever happens.",
+"(From the stage, the piano strikes up a jaunty tune. Blackout.)"
+],
+"kind": "play",
+"numbered": true,
+"public_domain": false
+}
+]
+}
+]
+}
