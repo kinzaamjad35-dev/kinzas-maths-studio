@@ -23,6 +23,8 @@ const Banks = (() => {
       subjects: { "physical-education": ["Physical Education", "🏃"], "design-technology": ["Design and Technology", "🛠️"], "food-nutrition": ["Food Preparation and Nutrition", "🍳"] } },
     arts: { title: "Arts & Media", ico: "🎭", blurb: "Original AQA-style GCSE Media Studies (8572), Drama (8261) and Art and Design (8201) mock papers. Media Studies: Paper 1 (Media One: Section A media language and representations, Section B media industries and audiences) and Paper 2 (Media Two: Section A television, Section B newspapers, online, social and participatory media and music videos), 84 marks and 1 hour 30 minutes each — with fictional brands, programmes, artists and audience figures, original advert, magazine-cover, front-page, film-poster, social-media, storyboard, ownership and audience-chart stimuli, worked audience, engagement and front-page calculations, checked UK regulator facts (Ofcom, IPSO, ASA, BBFC, PEGI) and media theories, AO1/AO2 levels for every 8-, 9-, 12- and 20-mark question and Grade 8–9 model answers. Drama: Component 1 (Understanding drama), 80 marks and 1 hour 45 minutes — Section A theatre roles and terminology (4 multiple-choice marks), Section B four questions on an original practice play extract with a shaded section and whole-play synopsis (44 marks), and Section C one 32-mark live theatre question chosen from three — with original stage-position grids, staging floor plans, lighting rigs, ground plans and costume sketches, checked stage-position and theatre-role facts, four-level AO3/AO4 mark schemes and Grade 8–9 model answers. Art and Design: Component 2-style Externally set assignments (Art, craft and design), 96 marks over a preparatory period and 10 hours of supervised time — seven original starting points per set and four 24-mark tasks (AO1 Develop, AO2 Refine, AO3 Record, AO4 Present) — with original composition grids, colour wheels, tonal scales, chiaroscuro, perspective, layout-grid, textile-repeat, orthographic and camera-exposure diagrams, checked colour, perspective, photography, printmaking, ceramics and textile facts, six-band AO1–AO4 mark schemes and illustrative Grade 8–9 responses.",
       subjects: { "media-studies": ["Media Studies", "🎬"], "drama": ["Drama", "🎭"], "art-design": ["Art & Design", "🎨"] } },
+    languages: { title: "Languages", ico: "🌐", blurb: "Original AQA-style GCSE language mock papers. Urdu (8648): Paper 3 Reading (Foundation 45 minutes, Higher 1 hour; 60 marks each — Section A questions in English, Section B questions in Urdu, Section C translation into English) and Paper 4 Writing (Foundation 1 hour, 50 marks; Higher 1 hour 15 minutes, 60 marks — photo card, short and structured writing, open-ended writing and translation into Urdu), with answer keys, chunk-by-chunk translation grids, AQA-style writing grids and Grade 8–9 model answers in Urdu.",
+      subjects: { urdu: ["Urdu", "🇵🇰"] } },
   };
   const GROUP_OF = {}, NAMES = {}, ICON = {};
   for (const [g, G] of Object.entries(GROUPS)) for (const [s, [n, i]] of Object.entries(G.subjects)) { GROUP_OF[s] = g; NAMES[s] = n; ICON[s] = i; }
@@ -57,7 +59,8 @@ const Banks = (() => {
     });
   }
   // allow a small whitelist of formatting tags (and trace-table markup in Computer Science mark schemes); everything else stays escaped
-  const html = (s) => esc(String(s == null ? "" : s)).replace(/&lt;(\/?)(b|i|br|sub|sup|p|ul|li|code|table|tr|td|th)\s*\/?&gt;/g, "<$1$2>").replace(/&lt;table class=&quot;qt trace&quot;&gt;/g, '<table class="qt trace">').replace(/&amp;(#x?[0-9a-f]+|[a-z]+);/gi, "&$1;");
+  const html = (s) => esc(String(s == null ? "" : s)).replace(/&lt;(\/?)(b|i|br|sub|sup|p|ul|li|code|table|tr|td|th)\s*\/?&gt;/g, "<$1$2>").replace(/&lt;table class=&quot;qt trace&quot;&gt;/g, '<table class="qt trace">').replace(/&amp;(#x?[0-9a-f]+|[a-z]+);/gi, "&$1;")
+    .replace(/&lt;(span|div) dir=&quot;rtl&quot; lang=&quot;ur&quot; class=&quot;ur&quot;&gt;/g, '<$1 dir="rtl" lang="ur" class="ur">').replace(/&lt;\/(span|div)&gt;/g, "</$1>");
   function levelsBox(levels, title, marks) {
     return h("div", { class: "lvbox" }, title ? h("div", { class: "small", style: { fontWeight: "bold", margin: "6px 0 2px" } }, `${title} · ${marks} marks`) : null,
       [...levels].sort((a, b) => b.level - a.level).filter((l) => l.level > 0).map((l) => h("div", { class: "small", style: { margin: "4px 0" } }, h("b", {}, (l.min === l.max ? `${l.min} mark${l.min === 1 ? "" : "s"}` : `Level ${l.level} (${l.min}–${l.max} marks)`) + (l.title ? " · " + l.title : "") + ": "), l.desc)));
@@ -109,7 +112,7 @@ const Banks = (() => {
   function card(q, d, subject) {
     const p = d.byId[q.paper];
     const eng = !d.tiered && !d.parts;
-    const c = h("div", { class: "card qcard orig sci-q", "data-qid": q.id });
+    const c = h("div", { class: "card qcard orig sci-q" + (d.meta.rtl ? " rtl-" + (d.meta.lang || "ur") : ""), "data-qid": q.id });
     const panels = {};
     const panel = (key, title, build) => { const el = h("div", { class: "opanel hidden" }); panels[key] = { el, build, built: false, title }; return el; };
     const toggle = (key) => { const pn = panels[key]; if (!pn.built) { pn.el.append(h("div", { class: "opanel-h" }, pn.title), pn.build()); pn.built = true; } pn.el.classList.toggle("hidden"); };
@@ -124,7 +127,7 @@ const Banks = (() => {
       h("div", { class: "small", style: { fontWeight: "bold", marginTop: "6px" } }, `${x.label} · ${x.marks} marks`), x.model_answer.map((y) => h("p", { html: html(y) })))))) : null;
     const tips = panel("tips", "⚠️ Common mistakes & tip", () => h("div", {}, h("ul", {}, (q.mistakes || []).map((m) => h("li", { html: html(m) }))), h("p", { class: "small" }, h("b", {}, "Exam tip: "), html(q.examiner || q.tip || ""))));
     const tags = d.parts
-      ? [h("span", { class: "tag y" }, q.marks + (q.marks === 1 ? " mark" : " marks")), h("span", { class: "tag g" }, "Grade " + q.grade_band), q.has_stretch ? h("span", { class: "tag H" }, "Grade 8–9 stretch") : null,
+      ? [q.tier && q.tier !== "Untiered" ? h("span", { class: "tag " + q.tier[0] }, q.tier) : null, h("span", { class: "tag y" }, q.marks + (q.marks === 1 ? " mark" : " marks")), h("span", { class: "tag g" }, "Grade " + q.grade_band), q.has_stretch ? h("span", { class: "tag H" }, "Grade 8–9 stretch") : null,
         q.parts.some((x) => x.model) ? h("span", { class: "tag" }, "Write code") : null, q.has_extended ? h("span", { class: "tag H" }, Math.max(...q.parts.filter((x) => x.levels).map((x) => x.marks - (x.spag || 0))) + "-mark question" + (q.spag ? " (+" + q.spag + " SPaG)" : q.parts.some((x) => x.spag_shared) ? " (SPaG assessed)" : "")) : null,
         q.case ? h("span", { class: "tag" }, (d.meta.group === "humanities" || d.meta.group === "social" ? "Resource: " : "Case study: ") + q.case) : q.section && pModels.length === 0 && d.meta.group === "business" ? h("span", { class: "tag" }, "Section " + q.section) : null]
       : eng
@@ -167,8 +170,8 @@ const Banks = (() => {
     const hasCode = d.questions.some((q) => (q.parts || []).some((x) => x.model));
     const bar = h("div", { class: "row", style: { flexWrap: "wrap", gap: "12px", margin: "6px 0 12px" } },
       sel("sci-unit", d.meta.unit_label || (d.tiered ? "Topic" : "Skill"), [["", d.meta.unit_label ? "All " + d.meta.unit_label.toLowerCase() + "s" : d.tiered ? "All topics" : "All skills"], ...units.map(([k, v]) => [k, d.tiered ? k + " " + v : v])], "unit"),
-      d.tiered ? sel("sci-tier", "Tier", [["", "Both tiers"], ["Foundation", "Foundation"], ["Higher", "Higher"]], "tier")
-        : sel("sci-paper", "Paper", (() => { const ps = [...new Set(d.papers.map((p) => p.paper))].sort(); return [["", ps.length === 2 ? "Both papers" : "All papers"], ...ps.map((p) => [p, "Paper " + p])]; })(), "paper"),
+      d.tiered || d.meta.tiers ? sel("sci-tier", "Tier", [["", "Both tiers"], ["Foundation", "Foundation"], ["Higher", "Higher"]], "tier") : null,
+      d.tiered ? null : sel("sci-paper", "Paper", (() => { const ps = [...new Set(d.papers.map((p) => p.paper))].sort(); return [["", ps.length === 2 ? "Both papers" : "All papers"], ...ps.map((p) => [p, "Paper " + p])]; })(), "paper"),
       sel("sci-band", "Grade", [["", "All grades"], ...bands.map((b) => [b, "Grade " + b])], "band"),
       d.tiered ? h("label", { class: "small" }, (() => { const cb = h("input", { type: "checkbox", id: "sci-ext", onchange: (e) => { f.ext = e.target.checked; st.limit = 20; render(); } }); cb.checked = f.ext; return cb; })(), " " + (d.meta.ext_label || "6-mark questions only")) : null,
       d.parts && !hasCode ? h("label", { class: "small" }, (() => { const cb = h("input", { type: "checkbox", id: "sci-ext", onchange: (e) => { f.ext = e.target.checked; st.limit = 20; render(); } }); cb.checked = f.ext; return cb; })(), " " + (d.meta.ext_label || "Extended-writing (6-mark and longer) questions only")) : null,
