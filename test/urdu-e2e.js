@@ -31,7 +31,7 @@ const cardIdx = (page, id) => page.$$eval('.sci-q', (c, id) => c.findIndex((x) =
     ok(await page.$eval('#nav-languages', (b) => /🌐/.test(b.textContent) && /Languages/.test(b.textContent)).catch(() => false), 'nav: 🌐 Languages button');
     ok(await page.$('#nav-humanities') && await page.$('#nav-arts') && await page.$('#nav-science'), 'nav: Humanities, Arts & Media and Science screens still present');
     await page.click('#nav-languages'); await page.waitForSelector(CHIP);
-    ok((await page.$$('#sci-subjects .chip')).length === 1 && await page.$eval(CHIP, (e) => /🇵🇰/.test(e.textContent) && /Urdu \(8648\)/.test(e.textContent)), 'Languages screen: 🇵🇰 Urdu (8648) chip');
+    ok((await page.$$('#sci-subjects .chip')).length === 2 && await page.$eval(CHIP, (e) => /🇵🇰/.test(e.textContent) && /Urdu \(8648\)/.test(e.textContent)), 'Languages screen: 🇵🇰 Urdu (8648) chip (2 language chips)');
     ok(await page.evaluate(() => /Paper 3 Reading/.test(document.body.textContent) && /Paper 4 Writing/.test(document.body.textContent)), 'blurb describes Paper 3 Reading and Paper 4 Writing');
     await openUr(page);
     await page.click('#sci-tab-papers'); await page.waitForSelector('#sci-papers tr[data-paper^="urdu-"]');

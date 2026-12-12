@@ -1,0 +1,104 @@
+// French (8658) bank — API test (🌐 Languages, second language bank after Urdu): catalogue, free sample, locks, plan entitlement, tutor access, paper structure as served. No browser.
+import { spawn } from 'node:child_process';
+import crypto from 'node:crypto';
+import { readFileSync } from 'node:fs';
+const port = 8900 + Math.floor(Math.random() * 300), BASE = 'http://127.0.0.1:' + port;
+const ADMIN = 'admin1@demo.test', ADMIN_PW = process.env.DEMO_ADMIN_PASSWORD || (process.env.DEMO_ADMIN_PASSWORD = crypto.randomBytes(12).toString('hex'));
+const env = { ...process.env }; delete env.GEMINI_API_KEY; delete env.XAI_API_KEY;
+const srv = spawn('node', ['dev/serve.mjs'], { env: { ...env, AI_PROVIDER: 'mock', PORT: String(port), ADMIN_EMAILS: ADMIN }, stdio: ['ignore', 'pipe', 'inherit'] });
+await new Promise(r => srv.stdout.on('data', d => /dev server/.test(d) && r()));
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) { pass++; console.log('PASS', m); } else { fail++; console.log('FAIL', m); } };
+async function call(path, { token, body } = {}) {
+  const h = {}; if (token) h.Authorization = 'Bearer ' + token; if (body) h['Content-Type'] = 'application/json';
+  const r = await fetch(BASE + path, { method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(body) : undefined, redirect: 'manual' });
+  let j = null; try { j = await r.json(); } catch {}
+  return { status: r.status, j };
+}
+const rnd = crypto.randomBytes(3).toString('hex');
+const S = 'french';
+const CQ = `/api/content/languages/${S}/original_questions.json`, CP = `/api/content/languages/${S}/original_papers.json`;
+const RQ = '/api/content/humanities/religious-studies-b/original_questions.json';
+const ACC = /[éèêàâçùûôîœ]/;
+try {
+  const FULL = JSON.parse(readFileSync(`data/languages/${S}/original_questions.json`, 'utf8'));
+  const PAPERS = JSON.parse(readFileSync(`data/languages/${S}/original_papers.json`, 'utf8')).papers;
+  const RSB = JSON.parse(readFileSync('data/humanities/religious-studies-b/original_questions.json', 'utf8'));
+  const TOT = { '3F': 60, '3H': 60, '4F': 50, '4H': 60 }, TIME = { '3F': '45 minutes', '3H': '1 hour', '4F': '1 hour', '4H': '1 hour 15 minutes' };
+  const PAT = { '3F': '6,6,6,10,8,7,8,9', '3H': '10,8,6,6,6,7,8,9', '4F': '8,16,10,16', '4H': '16,32,12' };
+  const K = (p) => p.paper + p.tier[0];
+  ok(PAPERS.length === 8 && PAPERS.reduce((a, p) => a + p.total_marks, 0) === 460 && PAPERS.every(p => p.total_marks === TOT[K(p)]) && FULL.length === 46, 'French bank: 8 papers (2 sets × Reading F/H + Writing F/H), 460 marks, 46 questions');
+  ok(FULL.reduce((a, q) => a + q.parts.length, 0) === 176, 'French bank: 176 parts');
+  const cat = (await call('/api/catalog')).j;
+  const ur = cat.subjects.find(s => s.id === S);
+  ok(ur && ur.available === true && ur.spec === '8658' && ur.name === 'French', 'catalogue: French (8658) is available');
+  ok(['urdu', 'religious-studies-b', 'history', 'drama', 'art-design', 'business', 'maths', 'biology', 'computer-science'].every(s => cat.subjects.find(x => x.id === s).available === true), 'catalogue: earlier subjects still available');
+  const pw = crypto.randomBytes(9).toString('hex');
+  const su = async (n) => (await call('/api/auth/signup', { body: { email: `french-${n}-${rnd}@demo.test`, password: pw, name: n } })).j.token;
+  const T = await su('free');
+  ok((await call(CP)).status === 401, 'French content needs sign-in');
+  const sq = (await call(CQ, { token: T })).j, sp = (await call(CP, { token: T })).j;
+  const set1 = FULL.filter(q => q.set === 1);
+  ok(sq.length === set1.length && set1.length === 23 && sq.every(q => q.set === 1), `free tier: French sample is Mock Set 1 (${sq.length} of ${FULL.length} questions)`);
+  ok(sp.papers.filter(p => !p.locked).length === 4 && sp.papers.filter(p => p.locked).length === 4, 'free tier: Set 1 papers (4: Reading F/H, Writing F/H) open, Set 2 (4) locked');
+  ok(sp.tiered === false && sp.tiers.join() === 'Foundation,Higher' && sp.layout === 'parts' && sp.group === 'languages' && sp.spec_code === '8658' && sp.rtl === false && sp.lang === 'fr', 'papers file: multi-part, Foundation/Higher, left-to-right French bank in the languages group');
+  ok(Object.keys(sp.units).length === 12 && Object.keys(sp.themes).length === 3, 'all 12 topics in 3 themes listed');
+  ok(sp.papers.every(p => p.time === TIME[K(p)] && p.calculator === false), 'paper times: Reading F 45 min / H 1 hour; Writing F 1 hour / H 1 hour 15 minutes');
+  ok(sp.papers.filter(p => p.paper === '3').every(p => p.sections.map(x => x.marks).join() === '36,15,9'), 'Reading sections: A (English) 36, B (French) 15, C (translation) 9');
+  const free1 = sp.papers.find(p => !p.locked && p.paper === '3'), locked = sp.papers.find(p => p.locked);
+  ok((await call('/api/file-url?path=' + encodeURIComponent(free1.files.QP), { token: T })).status === 200, 'free French question paper opens');
+  ok((await call('/api/file-url?path=' + encodeURIComponent(free1.files.MS), { token: T })).status === 200, 'free French mark scheme opens');
+  ok((await call('/api/file-url?path=' + encodeURIComponent(sq[0].images[0]), { token: T })).status === 200, 'free question image opens');
+  const lk = await call('/api/file-url?path=' + encodeURIComponent(locked.files.QP), { token: T });
+  ok(lk.status === 402 && lk.j.code === 'LOCKED' && lk.j.subject === S && /French/.test(lk.j.error), 'locked French paper → 402 LOCKED (subject french)');
+  const lockedQ = FULL.find(q => q.paper === locked.id);
+  ok((await call('/api/file-url?path=' + encodeURIComponent(lockedQ.images[0]), { token: T })).status === 402, 'locked French question image refused');
+  ok((await call(`/api/content/humanities/${S}/original_papers.json`, { token: T })).status === 404, 'French bank is not served under another group');
+  ok((await call(`/api/file-url?path=languages/${S}/pdfs/../../../codes.json`, { token: T })).status === 400, 'file path traversal refused');
+  const AT = (await call('/api/auth/login', { body: { email: ADMIN, password: ADMIN_PW } })).j.token;
+  const pay = async (tok, subjects, plan = 's1') => {
+    const p = await call('/api/payments', { token: tok, body: { plan, ai: false, subjects, method: 'bank', txn_id: 'TXN' + crypto.randomBytes(3).toString('hex') } });
+    const ov = (await call('/api/admin/overview', { token: AT })).j;
+    return (await call(`/api/admin/payments/${ov.payments.find(x => x.ref === p.j.ref).id}/confirm`, { token: AT, body: { mode: 'activate' } })).j;
+  };
+  const U = await su('fr');
+  ok((await pay(U, [S])).activated, 'French plan activated');
+  const uq = (await call(CQ, { token: U })).j, up = (await call(CP, { token: U })).j;
+  ok(uq.length === FULL.length && up.papers.every(p => !p.locked), `French plan: all ${uq.length} questions and 8 papers open`);
+  ok((await call('/api/file-url?path=' + encodeURIComponent(locked.files.MS), { token: U })).status === 200, 'French plan opens a previously locked mark scheme');
+  ok((await call(RQ, { token: U })).j.length === RSB.filter(q => q.set === 1).length, 'French plan does NOT unlock Religious Studies B');
+  const R = await su('rsb'); await pay(R, ['religious-studies-b']);
+  ok((await call(CQ, { token: R })).j.length === set1.length, 'Religious Studies B plan does NOT unlock French');
+  const S5 = await su('five');
+  ok((await pay(S5, ['maths', 'english-lang', 'history', 'religious-studies-b', S], 's5')).activated, 'five-subject plan with French activated');
+  ok((await call(CQ, { token: S5 })).j.length === FULL.length, 'five-subject plan opens French');
+  const ALL = await su('all');
+  ok((await pay(ALL, [], 'all')).activated && (await call(CQ, { token: ALL })).j.length === FULL.length, 'All-subjects plan has French');
+  ok((await call(CQ, { token: AT })).j.length === FULL.length, 'tutor/admin sees the full French bank');
+  for (const p of up.papers) {
+    const qs = uq.filter(q => q.paper === p.id);
+    ok(qs.map(q => q.marks).join() === PAT[K(p)] && qs.reduce((a, q) => a + q.marks, 0) === p.total_marks, `${p.id}: question marks ${PAT[K(p)]} = ${p.total_marks}`);
+    ok(qs.every(q => q.tier === p.tier && q.rtl === false && q.lang === 'fr'), `${p.id}: every question tagged ${p.tier}, French (left-to-right)`);
+    ok(qs.every(q => q.choice ? q.parts.length === 2 && q.parts.every(x => x.marks === q.marks) : q.parts.reduce((a, x) => a + x.marks, 0) === q.marks), `${p.id}: parts add up (choice tasks: either part = question marks)`);
+    const th = new Set(qs.flatMap(q => q.units.map(u => u[1])));
+    ok(th.size === 3, `${p.id}: covers Themes 1, 2 and 3`);
+  }
+  const parts = uq.flatMap(q => q.parts);
+  ok(parts.filter(x => x.qtype === 'mcq').every(x => x.options.length === 4 && 'ABCD'.includes(x.answer)), 'four-option multiple-choice items with one answer');
+  ok(parts.filter(x => x.qtype === 'tfn').every(x => ['T', 'F', 'NM'].includes(x.answer)) && parts.filter(x => x.qtype === 'tfn').length === 24, 'True / False / Not mentioned items (24)');
+  ok(parts.filter(x => x.qtype === 'trans_in').length === 4 && parts.filter(x => x.qtype === 'trans_in').every(x => x.marks === 9 && x.markscheme.length === 9), 'reading translations: 9 chunks × 1 mark');
+  const to = parts.filter(x => x.qtype === 'trans_out');
+  ok(to.length === 4 && to.every(x => [10, 12].includes(x.marks) && x.markscheme.length * 2 === x.marks && x.markscheme.some(m => ACC.test(m.answer))), 'writing translations into French: 5 × 2 (F) / 6 × 2 (H) chunk grids with accented French model answers');
+  const wr = parts.filter(x => x.qtype === 'writing');
+  ok(wr.length === 14 && wr.every(x => x.grids && x.grids.reduce((a, g) => a + g.marks, 0) === x.marks && x.model_answer.some(m => ACC.test(m))), 'writing tasks: AQA-style grids and Grade 8–9 French model answers (14)');
+  ok(wr.filter(x => x.marks === 32).every(x => x.grids.map(g => g.title + g.marks).join() === 'Content15,Range of language12,Accuracy5'), '32-mark tasks: Content 15 + Range 12 + Accuracy 5');
+  ok(wr.filter(x => x.marks === 16).every(x => x.grids.map(g => g.title + g.marks).join() === 'Content10,Quality of language6'), '16-mark tasks: Content 10 + Quality of language 6');
+  ok(parts.filter(x => x.qtype === 'photo').length === 2 && uq.filter(q => q.common).length === 12, 'photo cards (2) and F/H common items (6 pairs)');
+  ok(uq.every(q => q.hint && q.mistakes.length >= 2 && q.solution.length === q.parts.length && q.images.length >= 1 && q.parts.every(x => x.grids || x.markscheme.length)), 'every question: hint, mistakes, explanation per part, mark scheme, images');
+  const txt = JSON.stringify(uq);
+  ok(!/dir=\\"rtl\\"/.test(txt) && !/[\u0600-\u06FF]/.test(txt) && !/\ufffd|Ã©|â€/.test(txt) && /«\u00a0/.test(txt) && /\u00a0\?/.test(txt) && /’/.test(txt) && ACC.test(txt), 'French served left-to-right with accents, guillemets, no-break spaces and curly apostrophes, no mojibake or replacement characters');
+  ok(!/\bAQA Education\b|© AQA|8658\/[RW]|AIza|sk-[A-Za-z0-9]{20}|xai-[A-Za-z0-9]{20}|\$/.test(JSON.stringify([uq, up])), 'no AQA copyright text, paper codes, dollar signs or keys in served French data');
+  ok(new Set(uq.map(q => q.id)).size === 46 && uq.every(q => q.id.startsWith('french-')), 'unique french- question ids');
+} catch (e) { fail++; console.log('FAIL exception', e.stack); }
+console.log(`\n${pass} passed, ${fail} failed`);
+srv.kill(); process.exit(fail ? 1 : 0);
