@@ -1,0 +1,283 @@
+{
+"subject": "media-studies",
+"board": "AQA",
+"spec_code": "8572",
+"created": 2026,
+"tiered": false,
+"group": "arts",
+"layout": "parts",
+"unit_label": "Topic",
+"source_note": "All questions, media products, brands, programmes, artists, owners, audience figures and data are original and fictional; every stimulus (print adverts, magazine covers, newspaper front pages, film posters, web and social media pages, storyboards, ownership charts and audience charts) is an original illustrative media product created for these papers. Every calculation (means, totals, percentages, percentage change, engagement rates and front-page image areas), every figure, and every UK regulator and media-theory attribution has been checked automatically.",
+"units": {
+"SEM": "Media language: semiotics (signs, denotation and connotation)",
+"CHO": "Media language: choices of media language and genre",
+"NAR": "Media language: narrative theory",
+"TEC": "Media language: technology and media products",
+"CON": "Media language: codes and conventions",
+"RRE": "Representations: selection, construction and reality",
+"RGE": "Representations: gender and feminist perspectives",
+"RCH": "Representations: producers’ choices and audience positioning",
+"RST": "Representations: stereotypes and misrepresentation",
+"RVI": "Representations: viewpoints, ideology and contexts",
+"NPR": "Industries: the nature of media production",
+"OWN": "Industries: ownership and integration",
+"CNV": "Industries: convergence",
+"FUN": "Industries: funding models",
+"GLO": "Industries: commercial and global industries",
+"REG": "Industries: regulation",
+"DIG": "Industries: digital technologies",
+"ATH": "Audiences: theoretical perspectives (active and passive, uses and gratifications)",
+"ARA": "Audiences: range of audiences",
+"ATA": "Audiences: targeting and marketing",
+"ACA": "Audiences: categorisation (geographic, demographic, psychographic)",
+"AMT": "Audiences: media technologies",
+"AIN": "Audiences: interpretations (reception theory)",
+"APR": "Audiences: media practices and participation",
+"ARS": "Audiences: responses, effects and contexts"
+},
+"extra": "every question has a hint, worked explanation and mark scheme; calculations have worked solutions; longer short-answer questions have full-mark answers, and every 8-, 9-, 12- and 20-mark question has AO1/AO2 levels of response, indicative content and a Grade 8–9 model answer.",
+"ext_label": "8-, 9-, 12- and 20-mark extended questions only",
+"papers": [
+{
+"id": "media-s01-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Untiered",
+"component": "Media One: media language, representations, industries and audiences",
+"title": "Media One: media language, representations, industries and audiences",
+"calculator": true,
+"files": {
+"QP": "arts/media-studies/pdfs/media-s01-p1-QP.pdf",
+"MS": "arts/media-studies/pdfs/media-s01-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 6,
+"total_marks": 84,
+"label": "Original Mock Set 1 · Paper 1 (2026)",
+"subject": "media-studies",
+"time": "1 hour 30 minutes",
+"spag": 0,
+"units": [
+"SEM",
+"TEC",
+"CON",
+"RRE",
+"RGE",
+"RCH",
+"RST",
+"RVI",
+"NPR",
+"OWN",
+"CNV",
+"FUN",
+"REG",
+"ATH",
+"ARA",
+"ACA",
+"AIN",
+"APR",
+"ARS"
+],
+"sections": [
+{
+"name": "Section A: Media language and media representations",
+"marks": 42,
+"spag": 0
+},
+{
+"name": "Section B: Media industries and media audiences",
+"marks": 42,
+"spag": 0
+}
+],
+"cases": []
+},
+{
+"id": "media-s01-p2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "2",
+"tier": "Untiered",
+"component": "Media Two: television, newspapers, online, social and participatory media and music videos",
+"title": "Media Two: television, newspapers, online, social and participatory media and music videos",
+"calculator": true,
+"files": {
+"QP": "arts/media-studies/pdfs/media-s01-p2-QP.pdf",
+"MS": "arts/media-studies/pdfs/media-s01-p2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 6,
+"total_marks": 84,
+"label": "Original Mock Set 1 · Paper 2 (2026)",
+"subject": "media-studies",
+"time": "1 hour 30 minutes",
+"spag": 0,
+"units": [
+"CHO",
+"NAR",
+"TEC",
+"CON",
+"RRE",
+"RGE",
+"NPR",
+"CNV",
+"FUN",
+"GLO",
+"REG",
+"DIG",
+"ARA",
+"ATA",
+"AMT",
+"AIN",
+"APR"
+],
+"sections": [
+{
+"name": "Section A: Television",
+"marks": 42,
+"spag": 0
+},
+{
+"name": "Section B: Newspapers, online, social and participatory media and music videos",
+"marks": 42,
+"spag": 0
+}
+],
+"cases": []
+},
+{
+"id": "media-s02-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Untiered",
+"component": "Media One: media language, representations, industries and audiences",
+"title": "Media One: media language, representations, industries and audiences",
+"calculator": true,
+"files": {
+"QP": "arts/media-studies/pdfs/media-s02-p1-QP.pdf",
+"MS": "arts/media-studies/pdfs/media-s02-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 6,
+"total_marks": 84,
+"label": "Original Mock Set 2 · Paper 1 (2026)",
+"subject": "media-studies",
+"time": "1 hour 30 minutes",
+"spag": 0,
+"units": [
+"SEM",
+"CHO",
+"NAR",
+"CON",
+"RRE",
+"RGE",
+"RCH",
+"RST",
+"RVI",
+"NPR",
+"OWN",
+"CNV",
+"GLO",
+"REG",
+"DIG",
+"ARA",
+"ATA",
+"ACA",
+"AMT"
+],
+"sections": [
+{
+"name": "Section A: Media language and media representations",
+"marks": 42,
+"spag": 0
+},
+{
+"name": "Section B: Media industries and media audiences",
+"marks": 42,
+"spag": 0
+}
+],
+"cases": []
+},
+{
+"id": "media-s02-p2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "2",
+"tier": "Untiered",
+"component": "Media Two: television, newspapers, online, social and participatory media and music videos",
+"title": "Media Two: television, newspapers, online, social and participatory media and music videos",
+"calculator": true,
+"files": {
+"QP": "arts/media-studies/pdfs/media-s02-p2-QP.pdf",
+"MS": "arts/media-studies/pdfs/media-s02-p2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 6,
+"total_marks": 84,
+"label": "Original Mock Set 2 · Paper 2 (2026)",
+"subject": "media-studies",
+"time": "1 hour 30 minutes",
+"spag": 0,
+"units": [
+"CHO",
+"TEC",
+"CON",
+"RGE",
+"RCH",
+"RST",
+"RVI",
+"NPR",
+"OWN",
+"FUN",
+"REG",
+"DIG",
+"ATH",
+"ATA",
+"AMT",
+"AIN",
+"APR",
+"ARS"
+],
+"sections": [
+{
+"name": "Section A: Television",
+"marks": 42,
+"spag": 0
+},
+{
+"name": "Section B: Newspapers, online, social and participatory media and music videos",
+"marks": 42,
+"spag": 0
+}
+],
+"cases": []
+}
+]
+}

@@ -1,0 +1,128 @@
+// Browser test: new 🎭 Arts & Media screen with the Media Studies (8572) chip, for a free student and a Media-plan student. Never prints codes/passwords/keys.
+const puppeteer = require('puppeteer-core'); const { spawn } = require('child_process'); const crypto = require('crypto'); const fs = require('fs'); const path = require('path');
+const SHOTS = process.env.SHOTS || '/workspace/nms-accounts-shots'; fs.mkdirSync(SHOTS, { recursive: true });
+const ADMIN = 'admin1@demo.test', ADMIN_PW = crypto.randomBytes(12).toString('hex'), PW = crypto.randomBytes(9).toString('hex'), rnd = crypto.randomBytes(3).toString('hex');
+const S = 'media-studies', CHIP = `#sci-subjects .chip[data-subject="${S}"]`;
+const Q = JSON.parse(fs.readFileSync(path.join(__dirname, '..', `data/arts/${S}/original_questions.json`), 'utf8'));
+const FULL = Q.length, S1 = Q.filter((q) => q.set === 1);
+let BASE, srv, pass = 0, fail = 0; const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const ok = (c, m) => { if (c) { pass++; console.log('PASS', m); } else { fail++; console.log('FAIL', m); } };
+async function ready(page) { await page.waitForFunction('window.__ready === true', { timeout: 60000 }); await sleep(400); }
+const count = (page) => page.$eval('#sci-count', (e) => parseInt(e.textContent, 10));
+const imgOk = (el, sel) => el.$eval(sel, (i) => new Promise((r) => (i.complete ? r(i.naturalWidth > 100) : (i.onload = () => r(i.naturalWidth > 100), i.onerror = () => r(false))))).catch(() => false);
+async function openMedia(page) {
+  await page.click('#nav-arts'); await page.waitForSelector(CHIP, { timeout: 10000 });
+  await page.click(CHIP);
+  await page.waitForFunction((s) => document.querySelector(`#sci-subjects .chip.on[data-subject="${s}"]`) && document.querySelector('#sci-tab-papers'), { timeout: 10000 }, S);
+}
+const cardIdx = (page, id) => page.$$eval('.sci-q', (c, id) => c.findIndex((x) => x.dataset.qid === id), id);
+const msText = (card) => card.$eval('.opanel:not(.hidden) table.mst', (t) => t.textContent).catch(() => '');
+(async () => {
+  const port = 9600 + Math.floor(Math.random() * 90); BASE = 'http://127.0.0.1:' + port + '/';
+  const env = { ...process.env, PORT: String(port), ADMIN_EMAILS: ADMIN, DEMO_ADMIN_PASSWORD: ADMIN_PW, AI_PROVIDER: 'mock' }; delete env.GEMINI_API_KEY; delete env.XAI_API_KEY;
+  srv = spawn('node', ['dev/serve.mjs'], { cwd: path.join(__dirname, '..'), env, stdio: ['ignore', 'pipe', 'inherit'] });
+  await new Promise((r) => srv.stdout.on('data', (d) => /dev server/.test(d) && r()));
+  const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox'] });
+  const errs = [];
+  const mk = async (w = 1400, h = 900) => { const c = await browser.createBrowserContext(); const p = await c.newPage(); await p.setViewport({ width: w, height: h }); p.on('pageerror', (e) => { errs.push(e.message); console.log('  [pageerror]', String(e.message).slice(0, 200)); }); p.on('dialog', (d) => d.accept()); return p; };
+  const signUp = async (page, email) => { await page.goto(BASE, { waitUntil: 'networkidle2' }); await page.waitForSelector('#acct-email'); await page.click('#acct-switch'); await page.type('#acct-name', 'Media Student'); await page.type('#acct-email', email); await page.type('#acct-password', PW); await page.click('#acct-submit'); await ready(page); };
+  try {
+    const page = await mk();
+    await signUp(page, `media-free-${rnd}@preview.kms`);
+    ok(await page.$eval('#nav-arts', (b) => /🎭/.test(b.textContent) && /Arts & Media/.test(b.textContent)).catch(() => false), 'nav: new 🎭 Arts & Media button');
+    ok(await page.$('#nav-practical') && await page.$('#nav-statistics') && await page.$('#nav-social') && await page.$('#nav-humanities'), 'nav: Practical & PE, Statistics, Social Sciences and Humanities screens still present');
+    await page.click('#nav-arts'); await page.waitForSelector(CHIP);
+    ok((await page.$$('#sci-subjects .chip')).length === 1 && await page.$eval(CHIP, (e) => /🎬/.test(e.textContent) && /Media Studies \(8572\)/.test(e.textContent)), 'Arts & Media screen: one 🎬 Media Studies (8572) chip');
+    ok(await page.evaluate(() => /Media Studies \(8572\)/.test(document.body.textContent) && /Grade 8–9 model answers/.test(document.body.textContent) && /AO1\/AO2/.test(document.body.textContent)), 'blurb mentions Media Studies (8572), AO1/AO2 levels and Grade 8–9 model answers');
+    await openMedia(page);
+    await page.click('#sci-tab-papers'); await page.waitForSelector('#sci-papers tr[data-paper^="media-"]');
+    ok(await page.$('#sci-free') && await page.$eval('#sci-free', (e) => /Media Studies/.test(e.textContent)), 'free student: Free sample banner for Media Studies');
+    ok((await page.$$('#sci-papers tr[data-paper^="media-"]')).length === 4, 'papers table lists the 4 Media papers');
+    const cells = await page.$$eval('#sci-papers tr[data-paper] td', (t) => t.map((x) => x.textContent).join(' | '));
+    ok(/Media One/.test(cells) && /Media Two/.test(cells), 'paper titles shown (Media One and Media Two)');
+    ok((cells.match(/\| 84 \|/g) || []).length === 4, 'mark totals of 84 shown for all 4 papers');
+    ok((cells.match(/1 hour 30 minutes/g) || []).length === 4, 'paper times (1 hour 30 minutes) shown');
+    ok(!/Foundation|Higher/.test(cells), 'untiered: no Foundation/Higher tiers');
+    ok((await page.$$eval('#sci-papers button', (b) => b.filter((x) => x.textContent.includes('🔒')).length)) === 4, 'free student: Set 2 (2 papers × 2 buttons) shows 🔒 Unlock');
+    await page.screenshot({ path: path.join(SHOTS, 'media-01-free-papers.png') });
+    await page.click('#sci-tab-questions'); await page.waitForSelector('.sci-q');
+    ok(await count(page) === S1.length, `free sample: ${S1.length} Set 1 questions (${await count(page)})`);
+    ok(await page.$eval('label:has(#sci-unit)', (e) => /^Topic/.test(e.textContent.trim())) && (await page.$$eval('#sci-unit option', (o) => o.length)) === 26, 'filter is by topic (25 areas)');
+    ok(!(await page.$('#sci-tier')), 'no tier filter (untiered)');
+    ok((await page.$$eval('#sci-paper option', (o) => o.map((x) => x.textContent).join())) === 'Both papers,Paper 1,Paper 2', 'paper filter offers Papers 1 and 2');
+    ok(await page.$eval('label:has(#sci-ext)', (e) => /8-, 9-, 12- and 20-mark extended questions only/.test(e.textContent)), 'extended filter label: 8-, 9-, 12- and 20-mark extended questions only');
+    // Paper 1: 20-mark online representation essay
+    await page.select('#sci-unit', 'RST'); await sleep(250);
+    ok(await count(page) === S1.filter((q) => q.units.includes('RST')).length, 'topic filter: stereotypes and misrepresentation');
+    const ie = await cardIdx(page, 'media-s01-p1-q03');
+    let cards = await page.$$('.sci-q');
+    ok(ie >= 0 && await cards[ie].$eval('.qhead', (e) => /20 marks/.test(e.textContent) && /20-mark question/.test(e.textContent) && !/SPaG/.test(e.textContent)), 'Daily Loop card: 20 marks, 20-mark question, no SPaG');
+    ok(await imgOk(cards[ie], 'img.qimg'), 'question image loads');
+    await (await cards[ie].$('.sci-ms')).click(); await sleep(200);
+    let t = await msText(cards[ie]);
+    ok(/Level 4 \(16–20 marks\)/.test(t) && /Level 1 \(1–5 marks\)/.test(t) && /Indicative content/.test(t) && /AO1/.test(t) && /AO2/.test(t), 'mark scheme: 20-mark levels 1–4 with AO1/AO2 and indicative content');
+    ok(await cards[ie].$eval('.opanel:not(.hidden) table.mst', (x) => x.querySelectorAll('tr.model-ans p').length >= 3).catch(() => false), 'mark scheme: Grade 8–9 model answer');
+    await (await cards[ie].$('.sci-model')).click(); await sleep(200);
+    ok(await cards[ie].$eval('.opanel:not(.hidden) > .model', (m) => /Daily Loop/.test(m.textContent) && /stereotyp/i.test(m.textContent) && /Overall|In conclusion/.test(m.textContent)).catch(() => false), '⭐ Model answer panel: Daily Loop representation essay with a conclusion');
+    await page.setViewport({ width: 1400, height: 5000 }); await sleep(300);
+    await page.screenshot({ path: path.join(SHOTS, 'media-02-free-essay-ms.png') });
+    await page.setViewport({ width: 1400, height: 900 });
+    // Paper 1: radio audience calculation
+    await page.select('#sci-unit', 'ARA'); await sleep(250);
+    const ir = await cardIdx(page, 'media-s01-p1-q04');
+    cards = await page.$$('.sci-q');
+    ok(ir >= 0, 'Tidewave Radio question present under range of audiences');
+    await (await cards[ir].$('.sci-ms')).click(); await sleep(200);
+    t = await msText(cards[ir]);
+    ok(/42 \+ 31 \+ 18 \+ 12 \+ 7/.test(t) && /110/.test(t) && /66\.4%/.test(t) && /RAJAR/.test(t), 'radio mark scheme: total 110 thousand, 66.4% and RAJAR');
+    // Paper 2: 9-mark extended
+    await page.select('#sci-unit', ''); await page.select('#sci-paper', '2'); await sleep(250);
+    ok(await count(page) === S1.filter((q) => q.paper.endsWith('p2')).length, 'paper filter: Paper 2');
+    const im = await cardIdx(page, 'media-s01-p2-q05');
+    cards = await page.$$('.sci-q');
+    ok(im >= 0 && await cards[im].$eval('.qhead', (e) => /20 marks/.test(e.textContent) && /9-mark question/.test(e.textContent)), 'Paper 2 Meridian card: 20 marks with 8- and 9-mark questions');
+    await (await cards[im].$('.sci-ms')).click(); await sleep(200);
+    t = await msText(cards[im]);
+    ok(/Level 4 \(7–9 marks\)/.test(t) && /Level 1 \(1–2 marks\)/.test(t) && /Levels of response — 9 marks/.test(t) && /13,000 ÷ 250,000 × 100/.test(t) && /5\.2%/.test(t), 'Paper 2 mark scheme: engagement rate 5.2% and 9-mark levels 1–4');
+    await page.select('#sci-paper', ''); await page.click('#sci-ext'); await sleep(250);
+    ok(await count(page) === S1.filter((q) => q.has_extended).length, 'extended filter: 8-, 9-, 12- and 20-mark questions');
+    await page.click('#sci-ext'); await sleep(250);
+    await page.$$eval('.sci-q', (c) => c[0].querySelectorAll('button').forEach((b) => /Hint|Explanation|Mistakes/.test(b.textContent) && b.click())); await sleep(250);
+    const firstParts = await page.$eval('.sci-q', (c) => c.dataset.qid).then((id) => Q.find((q) => q.id === id).parts.length);
+    ok(await page.$eval('.sci-q', (c, n) => /Hint/.test(c.textContent) && c.querySelectorAll('ol.steps li').length === n && /Common mistakes/.test(c.textContent), firstParts), 'hint, worked explanation (per part) and common mistakes open');
+    // Media plan
+    const tok = await page.evaluate(() => localStorage.getItem('kms.session'));
+    const call = (p, body, tk) => fetch(BASE + p, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tk }, body: JSON.stringify(body) }).then((r) => r.json());
+    const AT = (await call('api/auth/login', { email: ADMIN, password: ADMIN_PW }, '')).token;
+    const pay = await call('api/payments', { plan: 's1', ai: false, subjects: [S], method: 'bank', txn_id: 'TXN' + rnd }, tok);
+    const ov = await fetch(BASE + 'api/admin/overview', { headers: { Authorization: 'Bearer ' + AT } }).then((r) => r.json());
+    await call(`api/admin/payments/${ov.payments.find((x) => x.ref === pay.ref).id}/confirm`, { mode: 'activate' }, AT);
+    await page.reload({ waitUntil: 'networkidle2' }); await ready(page);
+    await openMedia(page);
+    await page.click('#sci-tab-papers'); await page.waitForSelector('#sci-papers tr[data-paper^="media-"]');
+    ok(!(await page.$('#sci-free')), 'Media plan: no free-sample banner');
+    ok((await page.$$eval('#sci-papers button', (b) => b.filter((x) => x.textContent.includes('🔒')).length)) === 0, 'Media plan: no locked papers');
+    await page.screenshot({ path: path.join(SHOTS, 'media-03-plan-papers.png') });
+    await page.click('#sci-tab-questions'); await page.waitForSelector('#sci-count');
+    await page.select('#sci-unit', ''); await page.select('#sci-paper', ''); await sleep(200);
+    ok(await count(page) === FULL, `Media plan: all ${FULL} questions listed`);
+    await page.select('#sci-unit', 'APR'); await sleep(250);
+    const i2 = await cardIdx(page, 'media-s02-p2-q05');
+    ok(i2 >= 0, 'Media plan: Set 2 influencer question present');
+    cards = await page.$$('.sci-q'); await (await cards[i2].$('.sci-ms')).click(); await sleep(200);
+    t = await msText(cards[i2]);
+    ok(/19,200 ÷ 120,000 × 100/.test(t) && /16\.0%/.test(t) && /ASA/.test(t), 'Set 2 mark scheme: engagement 16.0% and ASA regulation');
+    await page.click('#nav button[data-go="account"]'); await page.waitForSelector('#subjects'); await sleep(300);
+    ok(await page.$eval(`.subj[data-subject="${S}"]`, (e) => !e.classList.contains('soon')).catch(() => false), 'My plan: Media Studies listed as available');
+    const phone = await mk(390, 844); await signUp(phone, `media-ph-${rnd}@preview.kms`);
+    await phone.evaluate(() => go('arts')); await phone.waitForSelector(CHIP);
+    await phone.click(CHIP); await phone.waitForSelector('#sci-tab-questions');
+    await phone.click('#sci-tab-questions'); await phone.waitForSelector('.sci-q'); await sleep(400);
+    await phone.$$eval('.sci-q', (c) => c[0].querySelector('.sci-ms').click()); await sleep(300);
+    const fit = await phone.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2);
+    await phone.screenshot({ path: path.join(SHOTS, 'media-04-phone.png') });
+    ok(fit, 'phone layout: no horizontal overflow (with a mark scheme open)');
+    ok(errs.length === 0, 'no page errors');
+  } catch (e) { fail++; console.log('FAIL exception', e.stack); }
+  console.log(`\n${pass} passed, ${fail} failed`); await browser.close(); srv.kill(); process.exit(fail ? 1 : 0);
+})();
