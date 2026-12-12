@@ -183,3 +183,5 @@ tr.thin td{background:#fff3d6}
 /* Urdu (and other right-to-left) banks: each paragraph takes its direction from its own text; Urdu set in Nastaliq where available */
 .rtl-ur .opanel p, .rtl-ur .opanel li, .rtl-ur .opanel td, .rtl-ur .model p, .rtl-ur .model div { unicode-bidi: plaintext; text-align: start; }
 .rtl-ur .opanel, .rtl-ur .model { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Noto Naskh Arabic", "Urdu Typesetting", sans-serif; line-height: 1.9; }
+.lang-zh, [lang="zh-Hans"], .zhs, .zhb { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+.lang-zh .opanel, .lang-zh .model { line-height: 1.8; }

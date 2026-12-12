@@ -1,4 +1,4 @@
-// German (8668) bank — API test (🌐 Languages, fourth language bank after Urdu, French and German): catalogue, free sample, locks, plan entitlement, tutor access, paper structure as served. No browser.
+// German (8668) bank — API test (🌐 Languages, fourth language bank after Urdu, French and Spanish): catalogue, free sample, locks, plan entitlement, tutor access, paper structure as served. No browser.
 import { spawn } from 'node:child_process';
 import crypto from 'node:crypto';
 import { readFileSync } from 'node:fs';
