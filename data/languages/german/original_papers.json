@@ -1,0 +1,417 @@
+{
+"subject": "german",
+"board": "AQA",
+"spec_code": "8668",
+"created": 2026,
+"tiered": false,
+"tiers": [
+"Foundation",
+"Higher"
+],
+"group": "languages",
+"layout": "parts",
+"unit_label": "Topic",
+"rtl": false,
+"lang": "de",
+"ext_label": "Extended writing (16- and 32-mark tasks) only",
+"source_note": "Every German text, question, photo-card illustration and answer was written for this studio, with checked umlauts, ß, capitalised nouns and German „…“ punctuation.",
+"units": {
+"T1A": "Me, my family and friends",
+"T1B": "Technology in everyday life",
+"T1C": "Free-time activities",
+"T1D": "Customs and festivals in German-speaking countries/communities",
+"T2A": "Home, town, neighbourhood and region",
+"T2B": "Social issues",
+"T2C": "Global issues",
+"T2D": "Travel and tourism",
+"T3A": "My studies",
+"T3B": "Life at school/college",
+"T3C": "Education post-16",
+"T3D": "Jobs, career choices and ambitions"
+},
+"themes": {
+"1": "Theme 1: Identity and culture",
+"2": "Theme 2: Local, national, international and global areas of interest",
+"3": "Theme 3: Current and future study and employment"
+},
+"extra": "every reading item has an answer key backed by evidence from the text; translations are marked section by section; every writing task has AQA-style Content and Quality of Language (or Range and Accuracy) grids and a Grade 8–9 model answer in German with its English meaning.",
+"papers": [
+{
+"id": "german-s01-p3f",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "3",
+"tier": "Foundation",
+"component": "Paper 3 Reading · Foundation",
+"title": "Paper 3 Reading",
+"calculator": false,
+"files": {
+"QP": "languages/german/pdfs/german-s01-p3f-QP.pdf",
+"MS": "languages/german/pdfs/german-s01-p3f-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 8,
+"total_marks": 60,
+"label": "Original Mock Set 1 · Paper 3 Foundation (2026)",
+"subject": "german",
+"time": "45 minutes",
+"spag": 0,
+"units": [
+"T1A",
+"T1B",
+"T1C",
+"T1D",
+"T2A",
+"T2D",
+"T3A",
+"T3D"
+],
+"sections": [
+{
+"name": "Section A — questions in English",
+"marks": 36
+},
+{
+"name": "Section B — questions in German",
+"marks": 15
+},
+{
+"name": "Section C — translation into English",
+"marks": 9
+}
+],
+"cases": []
+},
+{
+"id": "german-s01-p3h",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "3",
+"tier": "Higher",
+"component": "Paper 3 Reading · Higher",
+"title": "Paper 3 Reading",
+"calculator": false,
+"files": {
+"QP": "languages/german/pdfs/german-s01-p3h-QP.pdf",
+"MS": "languages/german/pdfs/german-s01-p3h-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 8,
+"total_marks": 60,
+"label": "Original Mock Set 1 · Paper 3 Higher (2026)",
+"subject": "german",
+"time": "1 hour",
+"spag": 0,
+"units": [
+"T1A",
+"T1C",
+"T1D",
+"T2B",
+"T2C",
+"T2D",
+"T3A",
+"T3B",
+"T3C"
+],
+"sections": [
+{
+"name": "Section A — questions in English",
+"marks": 36
+},
+{
+"name": "Section B — questions in German",
+"marks": 15
+},
+{
+"name": "Section C — translation into English",
+"marks": 9
+}
+],
+"cases": []
+},
+{
+"id": "german-s01-p4f",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "4",
+"tier": "Foundation",
+"component": "Paper 4 Writing · Foundation",
+"title": "Paper 4 Writing",
+"calculator": false,
+"files": {
+"QP": "languages/german/pdfs/german-s01-p4f-QP.pdf",
+"MS": "languages/german/pdfs/german-s01-p4f-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 4,
+"total_marks": 50,
+"label": "Original Mock Set 1 · Paper 4 Foundation (2026)",
+"subject": "german",
+"time": "1 hour",
+"spag": 0,
+"units": [
+"T1A",
+"T1C",
+"T1D",
+"T2A",
+"T2D",
+"T3A"
+],
+"sections": [
+{
+"name": "Writing tasks in German",
+"marks": 50
+}
+],
+"cases": []
+},
+{
+"id": "german-s01-p4h",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "4",
+"tier": "Higher",
+"component": "Paper 4 Writing · Higher",
+"title": "Paper 4 Writing",
+"calculator": false,
+"files": {
+"QP": "languages/german/pdfs/german-s01-p4h-QP.pdf",
+"MS": "languages/german/pdfs/german-s01-p4h-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 3,
+"total_marks": 60,
+"label": "Original Mock Set 1 · Paper 4 Higher (2026)",
+"subject": "german",
+"time": "1 hour 15 minutes",
+"spag": 0,
+"units": [
+"T1B",
+"T1D",
+"T2A",
+"T2B",
+"T2C",
+"T3C"
+],
+"sections": [
+{
+"name": "Writing tasks in German",
+"marks": 60
+}
+],
+"cases": []
+},
+{
+"id": "german-s02-p3f",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "3",
+"tier": "Foundation",
+"component": "Paper 3 Reading · Foundation",
+"title": "Paper 3 Reading",
+"calculator": false,
+"files": {
+"QP": "languages/german/pdfs/german-s02-p3f-QP.pdf",
+"MS": "languages/german/pdfs/german-s02-p3f-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 8,
+"total_marks": 60,
+"label": "Original Mock Set 2 · Paper 3 Foundation (2026)",
+"subject": "german",
+"time": "45 minutes",
+"spag": 0,
+"units": [
+"T1A",
+"T1B",
+"T1C",
+"T2A",
+"T2C",
+"T2D",
+"T3B",
+"T3D"
+],
+"sections": [
+{
+"name": "Section A — questions in English",
+"marks": 36
+},
+{
+"name": "Section B — questions in German",
+"marks": 15
+},
+{
+"name": "Section C — translation into English",
+"marks": 9
+}
+],
+"cases": []
+},
+{
+"id": "german-s02-p3h",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "3",
+"tier": "Higher",
+"component": "Paper 3 Reading · Higher",
+"title": "Paper 3 Reading",
+"calculator": false,
+"files": {
+"QP": "languages/german/pdfs/german-s02-p3h-QP.pdf",
+"MS": "languages/german/pdfs/german-s02-p3h-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 8,
+"total_marks": 60,
+"label": "Original Mock Set 2 · Paper 3 Higher (2026)",
+"subject": "german",
+"time": "1 hour",
+"spag": 0,
+"units": [
+"T1B",
+"T1C",
+"T1D",
+"T2A",
+"T2B",
+"T2C",
+"T3B",
+"T3C",
+"T3D"
+],
+"sections": [
+{
+"name": "Section A — questions in English",
+"marks": 36
+},
+{
+"name": "Section B — questions in German",
+"marks": 15
+},
+{
+"name": "Section C — translation into English",
+"marks": 9
+}
+],
+"cases": []
+},
+{
+"id": "german-s02-p4f",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "4",
+"tier": "Foundation",
+"component": "Paper 4 Writing · Foundation",
+"title": "Paper 4 Writing",
+"calculator": false,
+"files": {
+"QP": "languages/german/pdfs/german-s02-p4f-QP.pdf",
+"MS": "languages/german/pdfs/german-s02-p4f-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 4,
+"total_marks": 50,
+"label": "Original Mock Set 2 · Paper 4 Foundation (2026)",
+"subject": "german",
+"time": "1 hour",
+"spag": 0,
+"units": [
+"T1A",
+"T1B",
+"T1C",
+"T2A",
+"T2D",
+"T3B"
+],
+"sections": [
+{
+"name": "Writing tasks in German",
+"marks": 50
+}
+],
+"cases": []
+},
+{
+"id": "german-s02-p4h",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "4",
+"tier": "Higher",
+"component": "Paper 4 Writing · Higher",
+"title": "Paper 4 Writing",
+"calculator": false,
+"files": {
+"QP": "languages/german/pdfs/german-s02-p4h-QP.pdf",
+"MS": "languages/german/pdfs/german-s02-p4h-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 3,
+"total_marks": 60,
+"label": "Original Mock Set 2 · Paper 4 Higher (2026)",
+"subject": "german",
+"time": "1 hour 15 minutes",
+"spag": 0,
+"units": [
+"T1B",
+"T1D",
+"T2B",
+"T2D",
+"T3D"
+],
+"sections": [
+{
+"name": "Writing tasks in German",
+"marks": 60
+}
+],
+"cases": []
+}
+]
+}

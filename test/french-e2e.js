@@ -31,7 +31,7 @@ const cardIdx = (page, id) => page.$$eval('.sci-q', (c, id) => c.findIndex((x) =
     ok(await page.$eval('#nav-languages', (b) => /🌐/.test(b.textContent) && /Languages/.test(b.textContent)).catch(() => false), 'nav: 🌐 Languages button');
     ok(await page.$('#nav-humanities') && await page.$('#nav-arts') && await page.$('#nav-science'), 'nav: Humanities, Arts & Media and Science screens still present');
     await page.click('#nav-languages'); await page.waitForSelector(CHIP);
-    ok((await page.$$('#sci-subjects .chip')).length === 3 && await page.$eval(CHIP, (e) => /🇫🇷/.test(e.textContent) && /French \(8658\)/.test(e.textContent)) && await page.$eval('#sci-subjects .chip[data-subject="urdu"]', (e) => /Urdu \(8648\)/.test(e.textContent)), 'Languages screen: 🇫🇷 French (8658) chip beside 🇵🇰 Urdu (8648) (3 language chips)');
+    ok((await page.$$('#sci-subjects .chip')).length === 4 && await page.$eval(CHIP, (e) => /🇫🇷/.test(e.textContent) && /French \(8658\)/.test(e.textContent)) && await page.$eval('#sci-subjects .chip[data-subject="urdu"]', (e) => /Urdu \(8648\)/.test(e.textContent)), 'Languages screen: 🇫🇷 French (8658) chip beside 🇵🇰 Urdu (8648) (4 language chips)');
     ok(await page.evaluate(() => /Paper 3 Reading/.test(document.body.textContent) && /Paper 4 Writing/.test(document.body.textContent) && /French \(8658\)/.test(document.body.textContent)), 'blurb describes Paper 3 Reading and Paper 4 Writing, and mentions French (8658)');
     await openUr(page);
     await page.click('#sci-tab-papers'); await page.waitForSelector('#sci-papers tr[data-paper^="french-"]');
