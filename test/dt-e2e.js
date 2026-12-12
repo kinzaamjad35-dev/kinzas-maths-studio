@@ -30,7 +30,7 @@ const msText = (card) => card.$eval('.opanel:not(.hidden) table.mst', (t) => t.t
     const page = await mk();
     await signUp(page, `dt-free-${rnd}@preview.kms`);
     await page.click('#nav-practical'); await page.waitForSelector(CHIP);
-    ok((await page.$$('#sci-subjects .chip')).length === 2 && await page.$(PECHIP) && await page.$eval(CHIP, (e) => /🛠️/.test(e.textContent) && /Design and Technology \(8552\)/.test(e.textContent)), 'Practical & PE screen: 🏃 Physical Education and 🛠️ Design and Technology (8552) chips');
+    ok((await page.$$('#sci-subjects .chip')).length === 3 && await page.$(PECHIP) && await page.$eval(CHIP, (e) => /🛠️/.test(e.textContent) && /Design and Technology \(8552\)/.test(e.textContent)), 'Practical & PE screen: 🏃 Physical Education, 🛠️ Design and Technology (8552) and Food Preparation and Nutrition chips');
     ok(await page.evaluate(() => /Design and Technology \(8552\)/.test(document.body.textContent) && /AO3\/AO4/.test(document.body.textContent) && /12-mark/.test(document.body.textContent)), 'blurb mentions Design and Technology (8552), AO3/AO4 levels and 12-mark questions');
     await openDT(page);
     await page.click('#sci-tab-papers'); await page.waitForSelector('#sci-papers tr[data-paper^="dt-"]');
