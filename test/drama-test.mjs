@@ -30,7 +30,7 @@ try {
   const ss = cat.subjects.find(s => s.id === S);
   ok(ss && ss.available === true && ss.spec === '8261' && ss.name === 'Drama', 'catalogue: Drama (8261) is available');
   ok(['media-studies', 'food-nutrition', 'physical-education', 'design-technology', 'statistics', 'citizenship', 'psychology', 'sociology', 'religious-studies-a', 'history', 'geography', 'business', 'economics', 'english-lang', 'english-lit', 'biology', 'chemistry', 'physics', 'maths', 'computer-science'].every(s => cat.subjects.find(x => x.id === s).available === true), 'catalogue: every other subject still available');
-  ok(['art-design'].every(s => { const x = cat.subjects.find(y => y.id === s); return !x || x.available !== true; }), 'catalogue: Art & Design not yet available');
+  ok(cat.subjects.find(x => x.id === 'art-design').available === true, 'catalogue: Art & Design now available too');
   const pw = crypto.randomBytes(9).toString('hex');
   const su = async (n) => (await call('/api/auth/signup', { body: { email: `drama-${n}-${rnd}@demo.test`, password: pw, name: n } })).j.token;
   const T = await su('free');

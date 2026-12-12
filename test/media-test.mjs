@@ -29,7 +29,7 @@ try {
   const ss = cat.subjects.find(s => s.id === S);
   ok(ss && ss.available === true && ss.spec === '8572' && ss.name === 'Media Studies', 'catalogue: Media Studies (8572) is available');
   ok(['food-nutrition', 'physical-education', 'design-technology', 'statistics', 'citizenship', 'psychology', 'sociology', 'religious-studies-a', 'history', 'geography', 'business', 'economics', 'english-lang', 'english-lit', 'biology', 'chemistry', 'physics', 'maths', 'computer-science'].every(s => cat.subjects.find(x => x.id === s).available === true), 'catalogue: every other subject still available');
-  ok(cat.subjects.find(x => x.id === 'drama').available === true && ['art-design'].every(s => { const x = cat.subjects.find(y => y.id === s); return !x || x.available !== true; }), 'catalogue: Drama now available; Art & Design not yet available');
+  ok(cat.subjects.find(x => x.id === 'drama').available === true && cat.subjects.find(x => x.id === 'art-design').available === true, 'catalogue: Drama and Art & Design now available');
   const pw = crypto.randomBytes(9).toString('hex');
   const su = async (n) => (await call('/api/auth/signup', { body: { email: `media-${n}-${rnd}@demo.test`, password: pw, name: n } })).j.token;
   const T = await su('free');

@@ -32,7 +32,7 @@ const msText = (card) => card.$eval('.opanel:not(.hidden) table.mst', (t) => t.t
     ok(await page.$eval('#nav-arts', (b) => /🎭/.test(b.textContent) && /Arts & Media/.test(b.textContent)).catch(() => false), 'nav: new 🎭 Arts & Media button');
     ok(await page.$('#nav-practical') && await page.$('#nav-statistics') && await page.$('#nav-social') && await page.$('#nav-humanities'), 'nav: Practical & PE, Statistics, Social Sciences and Humanities screens still present');
     await page.click('#nav-arts'); await page.waitForSelector(CHIP);
-    ok((await page.$$('#sci-subjects .chip')).length === 2 && await page.$eval(CHIP, (e) => /🎬/.test(e.textContent) && /Media Studies \(8572\)/.test(e.textContent)) && !!(await page.$('#sci-subjects .chip[data-subject="drama"]')), 'Arts & Media screen: two chips – 🎬 Media Studies (8572) and 🎭 Drama');
+    ok((await page.$$('#sci-subjects .chip')).length === 3 && await page.$eval(CHIP, (e) => /🎬/.test(e.textContent) && /Media Studies \(8572\)/.test(e.textContent)) && !!(await page.$('#sci-subjects .chip[data-subject="drama"]')) && !!(await page.$('#sci-subjects .chip[data-subject="art-design"]')), 'Arts & Media screen: three chips – 🎬 Media Studies (8572), 🎭 Drama and 🎨 Art & Design');
     ok(await page.evaluate(() => /Media Studies \(8572\)/.test(document.body.textContent) && /Grade 8–9 model answers/.test(document.body.textContent) && /AO1\/AO2/.test(document.body.textContent)), 'blurb mentions Media Studies (8572), AO1/AO2 levels and Grade 8–9 model answers');
     await openMedia(page);
     await page.click('#sci-tab-papers'); await page.waitForSelector('#sci-papers tr[data-paper^="media-"]');

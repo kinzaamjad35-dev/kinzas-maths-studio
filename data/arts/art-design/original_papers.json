@@ -1,0 +1,318 @@
+{
+"subject": "art-design",
+"board": "AQA",
+"spec_code": "8201",
+"created": 2026,
+"tiered": false,
+"group": "arts",
+"layout": "parts",
+"unit_label": "Topic",
+"source_note": "All starting points, tasks, figures and illustrative student responses are original. Real artists, designers and craftspeople are named only as research suggestions and no artwork is reproduced. Every colour, perspective, photography, printmaking, ceramics and textile fact, every artist date, and every figure (composition grids, colour wheels, tonal scales, perspective constructions, layout grids, repeats, orthographic views and exposure diagrams) has been checked automatically.",
+"units": {
+"CRI": "Critical and contextual study of artists, designers and craftspeople",
+"IDE": "Developing ideas from a starting point",
+"MED": "Experimenting with media, materials, techniques and processes",
+"REF": "Reviewing and refining work",
+"DRW": "Drawing and recording from observation",
+"ANN": "Annotation and written reflection",
+"PHO": "Photography and lens-based recording",
+"COM": "Composition and layout",
+"COL": "Colour theory",
+"TON": "Tone, light and chiaroscuro",
+"PER": "Perspective and space",
+"TEX": "Textile design: pattern, print and construction",
+"GRA": "Graphic communication and typography",
+"TDD": "Three-dimensional design and ceramics",
+"PRE": "Presenting a personal and meaningful final outcome",
+"PLN": "Planning the supervised time"
+},
+"extra": "every assignment has seven original starting points and four 24-mark AO1–AO4 tasks, each with the six-band grid, indicative content and an illustrative Grade 8–9 response.",
+"ext_label": "24-mark AO1–AO4 tasks (six-band grid)",
+"papers": [
+{
+"id": "art-design-s01-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Untiered",
+"component": "Component 2: Externally set assignment",
+"title": "Externally set assignment",
+"calculator": false,
+"files": {
+"QP": "arts/art-design/pdfs/art-design-s01-p1-QP.pdf",
+"MS": "arts/art-design/pdfs/art-design-s01-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 4,
+"total_marks": 96,
+"label": "Original Mock Set 1 · Component 2 ESA (2026)",
+"subject": "art-design",
+"time": "Preparatory period + 10 hours supervised time",
+"spag": 0,
+"units": [
+"CRI",
+"IDE",
+"MED",
+"REF",
+"DRW",
+"ANN",
+"PHO",
+"COM",
+"COL",
+"PER",
+"PRE",
+"PLN"
+],
+"sections": [
+{
+"name": "Section A: AO1 Develop",
+"marks": 24,
+"spag": 0,
+"choose": "all"
+},
+{
+"name": "Section B: AO2 Refine",
+"marks": 24,
+"spag": 0,
+"choose": "all"
+},
+{
+"name": "Section C: AO3 Record",
+"marks": 24,
+"spag": 0,
+"choose": "all"
+},
+{
+"name": "Section D: AO4 Present",
+"marks": 24,
+"spag": 0,
+"choose": "all"
+}
+],
+"cases": [],
+"journey": 2,
+"areas": [
+"fine art",
+"graphic communication",
+"photography"
+],
+"sources": [
+{
+"key": "SP",
+"label": "Starting points",
+"title": "Original Mock Set 1 – the seven starting points",
+"intro": "Choose ONE starting point and use it for the whole assignment. The artists named are suggestions for research; no artwork is reproduced.",
+"lines": [
+"1. Tide Lines and Salt Marks – Shorelines change twice a day, leaving lines of weed, foam, shells and wet sand. Record the marks that water leaves behind and the way they repeat and break. Research: Katsushika Hokusai (1760–1849) and Andy Goldsworthy (born 1956).",
+"2. Corners of the City – Streets meet at sharp corners, stairwells turn, shop fronts glow at dusk and buildings lean away from us in perspective. Explore the geometry and the mood of the places where city lines meet. Research: Edward Hopper (1882–1967) and M. C. Escher (1898–1972).",
+"3. Opposites That Attract – Hot and cold, rough and smooth, loud and quiet: contrast can make a design sing. Investigate how opposing colours, textures or shapes can be brought together. Research: Vincent van Gogh (1853–1890) and Bridget Riley (born 1931).",
+"4. Kept in a Drawer – Keys, receipts, old photographs, buttons and broken watches collect in drawers. Arrange, record and reinvent the small objects people keep but rarely look at. Research: Giorgio Morandi (1890–1964) and Hannah Höch (1889–1978).",
+"5. Growth and Spiral – Shells, ferns, seed heads and pine cones grow in spirals and curves. Investigate natural growth patterns and how they could become form, surface or structure. Research: Barbara Hepworth (1903–1975) and Henry Moore (1898–1986).",
+"6. Faces in the Crowd – Every crowd is made of individuals. Explore portraits, expressions and the relationship between one person and the many around them. Research: Rembrandt van Rijn (1606–1669) and Dorothea Lange (1895–1965).",
+"7. Woven Together – Threads, strips and strands can be interlaced, knotted and layered to make something stronger than its parts. Explore structures made by weaving, binding and joining. Research: Anni Albers (1899–1994) and El Anatsui (born 1944)."
+],
+"kind": "prose",
+"numbered": false,
+"public_domain": false
+}
+]
+},
+{
+"id": "art-design-s02-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Untiered",
+"component": "Component 2: Externally set assignment",
+"title": "Externally set assignment",
+"calculator": false,
+"files": {
+"QP": "arts/art-design/pdfs/art-design-s02-p1-QP.pdf",
+"MS": "arts/art-design/pdfs/art-design-s02-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 4,
+"total_marks": 96,
+"label": "Original Mock Set 2 · Component 2 ESA (2026)",
+"subject": "art-design",
+"time": "Preparatory period + 10 hours supervised time",
+"spag": 0,
+"units": [
+"CRI",
+"IDE",
+"MED",
+"REF",
+"DRW",
+"ANN",
+"PHO",
+"COL",
+"TON",
+"PER",
+"TEX",
+"GRA",
+"PRE",
+"PLN"
+],
+"sections": [
+{
+"name": "Section A: AO1 Develop",
+"marks": 24,
+"spag": 0,
+"choose": "all"
+},
+{
+"name": "Section B: AO2 Refine",
+"marks": 24,
+"spag": 0,
+"choose": "all"
+},
+{
+"name": "Section C: AO3 Record",
+"marks": 24,
+"spag": 0,
+"choose": "all"
+},
+{
+"name": "Section D: AO4 Present",
+"marks": 24,
+"spag": 0,
+"choose": "all"
+}
+],
+"cases": [],
+"journey": 1,
+"areas": [
+"fine art",
+"graphic communication",
+"photography",
+"textile design"
+],
+"sources": [
+{
+"key": "SP",
+"label": "Starting points",
+"title": "Original Mock Set 2 – the seven starting points",
+"intro": "Choose ONE starting point and use it for the whole assignment. The artists named are suggestions for research; no artwork is reproduced.",
+"lines": [
+"1. Light Through Dark – A single candle, a torch beam, a doorway left open at night: light means most when it is surrounded by darkness. Explore strong contrasts of light and shadow and what they can make us feel. Research: Caravaggio (1571–1610) and Joseph Wright of Derby (1734–1797).",
+"2. Repeat, Repeat, Repeat – Wallpaper, tiles, fabric and brickwork all depend on a motif that repeats. Investigate how repetition can be calm, hypnotic or overwhelming. Research: William Morris (1834–1896) and Yayoi Kusama (born 1929).",
+"3. The Long Corridor – Hallways, tunnels, platforms and avenues of trees draw the eye into the distance. Explore space, depth and the feeling of waiting or arriving. Research: Vilhelm Hammershøi (1864–1916) and Edward Hopper (1882–1967).",
+"4. Words and Pictures – Letters can shout, whisper, dance or stand to attention. Investigate how type, image and layout work together to communicate. Research: Saul Bass (1920–1996) and Wim Crouwel (1928–2019).",
+"5. Market Day – Stalls, awnings, crates of fruit and the noise of buyers and sellers: markets are full of colour, pattern and people. Record the energy of a busy gathering place. Research: L. S. Lowry (1887–1976) and Hannah Höch (1889–1978).",
+"6. Fragile – Eggshells, glass, porcelain, feathers and paper are easily broken. Explore delicate forms and surfaces and how they might be made, protected or shattered. Research: Lucie Rie (1902–1995) and Giorgio Morandi (1890–1964).",
+"7. Masks and Disguise – Masks hide faces, change identities and play a part in festivals and theatre. Investigate what we show and what we hide. Research: Grayson Perry (born 1960) and Hannah Höch (1889–1978)."
+],
+"kind": "prose",
+"numbered": false,
+"public_domain": false
+}
+]
+},
+{
+"id": "art-design-s03-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 3,
+"year": 2026,
+"series": "Original Mock Set 3",
+"paper": "1",
+"tier": "Untiered",
+"component": "Component 2: Externally set assignment",
+"title": "Externally set assignment",
+"calculator": false,
+"files": {
+"QP": "arts/art-design/pdfs/art-design-s03-p1-QP.pdf",
+"MS": "arts/art-design/pdfs/art-design-s03-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 4,
+"total_marks": 96,
+"label": "Original Mock Set 3 · Component 2 ESA (2026)",
+"subject": "art-design",
+"time": "Preparatory period + 10 hours supervised time",
+"spag": 0,
+"units": [
+"CRI",
+"IDE",
+"MED",
+"REF",
+"DRW",
+"ANN",
+"PHO",
+"COL",
+"TON",
+"TDD",
+"PRE",
+"PLN"
+],
+"sections": [
+{
+"name": "Section A: AO1 Develop",
+"marks": 24,
+"spag": 0,
+"choose": "all"
+},
+{
+"name": "Section B: AO2 Refine",
+"marks": 24,
+"spag": 0,
+"choose": "all"
+},
+{
+"name": "Section C: AO3 Record",
+"marks": 24,
+"spag": 0,
+"choose": "all"
+},
+{
+"name": "Section D: AO4 Present",
+"marks": 24,
+"spag": 0,
+"choose": "all"
+}
+],
+"cases": [],
+"journey": 2,
+"areas": [
+"fine art",
+"photography",
+"three-dimensional design"
+],
+"sources": [
+{
+"key": "SP",
+"label": "Starting points",
+"title": "Original Mock Set 3 – the seven starting points",
+"intro": "Choose ONE starting point and use it for the whole assignment. The artists named are suggestions for research; no artwork is reproduced.",
+"lines": [
+"1. Frozen Moments – A splash, a jump, a falling leaf: some moments pass too quickly to see. Explore ways of capturing or slowing down movement and time. Research: Eadweard Muybridge (1830–1904) and Dorothea Lange (1895–1965).",
+"2. Vessels – Bowls, jugs, bottles and jars hold water, food, memories and stories. Investigate the forms, surfaces and meanings of containers, from the everyday to the ceremonial. Research: Lucie Rie (1902–1995) and Grayson Perry (born 1960).",
+"3. Shades of Green – Moss, bottle glass, mint, pond water and new leaves: green has countless variations. Explore how one colour family can carry a mood. Research: Claude Monet (1840–1926) and Georgia O’Keeffe (1887–1986).",
+"4. Layers – Peeling posters, rock strata, onion skins and old walls reveal one surface beneath another. Investigate building up and stripping back. Research: Kurt Schwitters (1887–1948) and Hannah Höch (1889–1978).",
+"5. Night Shift – Cleaners, bakers, nurses and drivers work while others sleep. Record the people and places of the night. Research: Edward Hopper (1882–1967) and Dorothea Lange (1895–1965).",
+"6. Mapping Home – Streets, routes, rooftops and memories can all be mapped. Explore drawing your neighbourhood from above, from memory or as a journey. Research: Stephen Wiltshire (born 1974) and Kurt Schwitters (1887–1948).",
+"7. Still Water – Reflections double the world and ripples break it apart. Investigate the surfaces of ponds, puddles, canals and lakes. Research: Claude Monet (1840–1926) and Ansel Adams (1902–1984)."
+],
+"kind": "prose",
+"numbered": false,
+"public_domain": false
+}
+]
+}
+]
+}

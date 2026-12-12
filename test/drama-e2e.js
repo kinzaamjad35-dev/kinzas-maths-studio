@@ -31,7 +31,7 @@ const msText = (card) => card.$eval('.opanel:not(.hidden) table.mst', (t) => t.t
     await signUp(page, `drama-free-${rnd}@preview.kms`);
     ok(await page.$eval('#nav-arts', (b) => /🎭/.test(b.textContent) && /Arts & Media/.test(b.textContent)).catch(() => false), 'nav: 🎭 Arts & Media button');
     await page.click('#nav-arts'); await page.waitForSelector(CHIP);
-    ok((await page.$$('#sci-subjects .chip')).length === 2 && await page.$eval(CHIP, (e) => /🎭/.test(e.textContent) && /Drama \(8261\)/.test(e.textContent)) && !!(await page.$('#sci-subjects .chip[data-subject="media-studies"]')), 'Arts & Media screen: two chips – 🎬 Media Studies and 🎭 Drama (8261)');
+    ok((await page.$$('#sci-subjects .chip')).length === 3 && await page.$eval(CHIP, (e) => /🎭/.test(e.textContent) && /Drama \(8261\)/.test(e.textContent)) && !!(await page.$('#sci-subjects .chip[data-subject="media-studies"]')) && !!(await page.$('#sci-subjects .chip[data-subject="art-design"]')), 'Arts & Media screen: three chips – 🎬 Media Studies, 🎭 Drama (8261) and 🎨 Art & Design');
     ok(await page.evaluate(() => /Drama \(8261\)/.test(document.body.textContent) && /Understanding drama/.test(document.body.textContent) && /AO3\/AO4/.test(document.body.textContent)), 'blurb mentions Drama (8261), Understanding drama and AO3/AO4 levels');
     await openDrama(page);
     await page.click('#sci-tab-papers'); await page.waitForSelector('#sci-papers tr[data-paper^="drama-"]');
