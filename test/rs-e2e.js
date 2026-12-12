@@ -29,7 +29,7 @@ const cardIdx = (page, id) => page.$$eval('.sci-q', (c, id) => c.findIndex((x) =
     const page = await mk();
     await signUp(page, `rs-free-${rnd}@preview.kms`);
     await page.click('#nav-humanities'); await page.waitForSelector(CHIP);
-    ok((await page.$$('#sci-subjects .chip')).length === 3 && await page.$eval(CHIP, (e) => /🕊️/.test(e.textContent) && /Religious Studies A \(8062\)/.test(e.textContent)) && await page.$('#sci-subjects .chip[data-subject="history"]') && await page.$('#sci-subjects .chip[data-subject="geography"]'), 'Humanities screen: 🕊️ Religious Studies A (8062) chip beside History and Geography');
+    ok((await page.$$('#sci-subjects .chip')).length === 4 && await page.$eval(CHIP, (e) => /🕊️/.test(e.textContent) && /Religious Studies A \(8062\)/.test(e.textContent)) && await page.$('#sci-subjects .chip[data-subject="history"]') && await page.$('#sci-subjects .chip[data-subject="geography"]'), 'Humanities screen: 🕊️ Religious Studies A (8062) chip beside History and Geography');
     ok(await page.$eval('.card', () => /Religious Studies A \(8062\)/.test(document.body.textContent) && /3-mark SPaG grids/.test(document.body.textContent) && /surah:ayah/.test(document.body.textContent)), 'blurb mentions Religious Studies A (8062), surah:ayah references and 3-mark SPaG grids');
     await openRS(page);
     await page.click('#sci-tab-papers'); await page.waitForSelector('#sci-papers tr[data-paper^="rs-"]');

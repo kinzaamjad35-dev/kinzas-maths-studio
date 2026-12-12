@@ -1,0 +1,205 @@
+{
+"subject": "religious-studies-b",
+"board": "AQA",
+"spec_code": "8063",
+"created": 2026,
+"tiered": false,
+"group": "humanities",
+"layout": "parts",
+"unit_label": "Topic",
+"source_note": "Every question and answer was written for this studio; scripture appears only as brief paraphrase or public-domain (KJV) wording, and every Bible, Talmud, Vatican II, Catechism and papal reference is checked against a table of verified references.",
+"spag_note": "Paper 1: 3 SPaG marks awarded once on the best 12-mark answer (99 marks). Paper 2: 3 SPaG marks on each of the two Judaism 12-mark answers (102 marks).",
+"units": {
+"CRE": "Creation",
+"INC": "Incarnation",
+"TRI": "The Triune God",
+"RED": "Redemption",
+"CHU": "Church and the Kingdom of God",
+"ESC": "Eschatology",
+"JBE": "Judaism: beliefs and teachings",
+"JPR": "Judaism: practices",
+"TRF": "Theme A: Religion, relationships and families",
+"THR": "Theme C: Religion, human rights and social justice"
+},
+"extra": "every question has a hint, worked explanation and mark scheme; 4- and 5-mark questions have full-mark answers (5-mark answers cite a source of teaching), and every 12-mark evaluation has levels of response (with the 3-mark SPaG grid where flagged), indicative content and a two-sided Grade 8–9 model essay with a justified conclusion.",
+"papers": [
+{
+"id": "rsb-s01-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "1",
+"tier": "Untiered",
+"component": "Catholic Christianity",
+"title": "Catholic Christianity",
+"calculator": false,
+"files": {
+"QP": "humanities/religious-studies-b/pdfs/rsb-s01-p1-QP.pdf",
+"MS": "humanities/religious-studies-b/pdfs/rsb-s01-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 4,
+"total_marks": 99,
+"label": "Original Mock Set 1 · Paper 1 (2026)",
+"subject": "religious-studies-b",
+"time": "1 hour 45 minutes",
+"spag": 3,
+"spag_rule": "3 SPaG marks awarded once, on the best of the four 12-mark answers",
+"units": [
+"CRE",
+"INC",
+"TRI",
+"RED"
+],
+"sections": [
+{
+"name": "Catholic Christianity",
+"marks": 96,
+"spag": 0
+}
+],
+"cases": []
+},
+{
+"id": "rsb-s01-p2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 1,
+"year": 2026,
+"series": "Original Mock Set 1",
+"paper": "2",
+"tier": "Untiered",
+"component": "Perspectives on faith",
+"title": "Perspectives on faith",
+"calculator": false,
+"files": {
+"QP": "humanities/religious-studies-b/pdfs/rsb-s01-p2-QP.pdf",
+"MS": "humanities/religious-studies-b/pdfs/rsb-s01-p2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 4,
+"total_marks": 102,
+"label": "Original Mock Set 1 · Paper 2 (2026)",
+"subject": "religious-studies-b",
+"time": "1 hour 45 minutes",
+"spag": 6,
+"spag_rule": "3 SPaG marks on each Section A 12-mark answer",
+"units": [
+"JBE",
+"JPR",
+"TRF",
+"THR"
+],
+"sections": [
+{
+"name": "Section A: Judaism",
+"marks": 54,
+"spag": 6
+},
+{
+"name": "Section B: Thematic studies",
+"marks": 48,
+"spag": 0
+}
+],
+"cases": []
+},
+{
+"id": "rsb-s02-p1",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "1",
+"tier": "Untiered",
+"component": "Catholic Christianity",
+"title": "Catholic Christianity",
+"calculator": false,
+"files": {
+"QP": "humanities/religious-studies-b/pdfs/rsb-s02-p1-QP.pdf",
+"MS": "humanities/religious-studies-b/pdfs/rsb-s02-p1-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 4,
+"total_marks": 99,
+"label": "Original Mock Set 2 · Paper 1 (2026)",
+"subject": "religious-studies-b",
+"time": "1 hour 45 minutes",
+"spag": 3,
+"spag_rule": "3 SPaG marks awarded once, on the best of the four 12-mark answers",
+"units": [
+"INC",
+"RED",
+"CHU",
+"ESC"
+],
+"sections": [
+{
+"name": "Catholic Christianity",
+"marks": 96,
+"spag": 0
+}
+],
+"cases": []
+},
+{
+"id": "rsb-s02-p2",
+"origin": "original",
+"source": {
+"QP": "original",
+"MS": "original"
+},
+"set": 2,
+"year": 2026,
+"series": "Original Mock Set 2",
+"paper": "2",
+"tier": "Untiered",
+"component": "Perspectives on faith",
+"title": "Perspectives on faith",
+"calculator": false,
+"files": {
+"QP": "humanities/religious-studies-b/pdfs/rsb-s02-p2-QP.pdf",
+"MS": "humanities/religious-studies-b/pdfs/rsb-s02-p2-MS.pdf"
+},
+"source_note": "Kinza's Maths Studio original",
+"questions": 4,
+"total_marks": 102,
+"label": "Original Mock Set 2 · Paper 2 (2026)",
+"subject": "religious-studies-b",
+"time": "1 hour 45 minutes",
+"spag": 6,
+"spag_rule": "3 SPaG marks on each Section A 12-mark answer",
+"units": [
+"JBE",
+"JPR",
+"TRF",
+"THR"
+],
+"sections": [
+{
+"name": "Section A: Judaism",
+"marks": 54,
+"spag": 6
+},
+{
+"name": "Section B: Thematic studies",
+"marks": 48,
+"spag": 0
+}
+],
+"cases": []
+}
+]
+}

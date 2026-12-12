@@ -20,6 +20,7 @@ export const BANKS = {
   history: { group: 'humanities', name: 'History' },
   geography: { group: 'humanities', name: 'Geography' },
   'religious-studies-a': { group: 'humanities', name: 'Religious Studies A' },
+  'religious-studies-b': { group: 'humanities', name: 'Religious Studies B' },
   psychology: { group: 'social', name: 'Psychology' },
   sociology: { group: 'social', name: 'Sociology' },
   citizenship: { group: 'social', name: 'Citizenship Studies' },
