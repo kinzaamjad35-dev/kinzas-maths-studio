@@ -8,6 +8,7 @@ import { content } from './content.mjs';
 import { aiCall } from './ai.mjs';
 import { BANKS, bankPrefix, banksReady } from './banks.mjs';
 import { HttpError } from './util.mjs';
+import { study2Route } from './study2.mjs';
 
 export const FREE_MISTAKES = 15;
 const BOX_DAYS = [0, 1, 3, 7, 14, 30];          // Leitner boxes 1..5; passing box 5 = fixed
@@ -18,23 +19,23 @@ const subjectFile = (s) => {
   if (BANKS[s] && banksReady().includes(s)) return bankPrefix(s) + 'original_questions.json';
   throw new HttpError(400, 'SUBJECT', 'Unknown subject.');
 };
-const subjectOk = (s) => { subjectFile(s); return s; };
-const topicOf = (x) => (x.units || [])[0] || x.topic || 'other';
-const topicName = (x) => (x.unit_names && x.unit_names[0]) || topicOf(x);
-async function visible(subject, ent) { return content(subjectFile(subject), ent); }
-async function question(subject, id, ent) {
+export const subjectOk = (s) => { subjectFile(s); return s; };
+export const topicOf = (x) => (x.units || [])[0] || x.topic || 'other';
+export const topicName = (x) => (x.unit_names && x.unit_names[0]) || topicOf(x);
+export async function visible(subject, ent) { return content(subjectFile(subject), ent); }
+export async function question(subject, id, ent) {
   const x = (await visible(subject, ent)).find((y) => y.id === id);
   if (!x) throw new HttpError(402, 'LOCKED', 'This question is part of a plan you have not unlocked.', { subject });
   return x;
 }
 
-function needUser(ident) {
+export function needUser(ident) {
   if (!ident) throw new HttpError(401, 'SESSION', 'Please sign in.');
   if (ident.kind !== 'account') throw new HttpError(403, 'ACCOUNT', 'Please sign in with an account to use study tools.');
   return ident.user;
 }
 // Whose data? Own, or (tutor only) a student who shared with this tutor.
-async function target(ident, studentId) {
+export async function target(ident, studentId) {
   const u = needUser(ident);
   if (!studentId || studentId === u.id) return { uid: u.id, self: true };
   const ent = await effective(ident);
@@ -43,7 +44,7 @@ async function target(ident, studentId) {
   if (!ok) throw new HttpError(403, 'NOT_SHARED', 'This student has not shared their progress with you.');
   return { uid: studentId, self: false };
 }
-const entOf = async (uid) => {
+export const entOf = async (uid) => {
   const u = await one('select id,email,name from kms.users where id=$1', [uid]);
   return effective({ kind: 'account', user: u });
 };
@@ -85,7 +86,7 @@ async function heatmap(ident, { subject = 'maths', student } = {}) {
 }
 
 // ---------- Smart Mistake Book (spaced review) ----------
-async function addMistake(ident, b) {
+export async function addMistake(ident, b) {
   const u = needUser(ident);
   const subject = subjectOk(String(b.subject || 'maths'));
   const ent = await effective(ident);
@@ -225,7 +226,9 @@ async function students(ident) {
   const u = needUser(ident);
   const ent = await effective(ident);
   if (ent.role !== 'tutor') throw new HttpError(403, 'TUTOR_ONLY', 'Only tutors have a student list.');
-  return { students: await q("select u.id, u.email, u.name, (select count(*)::int from kms.mistakes m where m.user_id=u.id and m.status='open') open_mistakes from kms.tutor_shares s join kms.users u on u.id=s.student_id where s.tutor_id=$1 order by u.email", [u.id]) };
+  const list = await q("select u.id, u.email, u.name, (select count(*)::int from kms.mistakes m where m.user_id=u.id and m.status='open') open_mistakes from kms.tutor_shares s join kms.users u on u.id=s.student_id where s.tutor_id=$1 order by u.email", [u.id]);
+  for (const s of list) s.subjects = ((await entOf(s.id)).subjects || []);   // the tutor's subject chips show only this student's subjects
+  return { students: list };
 }
 async function myTutors(ident) {
   const u = needUser(ident);
@@ -248,5 +251,7 @@ export async function studyRoute(p, m, ident, url, readBody) {
   if (p === '/api/study/unshare' && m === 'POST') return share(ident, await readBody(), false);
   if (p === '/api/study/tutors') return myTutors(ident);
   if (p === '/api/study/students') return students(ident);
+  const r2 = await study2Route(p, m, ident, url, readBody);
+  if (r2) return r2;
   throw new HttpError(404, 'NOT_FOUND', 'Not found');
 }

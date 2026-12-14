@@ -191,3 +191,6 @@ tr.thin td{background:#fff3d6}
 .heat-cell{font:inherit;border:0;border-radius:10px;padding:10px;color:#fff;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:70px}
 .heat-cell.rag-grey{color:#333}.heat-cell b{font-size:13px}.heat-cell span{font-size:18px;font-weight:700}
 .hint-step{margin-top:8px}.mistake.fixed{opacity:.6}.plan-week ul{margin:6px 0 0;padding-left:18px}
+.urdu{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Urdu Typesetting",serif;line-height:2.1;text-align:right}
+.mock-row.right{border-left:4px solid #30a46c}.mock-row.wrong{border-left:4px solid #e5484d}.mock-row.self{border-left:4px solid #f5a524}
+#streak-pill{font-size:14px;vertical-align:middle;margin-left:8px}

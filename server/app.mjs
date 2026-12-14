@@ -241,7 +241,7 @@ async function route(req, res) {
       }
       if (p === '/api/admin/demo-reset' && m === 'POST') {
         if (authMode() !== 'demo' || process.env.DATABASE_URL) throw new HttpError(404, 'NOT_FOUND', 'Not found');
-        for (const t of ['study_attempts', 'mistakes', 'hint_uses', 'study_plans', 'tutor_shares', 'ai_usage', 'legacy_conversions', 'unlock_codes', 'payments', 'entitlements', 'demo_auth', 'users', 'settings', 'plans']) await q(`delete from kms.${t}`);
+        for (const t of ['mocks', 'study_activity', 'flash_progress', 'warmups', 'urdu_cache', 'study_attempts', 'mistakes', 'hint_uses', 'study_plans', 'tutor_shares', 'ai_usage', 'legacy_conversions', 'unlock_codes', 'payments', 'entitlements', 'demo_auth', 'users', 'settings', 'plans']) await q(`delete from kms.${t}`);
         await seedDefaults(q);
         resetDemoAdmins();
         await ensureDemoAdmins();

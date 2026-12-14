@@ -10,7 +10,8 @@ const Study = (() => {
   const errBox = (e) => h("div", { class: e.status === 402 ? "banner warn study-locked" : "err" }, h("div", {}, e.message), e.status === 402 ? h("button", { class: "btn line sm", onclick: () => go("plans") }, "See plans") : null);
   function subjects() {
     const me = Account.me, set = new Set(["maths"]);
-    for (const s of (me && me.ent.subjects) || []) if (s === "maths" || (typeof Banks !== "undefined" && Banks.NAMES && Banks.NAMES[s])) set.add(s);
+    const who = st.student && st.students ? st.students.find((x) => x.id === st.student) : null;
+    for (const s of (who ? who.subjects : (me && me.ent.subjects)) || []) if (s === "maths" || (typeof Banks !== "undefined" && Banks.NAMES && Banks.NAMES[s])) set.add(s);
     return [...set];
   }
   async function questionsFor(subject) {
@@ -50,9 +51,10 @@ const Study = (() => {
         if (typeof renderMath === "function") renderMath(ladder);
       } catch (e) { ladder.append(errBox(e)); }
     };
+    const reasonSel = h("select", { id: "mistake-reason", title: "Why was it wrong?" }, [["concept", "Didn't know the idea"], ["method", "Wrong method"], ["careless", "Careless slip"], ["misread", "Misread the question"], ["time", "Ran out of time"], ["other", "Other"]].map(([v, t]) => h("option", { value: v }, t)));
     const mark = async (correct) => {
       try {
-        const r = await api("attempt", { subject: st.subject, question_id: x.id, correct });
+        const r = await api("attempt", { subject: st.subject, question_id: x.id, correct, reason: correct ? undefined : reasonSel.value });
         toast(correct ? "Nice! Logged ✅" : "Logged — added to your Mistake Book 📕" + (r.mistake && r.mistake.limited ? " (book full on Free)" : ""), correct ? "ok" : "");
         st.q = null; st.hintLevel = 0; render();
       } catch (e) { box.append(errBox(e)); }
@@ -65,7 +67,9 @@ const Study = (() => {
         h("button", { class: "btn ghost sm", id: "hint-solution", onclick: () => showHints(3) }, "📖 Worked solution"),
         h("button", { class: "btn ghost sm", id: "hint-ai", onclick: async () => { try { const r = await api("hint/ai", { subject: st.subject, question_id: x.id }); ladder.append(h("div", { class: "card hint-step", "data-level": 4 }, h("b", {}, "Step 4 · AI coach"), h("div", { html: typeof marked !== "undefined" ? marked.parse(r.text) : esc(r.text) }))); } catch (e) { ladder.append(errBox(e)); } } }, "🤖 AI coach"),
         h("button", { class: "btn ok sm", id: "mark-right", onclick: () => mark(true) }, "✅ I got it right"),
+        reasonSel,
         h("button", { class: "btn bad sm", id: "mark-wrong", onclick: () => mark(false) }, "❌ I got it wrong"),
+        h("button", { class: "btn line sm", id: "urdu-toggle", title: "Explain in Urdu (AI)", onclick: () => urduFor(ladder, x) }, "اردو"),
         h("button", { class: "btn line sm", onclick: () => { st.q = null; st.hintLevel = 0; render(); } }, "↻ Another")),
       ladder));
     if (typeof renderMath === "function") renderMath(box);
@@ -114,22 +118,119 @@ const Study = (() => {
     box.append(h("ul", { id: "my-tutors" }, r.tutors.map((t) => h("li", {}, t.email, " ", h("button", { class: "btn line sm", onclick: async () => { await api("unshare", { tutor_email: t.email }); render(); } }, "Stop sharing")))));
   }
 
+
+  // ---------- Wave 2 ----------
+  const fileSrc = (f) => "api/file?path=" + encodeURIComponent(/^(original\/|[a-z]+\/[a-z-]+\/(pdfs|qimg|img)\/)/.test(f) ? f : "qimg/" + f) + "&t=" + encodeURIComponent(Account.me.fileToken);
+  const qCard = (x, inputs) => h("div", { class: "card mock-q", "data-q": x.id },
+    h("div", { class: "muted small" }, "Q" + (x.n || "") + " · " + x.marks + " mark" + (x.marks > 1 ? "s" : "")),
+    h("div", { style: { whiteSpace: "pre-wrap", margin: "6px 0" } }, x.text),
+    (x.images || []).map((f) => h("img", { src: fileSrc(f), style: { maxWidth: "100%" }, alt: "" })),
+    x.parts.map((p) => h("label", { class: "mock-part", style: { display: "block", margin: "4px 0" } }, (p.label ? "(" + p.label + ") " : "Answer ") + "[" + p.marks + "] ",
+      inputs[x.id + "|" + p.i] = h("input", { type: "text", class: "mock-in", "data-k": x.id + "|" + p.i, placeholder: p.auto ? "your answer" : "write it on paper — you self-mark after", style: { width: "320px" } }))));
+  const collect = (inputs) => { const a = {}; for (const [k, el] of Object.entries(inputs)) { const [qid, i] = k.split("|"); (a[qid] ||= {})[i] = el.value; } return a; };
+  const gradeBox = (pr) => !pr ? null : h("div", { class: "card", id: "mock-grade" }, h("b", {}, pr.grade ? (pr.estimate ? "Estimated grade: " : "Predicted grade: ") + pr.grade : "No grade prediction"),
+    h("div", { class: "small muted" }, (pr.boundary ? pr.boundary + ". " : "") + (pr.note || "")), pr.source ? h("div", { class: "small" }, h("a", { href: pr.source.url, target: "_blank", rel: "noopener" }, pr.source.title)) : null);
+
+  async function mockTab(box) {
+    if (st.student) {
+      const r = await api("mocks?" + qs({ student: st.student }));
+      return box.append(h("ul", { id: "mock-history" }, r.mocks.map((m) => h("li", {}, m.paper_id + " · " + m.status + (m.score != null ? " · " + m.score + "/" + m.max_marks : "") + (m.result && m.result.prediction && m.result.prediction.grade ? " · grade " + m.result.prediction.grade : "")))));
+    }
+    if (st.mock) return mockRun(box);
+    const [pp, hist] = await Promise.all([api("mock/papers?" + qs({ subject: st.subject })), api("mocks")]);
+    const sel = h("select", { id: "mock-paper" }, pp.papers.map((p) => h("option", { value: p.id, disabled: p.locked }, (p.locked ? "🔒 " : "") + p.label + " · " + p.minutes + " min")));
+    box.append(h("div", { class: "card" }, h("p", {}, "Sit a full paper against the clock. Short answers are marked for you; longer answers you mark yourself against the mark scheme. You get a grade from AQA's published June 2024 boundaries."),
+      sel, " ", h("button", { class: "btn sm", id: "mock-start", onclick: async () => { try { st.mock = await api("mock/start", { subject: st.subject, paper: sel.value }); render(); } catch (e) { box.append(errBox(e)); } } }, "⏱️ Start timed mock")));
+    if (hist.sets.length) box.append(h("div", { class: "card", id: "mock-sets" }, hist.sets.map((s) => h("div", {}, "Set " + s.set + " (" + s.tier + "): " + s.score + "/" + s.max + " → " + (s.prediction ? "grade " + s.prediction.grade + " · " + s.prediction.boundary : "no boundary")))));
+    box.append(h("ul", { id: "mock-history" }, hist.mocks.filter((m) => m.subject === st.subject).map((m) => h("li", {}, m.paper_id + " · " + m.status + (m.score != null ? " · " + m.score + "/" + m.max_marks : "") + (m.result && m.result.prediction && m.result.prediction.grade ? " · grade " + m.result.prediction.grade : "") + (m.late ? " · late" : "")))));
+  }
+  function mockRun(box) {
+    const M = st.mock, inputs = {};
+    const clock = h("b", { id: "mock-clock" });
+    const tick = () => { const s = Math.max(0, Math.round((new Date(M.ends_at) - Date.now()) / 1000)); clock.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); if (!document.body.contains(clock)) clearInterval(t); };
+    const t = setInterval(tick, 1000); tick();
+    box.append(h("div", { class: "card", style: { position: "sticky", top: "0", zIndex: 2 } }, M.paper.label + " · ⏱️ ", clock, " left · ", h("button", { class: "btn sm", id: "mock-submit", onclick: async () => {
+      clearInterval(t);
+      try { const r = await api("mock/" + M.id + "/submit", { answers: collect(inputs) }); st.mock = null; box.innerHTML = ""; mockResult(box, M.id, r); } catch (e) { box.append(errBox(e)); }
+    } }, "Submit")));
+    for (const x of M.questions) box.append(qCard(x, inputs));
+    if (typeof renderMath === "function") renderMath(box);
+  }
+  function mockResult(box, id, r) {
+    box.append(h("div", { class: "card", id: "mock-result" }, h("h3", {}, "Score: " + r.score + " / " + r.max + " (" + r.pct + "%)" + (r.late ? " · submitted late" : "")),
+      r.pending_self_marks ? h("p", {}, r.pending_self_marks + " answers need you to mark them against the mark scheme below.") : null));
+    const self = {};
+    const list = h("div", { id: "mock-rows" });
+    for (const w of r.rows) list.append(h("div", { class: "card small mock-row " + (w.auto ? (w.got === w.max ? "right" : "wrong") : "self") },
+      h("b", {}, w.q + (w.label ? " (" + w.label + ")" : "")), " · ", w.auto ? (w.got === w.max ? "✅ " : "❌ ") + w.got + "/" + w.max + " · you: " + (w.given || "—") + " · answer: " + (w.answer ?? "") : "Self-mark: ",
+      !w.auto && r.pending_self_marks ? (self[w.q + "|" + w.i] = h("input", { type: "number", min: 0, max: w.max, value: 0, class: "self-in", style: { width: "60px" } })) : null, !w.auto ? " / " + w.max : null,
+      !w.auto ? h("div", { class: "muted" }, (w.markscheme || []).join(" · ") || ("Answer: " + (w.answer ?? ""))) : null));
+    box.append(list);
+    if (r.pending_self_marks) box.append(h("button", { class: "btn", id: "mock-finish", onclick: async () => {
+      const marks = {}; for (const [k, el] of Object.entries(self)) marks[k] = Number(el.value);
+      try { const f = await api("mock/" + id + "/selfmark", { marks }); box.innerHTML = ""; mockResult(box, id, f); } catch (e) { box.append(errBox(e)); }
+    } }, "Finish marking"));
+    else box.append(gradeBox(r.prediction));
+    if (typeof renderMath === "function") renderMath(box);
+  }
+
+  async function warmupTab(box) {
+    if (st.student) return box.append(h("p", { class: "muted" }, "Warm-ups are for the student's own account."));
+    const w = await api("warmup?" + qs({ subject: st.subject }));
+    if (w.done) { box.append(h("div", { class: "card", id: "warmup-done" }, h("h3", {}, "Today's warm-up: " + w.result.score + " / " + w.result.of + " ✅"), h("p", { class: "muted" }, "Come back tomorrow to keep your streak going 🔥"))); return; }
+    const inputs = {};
+    box.append(h("p", {}, "10 quick questions, picked from your weaker topics and due mistakes. Do it every day to build your streak."));
+    const wrap = h("div", { id: "warmup-qs" }); for (const x of w.questions) wrap.append(qCard(x, inputs));
+    box.append(wrap, h("button", { class: "btn", id: "warmup-submit", onclick: async () => {
+      try { const r = await api("warmup", { subject: st.subject, answers: collect(inputs) }); toast("Warm-up done: " + r.score + "/" + r.of + " · streak " + r.streak.current + " 🔥", "ok"); render(); } catch (e) { box.append(errBox(e)); }
+    } }, "Check my answers"));
+    if (typeof renderMath === "function") renderMath(box);
+  }
+
+  async function flashTab(box) {
+    if (st.student) return box.append(h("p", { class: "muted" }, "Flashcards are for the student's own account."));
+    const d = await api("flashcards?" + qs({ deck: st.deck || "maths-formulas" }));
+    box.append(h("div", { class: "chips", id: "flash-decks" }, d.decks.map((k) => h("button", { class: "chip" + (k.id === d.deck ? " on" : ""), onclick: () => { st.deck = k.id; render(); } }, k.title))));
+    box.append(h("p", { class: "muted", id: "flash-summary" }, d.cards.length + " cards · " + d.due + " due" + (d.locked ? " · " + d.locked + " more in the full plan" : "")));
+    if (d.locked) box.append(h("div", { class: "banner info study-locked" }, h("div", {}, "Free accounts get the first " + d.cards.length + " cards. Unlock Maths for the whole deck."), h("button", { class: "btn line sm", onclick: () => go("plans") }, "See plans")));
+    const c = d.cards.find((x) => x.due) || d.cards[0];
+    if (!c) return;
+    const back = h("div", { class: "flash-back hidden", style: { marginTop: "10px", fontSize: "18px" } }, c.back);
+    box.append(h("div", { class: "card flash-card", id: "flash-card", "data-id": c.id, style: { textAlign: "center", padding: "30px" } }, h("div", { style: { fontSize: "20px", fontWeight: 700 } }, c.front), back,
+      h("div", { style: { marginTop: "14px", display: "flex", gap: "8px", justifyContent: "center" } },
+        h("button", { class: "btn ghost sm", id: "flash-flip", onclick: () => back.classList.remove("hidden") }, "Flip"),
+        h("button", { class: "btn ok sm", id: "flash-ok", onclick: async () => { await api("flashcards/review", { deck: d.deck, card_id: c.id, got_it: true }); render(); } }, "I knew it"),
+        h("button", { class: "btn line sm", id: "flash-again", onclick: async () => { await api("flashcards/review", { deck: d.deck, card_id: c.id, got_it: false }); render(); } }, "Again"))));
+    if (typeof renderMath === "function") renderMath(box);
+  }
+  async function urduFor(ladder, x) {
+    try {
+      const r = await api("urdu", { subject: st.subject, question_id: x.id, level: Math.max(1, st.hintLevel || 3) });
+      ladder.append(h("div", { class: "card hint-step urdu", id: "urdu-box", dir: "rtl", lang: "ur" }, h("b", {}, "اردو وضاحت"), h("div", { style: { whiteSpace: "pre-wrap" } }, r.text)));
+      if (typeof renderMath === "function") renderMath(ladder);
+    } catch (e) { ladder.append(errBox(e)); }
+  }
+
   let root = null;
   async function render() {
     if (!root) return;
     root.innerHTML = "";
-    root.append(h("h1", {}, "🎯 My study"));
+    const title = h("h1", {}, "🎯 My study ");
+    root.append(title);
+    api("streak?" + qs({ student: st.student })).then((k) => title.append(h("span", { class: "pill ok", id: "streak-pill", title: "Best: " + k.best + " days" }, "🔥 " + k.current + "-day streak" + (k.today_done ? "" : " · do something today!")))).catch(() => {});
     if (isTutor()) {
       const r = await api("students").catch(() => ({ students: [] }));
+      st.students = r.students;
+      if (st.student && !subjects().includes(st.subject)) st.subject = "maths";
       root.append(h("div", { class: "card" }, h("label", {}, "Viewing ", h("select", { id: "study-student", onchange: (e) => { st.student = e.target.value; if (st.student && st.tab === "practice") st.tab = "heatmap"; render(); } },
         h("option", { value: "" }, "my own account"), r.students.map((s) => h("option", { value: s.id, selected: st.student === s.id }, s.email))))));
     }
     root.append(h("div", { class: "chips", id: "study-subjects" }, subjects().map((s) => h("button", { class: "chip" + (s === st.subject ? " on" : ""), "data-s": s, onclick: () => { st.subject = s; st.q = null; st.topic = null; render(); } }, subjName(s)))));
-    const TABS = [["heatmap", "🌡️ Topic heatmap"], ["practice", "✏️ Practice + hints"], ["mistakes", "📕 Mistake Book"], ["plan", "🗓️ Study plan"], ["share", isTutor() ? "👥 My students" : "👥 Share with tutor"]];
+    const TABS = [["heatmap", "🌡️ Topic heatmap"], ["practice", "✏️ Practice + hints"], ["mistakes", "📕 Mistake Book"], ["mock", "⏱️ Timed mock"], ["warmup", "🔥 Daily warm-up"], ["flash", "🃏 Flashcards"], ["plan", "🗓️ Study plan"], ["share", isTutor() ? "👥 My students" : "👥 Share with tutor"]];
     root.append(h("div", { class: "chips", id: "study-tabs", style: { margin: "12px 0" } }, TABS.map(([k, t]) => h("button", { class: "chip" + (k === st.tab ? " on" : ""), "data-tab": k, onclick: () => { st.tab = k; render(); } }, t))));
     const box = h("div", { id: "study-body" });
     root.append(box);
-    try { await ({ heatmap: heatmapTab, practice: practiceTab, mistakes: mistakesTab, plan: planTab, share: shareTab })[st.tab](box); }
+    try { await ({ mock: mockTab, warmup: warmupTab, flash: flashTab, heatmap: heatmapTab, practice: practiceTab, mistakes: mistakesTab, plan: planTab, share: shareTab })[st.tab](box); }
     catch (e) { box.append(errBox(e)); }
     root.dataset.ready = "1";
   }

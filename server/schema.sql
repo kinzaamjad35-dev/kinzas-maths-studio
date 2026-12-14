@@ -171,3 +171,54 @@ create table if not exists kms.tutor_shares (
   primary key (tutor_id, student_id)
 );
 
+
+-- Wave 2: timed mocks, streak activity, flashcards, daily warm-ups, Urdu explanation cache
+create table if not exists kms.mocks (
+  id serial primary key,
+  user_id text not null,
+  subject text not null,
+  paper_id text not null,
+  status text not null default 'open',  -- open | marking (self-marks pending) | done
+  started_at timestamptz not null default now(),
+  ends_at timestamptz not null,
+  submitted_at timestamptz,
+  late boolean not null default false,
+  max_marks int not null default 0,
+  score int,
+  rows jsonb,
+  result jsonb
+);
+create index if not exists mocks_user on kms.mocks(user_id);
+
+create table if not exists kms.study_activity (
+  user_id text not null,
+  day text not null,                    -- YYYY-MM-DD (Asia/Karachi)
+  kinds jsonb not null default '[]',
+  primary key (user_id, day)
+);
+
+create table if not exists kms.flash_progress (
+  user_id text not null,
+  deck text not null,
+  card_id text not null,
+  box int not null default 1,
+  next_review timestamptz not null default now(),
+  primary key (user_id, deck, card_id)
+);
+
+create table if not exists kms.warmups (
+  user_id text not null,
+  day text not null,
+  subject text not null,
+  question_ids jsonb not null,
+  result jsonb,
+  done_at timestamptz,
+  primary key (user_id, day, subject)
+);
+
+create table if not exists kms.urdu_cache (
+  key text primary key,
+  text text not null,
+  created_at timestamptz not null default now()
+);
+
