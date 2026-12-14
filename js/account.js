@@ -186,6 +186,7 @@ const Account = (() => {
     }
     if (!signedIn()) return;
     nav.append(h("div", { class: "sep" }, "Account"));
+    if (typeof Study !== "undefined") nav.append(h("button", { "data-go": "study", id: "nav-study", onclick: () => go("study") }, h("span", { class: "ico" }, "🎯"), "My study"));
     nav.append(h("button", { "data-go": "account", onclick: () => go("account") }, h("span", { class: "ico" }, "⭐"), "My plan"));
     if (me.user.isAdmin) nav.append(h("button", { "data-go": "admin", onclick: () => go("admin") }, h("span", { class: "ico" }, "🛠️"), "Admin"));
     const foot = document.querySelector(".side-foot");

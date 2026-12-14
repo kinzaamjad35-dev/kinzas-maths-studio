@@ -6,6 +6,7 @@ import { settings, plans, subjects, effective, quote, grant, parseJ } from './en
 import { content, fileCheck, fileUrl } from './content.mjs';
 import { aiCall, aiConfig, spendThisMonth } from './ai.mjs';
 import { sign, sha256, normCode, randomCode, monthKey, HttpError } from './util.mjs';
+import { studyRoute } from './study.mjs';
 import crypto from 'node:crypto';
 
 const json = (res, status, obj, headers = {}) => {
@@ -191,6 +192,7 @@ async function route(req, res) {
       if (p === '/api/file-url') return json(res, 200, { url: target });
       res.statusCode = 302; res.setHeader('Location', target); res.setHeader('Cache-Control', 'private, max-age=600'); return res.end();
     }
+    if (p.startsWith('/api/study/')) return json(res, 200, await studyRoute(p, m, ident, url, () => readBody(req)));
     if (p === '/api/ai' && m === 'POST') return json(res, 200, await aiCall(ident, await readBody(req)));
 
     // ---------- admin (Kinza + Nimrah) ----------
@@ -239,7 +241,7 @@ async function route(req, res) {
       }
       if (p === '/api/admin/demo-reset' && m === 'POST') {
         if (authMode() !== 'demo' || process.env.DATABASE_URL) throw new HttpError(404, 'NOT_FOUND', 'Not found');
-        for (const t of ['ai_usage', 'legacy_conversions', 'unlock_codes', 'payments', 'entitlements', 'demo_auth', 'users', 'settings', 'plans']) await q(`delete from kms.${t}`);
+        for (const t of ['study_attempts', 'mistakes', 'hint_uses', 'study_plans', 'tutor_shares', 'ai_usage', 'legacy_conversions', 'unlock_codes', 'payments', 'entitlements', 'demo_auth', 'users', 'settings', 'plans']) await q(`delete from kms.${t}`);
         await seedDefaults(q);
         resetDemoAdmins();
         await ensureDemoAdmins();

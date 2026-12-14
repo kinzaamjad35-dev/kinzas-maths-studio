@@ -185,3 +185,9 @@ tr.thin td{background:#fff3d6}
 .rtl-ur .opanel, .rtl-ur .model { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Noto Naskh Arabic", "Urdu Typesetting", sans-serif; line-height: 1.9; }
 .lang-zh, [lang="zh-Hans"], .zhs, .zhb { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
 .lang-zh .opanel, .lang-zh .model { line-height: 1.8; }
+
+/* Wave 1 study tools */
+.heat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.heat-cell{font:inherit;border:0;border-radius:10px;padding:10px;color:#fff;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:70px}
+.heat-cell.rag-grey{color:#333}.heat-cell b{font-size:13px}.heat-cell span{font-size:18px;font-weight:700}
+.hint-step{margin-top:8px}.mistake.fixed{opacity:.6}.plan-week ul{margin:6px 0 0;padding-left:18px}

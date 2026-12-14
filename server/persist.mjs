@@ -2,8 +2,8 @@
 // so every server instance sees the same accounts and nothing is lost on a cold start.
 // Production uses Supabase Postgres (DATABASE_URL) and never touches this file.
 const PATH = 'demo/state.json';
-const TABLES = ['users', 'entitlements', 'plans', 'settings', 'subjects', 'payments', 'unlock_codes', 'ai_usage', 'legacy_conversions', 'demo_auth'];
-const SEQS = [['payments', 'id'], ['unlock_codes', 'id'], ['ai_usage', 'id']];
+const TABLES = ['users', 'entitlements', 'plans', 'settings', 'subjects', 'payments', 'unlock_codes', 'ai_usage', 'legacy_conversions', 'demo_auth', 'study_attempts', 'mistakes', 'hint_uses', 'study_plans', 'tutor_shares'];
+const SEQS = [['payments', 'id'], ['unlock_codes', 'id'], ['ai_usage', 'id'], ['study_attempts', 'id'], ['mistakes', 'id'], ['hint_uses', 'id']];
 export const persistOn = () => !process.env.DATABASE_URL && !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.DEMO_BLOB_DIR) && process.env.DEMO_PERSIST !== '0';
 let etag = null, checkedAt = 0, blob = null;
 const sdk = async () => (blob ||= process.env.DEMO_BLOB_DIR ? fileBlob(process.env.DEMO_BLOB_DIR) : await import('@vercel/blob'));
