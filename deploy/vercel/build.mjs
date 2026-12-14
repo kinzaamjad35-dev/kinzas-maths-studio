@@ -1,6 +1,7 @@
 // Vercel build (Build Output API v3). Runs on Vercel: fetches the app from GitHub (branch KMS_REF, default "accounts")
 // WITHOUT the big data folders, then writes the static app shell + one Node function for /api/*.
-// The AQA/original PDFs and images are not deployed here; /api/file hands out short-lived links to file storage.
+// The AQA/original Maths PDFs and images are not deployed here; /api/file hands out short-lived links to file storage.
+// Subject-bank question images are bundled into the function (a few MB) and served by /api/file after its access check.
 import { execSync } from 'node:child_process';
 import { cpSync, mkdirSync, writeFileSync, rmSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
@@ -11,7 +12,7 @@ const sh = (c, o = {}) => execSync(c, { stdio: 'inherit', ...o });
 rmSync('src', { recursive: true, force: true });
 rmSync('.vercel/output', { recursive: true, force: true });
 sh(`git clone --depth 1 --filter=blob:none --sparse --branch ${REF} ${REPO} src`);
-sh(`git -C src sparse-checkout set --no-cone '/*' '!/data/*/' '/data/science/*/original_*.json' '/data/english/*/original_*.json' '/data/computing/*/original_*.json' '/data/business/*/original_*.json' '/data/humanities/*/original_*.json' '/data/social/*/original_*.json' '/data/statistics/*/original_*.json' '/data/practical/*/original_*.json' '/data/arts/*/original_*.json' '/data/languages/*/original_*.json'`);
+sh(`git -C src sparse-checkout set --no-cone '/*' '!/data/*/' '/data/science/*/original_*.json' '/data/english/*/original_*.json' '/data/computing/*/original_*.json' '/data/business/*/original_*.json' '/data/humanities/*/original_*.json' '/data/social/*/original_*.json' '/data/statistics/*/original_*.json' '/data/practical/*/original_*.json' '/data/arts/*/original_*.json' '/data/languages/*/original_*.json' '/data/*/*/qimg/' '/data/*/*/img/'`);
 sh('git -C src log -1 --format="building commit %h %s"');
 
 const out = '.vercel/output', st = path.join(out, 'static'), fn = path.join(out, 'functions', 'api.func');
@@ -27,6 +28,8 @@ for (const f of readdirSync('src/data').filter((x) => x.endsWith('.json'))) cpSy
 for (const group of ['science', 'english', 'computing', 'business', 'humanities', 'social', 'statistics', 'practical', 'arts', 'languages']) for (const sub of existsSync(`src/data/${group}`) ? readdirSync(`src/data/${group}`) : []) {
   mkdirSync(path.join(fn, 'content', group, sub), { recursive: true });
   for (const f of readdirSync(path.join('src/data', group, sub)).filter((x) => x.endsWith('.json'))) cpSync(path.join('src/data', group, sub, f), path.join(fn, 'content', group, sub, f));
+  // question images (small) ride along so the API can serve them after its free/paid check; PDFs are fetched on demand
+  for (const d of ['qimg', 'img']) if (existsSync(path.join('src/data', group, sub, d))) cpSync(path.join('src/data', group, sub, d), path.join(fn, 'content', group, sub, d), { recursive: true });
 }
 cpSync('src/codes.json', path.join(fn, 'codes.json'));
 sh('npm install --omit=dev --no-audit --no-fund', { cwd: path.join(fn, 'server') });

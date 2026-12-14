@@ -1,5 +1,5 @@
 // Content served by entitlement. AQA material (papers/questions/spec, pdfs/, qimg/) only ever goes to tutors.
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { BANKS, bankOf, bankPrefix } from './banks.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -131,5 +131,22 @@ export async function fileUrl(p) {
   const base = (process.env.CONTENT_BASE_URL || '').replace(/\/$/, '');
   if (!base) throw new HttpError(500, 'CONFIG', 'Content storage is not configured.');
   return base + '/data/' + p;
+}
+// Subject-bank files (science/…, english/…, …) are not on the public site, so in demo mode (no storage bucket)
+// this server hands out the bytes itself, after fileCheck: the bundled copy if present, else the repo's own file.
+export const BANK_PATH = /^([a-z]+)\/([a-z-]+)\/(pdfs|qimg|img)\/[A-Za-z0-9_.-]+$/;
+export const storageOn = () => !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.CONTENT_BUCKET);
+export const servesLocally = (p) => !storageOn() && BANK_PATH.test(p);
+const TYPES = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'image/svg+xml', webp: 'image/webp', gif: 'image/gif', pdf: 'application/pdf' };
+export const typeOf = (p) => TYPES[(p.split('.').pop() || '').toLowerCase()] || 'application/octet-stream';
+export async function fileBytes(p) {
+  const local = path.join(dir(), p);
+  if (existsSync(local)) return readFileSync(local);
+  const base = (process.env.BANK_FILES_URL || `https://raw.githubusercontent.com/kinzaamjad35-dev/kinzas-maths-studio/${process.env.KMS_REF || 'accounts'}/data`).replace(/\/$/, '');
+  let r;
+  try { r = await fetch(base + '/' + p); } catch { throw new HttpError(502, 'STORAGE', 'Could not open the file right now.'); }
+  if (r.status === 404) throw new HttpError(404, 'NOT_FOUND', 'Not found');
+  if (!r.ok) throw new HttpError(502, 'STORAGE', 'Could not open the file right now.');
+  return Buffer.from(await r.arrayBuffer());
 }
 export function _resetContent() { cache.clear(); sampleCache.clear(); }

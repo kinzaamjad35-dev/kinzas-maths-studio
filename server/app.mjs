@@ -3,7 +3,7 @@ import { q, one, beforeRequest, afterRequest } from './db.mjs';
 import { identify, authMode, adminEmails, demoSignup, demoLogin, ensureDemoAdmins, legacyEntry, legacyHashForCode, _resetAuth as resetDemoAdmins } from './auth.mjs';
 import { seed as seedDefaults } from './seed.mjs';
 import { settings, plans, subjects, effective, quote, grant, parseJ } from './ent.mjs';
-import { content, fileCheck, fileUrl } from './content.mjs';
+import { content, fileCheck, fileUrl, servesLocally, fileBytes, typeOf } from './content.mjs';
 import { aiCall, aiConfig, spendThisMonth } from './ai.mjs';
 import { sign, sha256, normCode, randomCode, monthKey, HttpError } from './util.mjs';
 import { studyRoute } from './study.mjs';
@@ -190,6 +190,16 @@ async function route(req, res) {
     if (p === '/api/file' || p === '/api/file-url') {
       const ent = await effective(need(ident));
       const path = await fileCheck(url.searchParams.get('path'), ent);
+      if (servesLocally(path)) {
+        if (p === '/api/file-url') {
+          const ft = ident.kind === 'legacy' ? sign({ typ: 'file', legacy: ident.legacy.hash }, 3600) : sign({ typ: 'file', uid: ident.user.id }, 3600);
+          return json(res, 200, { url: '/api/file?path=' + encodeURIComponent(path) + '&t=' + encodeURIComponent(ft) });
+        }
+        const buf = await fileBytes(path);
+        res.statusCode = 200; res.setHeader('Content-Type', typeOf(path)); res.setHeader('Content-Length', buf.length);
+        res.setHeader('Cache-Control', 'private, max-age=3600'); res.setHeader('X-Content-Type-Options', 'nosniff');
+        return res.end(buf);
+      }
       const target = await fileUrl(path);
       if (p === '/api/file-url') return json(res, 200, { url: target });
       res.statusCode = 302; res.setHeader('Location', target); res.setHeader('Cache-Control', 'private, max-age=600'); return res.end();

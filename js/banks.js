@@ -144,7 +144,13 @@ const Banks = (() => {
         h("button", { class: "btn ghost sm", onclick: () => toggle("tips") }, "⚠️ Mistakes"),
         p && !p.locked ? h("button", { class: "btn line sm", onclick: () => openFile(p.files.QP, q.qp_page, subject) }, "Open paper") : null)));
     c.append(h("div", { class: "chips" }, (q.unit_names || []).map((u, i) => h("span", { class: "tag" }, (eng || d.parts ? "" : q.units[i] + " ") + u))));
-    for (const im of q.images || []) c.append(h("img", { class: "qimg", src: imgSrc(im), loading: "lazy", alt: "Question " + (q.qlabel || q.n) }));
+    // question paper images; if one can't load, show the question's own text in their place instead of a broken box
+    const body = h("div", { class: "qbody" });
+    let textShown = false;
+    const showText = () => { if (textShown || !q.text) return; textShown = true; body.replaceChildren(h("div", { class: "qtext" }, q.text)); };
+    for (const im of q.images || []) body.append(h("img", { class: "qimg", src: imgSrc(im), loading: "lazy", alt: "Question " + (q.qlabel || q.n), onerror: showText }));
+    c.append(body);
+    if (!(q.images || []).length) showText();
     c.append(...[src, hint, sol, ms, model || pmodel, tips].filter(Boolean));
     return c;
   }

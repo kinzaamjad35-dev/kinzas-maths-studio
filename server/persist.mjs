@@ -28,6 +28,8 @@ async function restore(raw, q) {
       const rows = snap.tables[t] || [];
       if (rows.length) await q(`insert into kms.${t} select * from json_populate_recordset(null::kms.${t}, $1::json)`, [JSON.stringify(rows)]);
     }
+    // Arabic was retired from the catalogue; older saved snapshots still carry its row, so drop it on every load (nothing else is reset).
+    await q("delete from kms.subjects where id = 'arabic'");
     for (const [t, c] of SEQS) await q(`select setval(pg_get_serial_sequence('kms.${t}','${c}'), coalesce((select max(${c}) from kms.${t}), 0) + 1, false)`);
     await q('commit');
   } catch (e) { await q('rollback'); throw e; }

@@ -43,13 +43,17 @@ const Study = (() => {
     st.q = x.id;
     const ladder = h("div", { class: "hint-ladder", id: "hint-ladder" });
     const showHints = async (lvl) => {
+      // the steps can take a couple of seconds on the preview: show that they are on their way
+      ladder.querySelectorAll(".hint-loading").forEach((x) => x.remove());
+      const wait = h("div", { class: "loading hint-loading" }, h("span", { class: "spinner" }), "Loading the steps…");
+      ladder.append(wait);
       try {
         const r = await api("hint?" + qs({ subject: st.subject, q: x.id, level: lvl }));
         st.hintLevel = r.level;
         ladder.innerHTML = "";
         for (const s of r.steps) ladder.append(h("div", { class: "card hint-step", "data-level": s.level }, h("b", {}, "Step " + s.level + " · " + s.title), h("div", { style: { whiteSpace: "pre-wrap" } }, s.text), s.answer != null ? h("div", {}, h("b", {}, "Answer: "), String(s.answer)) : null));
         if (typeof renderMath === "function") renderMath(ladder);
-      } catch (e) { ladder.append(errBox(e)); }
+      } catch (e) { wait.remove(); ladder.append(errBox(e)); }
     };
     const reasonSel = h("select", { id: "mistake-reason", title: "Why was it wrong?" }, [["concept", "Didn't know the idea"], ["method", "Wrong method"], ["careless", "Careless slip"], ["misread", "Misread the question"], ["time", "Ran out of time"], ["other", "Other"]].map(([v, t]) => h("option", { value: v }, t)));
     const mark = async (correct) => {

@@ -189,6 +189,7 @@ const Account = (() => {
     if (typeof Study !== "undefined") nav.append(h("button", { "data-go": "study", id: "nav-study", onclick: () => go("study") }, h("span", { class: "ico" }, "🎯"), "My study"));
     nav.append(h("button", { "data-go": "account", onclick: () => go("account") }, h("span", { class: "ico" }, "⭐"), "My plan"));
     if (me.user.isAdmin) nav.append(h("button", { "data-go": "admin", onclick: () => go("admin") }, h("span", { class: "ico" }, "🛠️"), "Admin"));
+    nav.append(h("button", { id: "nav-signout", title: "Sign out of " + me.user.email, onclick: () => signOut() }, h("span", { class: "ico" }, "🚪"), "Sign out"));
     const foot = document.querySelector(".side-foot");
     if (foot) foot.append(h("div", { class: "acct-foot small" }, h("span", { class: "muted", title: me.user.email }, me.user.email), " · ", h("a", { href: "#", id: "acct-signout", onclick: (e) => { e.preventDefault(); signOut(); } }, "Sign out")));
   }
