@@ -8,20 +8,30 @@
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131519" media="(prefers-color-scheme: dark)">
 <title>Kinza's Maths Studio</title>
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="icons.css">
 <link rel="stylesheet" href="deck.css">
 </head>
 <body class="app-locked">
-<aside id="sidebar">
-  <div class="brand" data-go="home"><div class="logo">∑</div><div><b>Kinza's</b><br>Maths Studio</div></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button id="menu-btn" class="icon-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu"><span class="ic" data-i="menu" aria-hidden="true"></span></button>
+  <button class="topbar-brand" type="button" aria-label="Kinza's Maths Studio, home"><span class="logo" aria-hidden="true">∑</span>Maths Studio</button>
+</header>
+<aside id="sidebar" aria-label="Main navigation">
+  <div class="brand" data-go="home" role="link" tabindex="0" aria-label="Home"><div class="logo">∑</div><div><b>Kinza's</b><br>Maths Studio</div></div>
   <nav id="nav"></nav>
   <div class="side-foot"><span id="ai-status" class="pill locked">AI: locked</span><span class="muted small">AQA GCSE 8300</span></div>
 </aside>
-<main id="main"></main>
-<div id="modal" class="hidden"><div class="modal-box"><button class="modal-x" title="Close">✕</button><div id="modal-body"></div></div></div>
+<div id="scrim" class="scrim" aria-hidden="true"></div>
+<main id="main" tabindex="-1"></main>
+<div id="modal" class="hidden"><div class="modal-box"><button class="modal-x" title="Close" aria-label="Close">✕</button><div id="modal-body"></div></div></div>
 <div id="toasts"></div>
+<script src="js/ui.js"></script>
 <script src="vendor/katex/katex.min.js"></script>
 <script src="vendor/katex/contrib/auto-render.min.js"></script>
 <script src="vendor/marked.js"></script>

@@ -101,7 +101,7 @@ function initData(d) {
     u.examShare = { F: tot.F ? m.F / tot.F : 0, H: tot.H ? m.H / tot.H : 0 };
   });
 }
-const STRAND_COLORS = { N: "#5b5bf0", A: "#ff6b8b", R: "#16b3a6", G: "#f59e0b", P: "#8a5cf6", S: "#0ea5e9" };
+const STRAND_COLORS = { N: "#3b44a8", A: "#a5544a", R: "#3e7d74", G: "#9a6f22", P: "#6a4f9b", S: "#3c6e9a" };
 function unitTierOk(u, tier) {
   return tier === "H" ? true : u.tier !== "H";
 }
