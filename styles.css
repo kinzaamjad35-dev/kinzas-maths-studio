@@ -194,3 +194,4 @@ tr.thin td{background:#fff3d6}
 .urdu{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Urdu Typesetting",serif;line-height:2.1;text-align:right}
 .mock-row.right{border-left:4px solid #30a46c}.mock-row.wrong{border-left:4px solid #e5484d}.mock-row.self{border-left:4px solid #f5a524}
 #streak-pill{font-size:14px;vertical-align:middle;margin-left:8px}
+table.dash{border-collapse:collapse;width:100%;font-size:13px}table.dash th,table.dash td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}tr.behind{background:#fff4f4}.bad-txt{color:#c0262d}.photo-step.correct{color:#1f7a4d}.photo-step.error{color:#c0262d}

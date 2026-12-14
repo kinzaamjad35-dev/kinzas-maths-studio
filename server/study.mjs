@@ -9,6 +9,7 @@ import { aiCall } from './ai.mjs';
 import { BANKS, bankPrefix, banksReady } from './banks.mjs';
 import { HttpError } from './util.mjs';
 import { study2Route } from './study2.mjs';
+import { study3Route } from './study3.mjs';
 
 export const FREE_MISTAKES = 15;
 const BOX_DAYS = [0, 1, 3, 7, 14, 30];          // Leitner boxes 1..5; passing box 5 = fixed
@@ -253,5 +254,7 @@ export async function studyRoute(p, m, ident, url, readBody) {
   if (p === '/api/study/students') return students(ident);
   const r2 = await study2Route(p, m, ident, url, readBody);
   if (r2) return r2;
+  const r3 = await study3Route(p, m, ident, url, readBody);
+  if (r3) return r3;
   throw new HttpError(404, 'NOT_FOUND', 'Not found');
 }

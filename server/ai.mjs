@@ -30,6 +30,8 @@ async function callProvider(cfg, model, req) {
   const key = cfg.provider === 'gemini' ? process.env.GEMINI_API_KEY : process.env.XAI_API_KEY;
   if (cfg.provider === 'mock') {
     const tin = Math.ceil((req.prompt.length + (req.system || '').length) / 4) + (req.images || []).length * 1300;
+    // photo marking asks for {steps, marks_awarded, feedback}: the mock answers in that shape so the flow can be tested without a key
+    if (req.json && /"marks_awarded"/.test(req.prompt)) return { text: JSON.stringify({ steps: [{ step: 'Working read from the photo (demo)', verdict: 'correct', mark: 'M1', comment: 'Demo marking — mock AI, no key configured.' }, { step: 'Final answer (demo)', verdict: 'error', mark: '', comment: 'Demo: accuracy mark not given.' }], marks_awarded: 1, feedback: 'Demo feedback (mock AI).' }), tin, tout: 220 };
     const text = req.json ? JSON.stringify({ mock: true, answer: 'Demo answer (mock AI — no key configured).' }) : '**Demo answer (mock AI).** This preview has no AI key yet, so this reply is simulated. In the real site the AI explains here.';
     return { text, tin, tout: 180 };
   }

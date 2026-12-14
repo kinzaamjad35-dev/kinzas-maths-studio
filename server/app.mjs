@@ -7,6 +7,7 @@ import { content, fileCheck, fileUrl } from './content.mjs';
 import { aiCall, aiConfig, spendThisMonth } from './ai.mjs';
 import { sign, sha256, normCode, randomCode, monthKey, HttpError } from './util.mjs';
 import { studyRoute } from './study.mjs';
+import { publicReport } from './study3.mjs';
 import crypto from 'node:crypto';
 
 const json = (res, status, obj, headers = {}) => {
@@ -158,6 +159,7 @@ async function route(req, res) {
     }
     if (p === '/api/auth/signup' && m === 'POST') { limit('signup:' + ipOf(req), 10, 15 * 60e3); return json(res, 200, await demoSignup(await readBody(req))); }
     if (p === '/api/auth/login' && m === 'POST') { limit('login:' + ipOf(req), 20, 15 * 60e3); return json(res, 200, await demoLogin(await readBody(req))); }
+    { const rm = p.match(/^\/api\/report\/([^/]+)$/); if (rm && m === 'GET') { limit('report:' + ipOf(req), 120, 15 * 60e3); return json(res, 200, await publicReport(decodeURIComponent(rm[1]))); } }
     await ensureDemoAdmins();
     const ident = await identify(req, url);
 
@@ -241,7 +243,7 @@ async function route(req, res) {
       }
       if (p === '/api/admin/demo-reset' && m === 'POST') {
         if (authMode() !== 'demo' || process.env.DATABASE_URL) throw new HttpError(404, 'NOT_FOUND', 'Not found');
-        for (const t of ['mocks', 'study_activity', 'flash_progress', 'warmups', 'urdu_cache', 'study_attempts', 'mistakes', 'hint_uses', 'study_plans', 'tutor_shares', 'ai_usage', 'legacy_conversions', 'unlock_codes', 'payments', 'entitlements', 'demo_auth', 'users', 'settings', 'plans']) await q(`delete from kms.${t}`);
+        for (const t of ['photo_marks', 'report_links', 'homework', 'mocks', 'study_activity', 'flash_progress', 'warmups', 'urdu_cache', 'study_attempts', 'mistakes', 'hint_uses', 'study_plans', 'tutor_shares', 'ai_usage', 'legacy_conversions', 'unlock_codes', 'payments', 'entitlements', 'demo_auth', 'users', 'settings', 'plans']) await q(`delete from kms.${t}`);
         await seedDefaults(q);
         resetDemoAdmins();
         await ensureDemoAdmins();

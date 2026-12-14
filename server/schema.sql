@@ -222,3 +222,44 @@ create table if not exists kms.urdu_cache (
   created_at timestamptz not null default now()
 );
 
+
+-- Wave 3: AI photo marking log (no photos stored), parent report links, homework
+create table if not exists kms.photo_marks (
+  id bigserial primary key,
+  user_id text not null,
+  subject text not null,
+  question_id text not null,
+  marks int not null,
+  max_marks int not null,
+  result jsonb,
+  ts timestamptz not null default now()
+);
+create table if not exists kms.report_links (
+  id serial primary key,
+  token_hash text unique not null,      -- sha256 of the link token; the token itself is never stored
+  hint text,
+  user_id text not null,
+  created_by text,
+  created_at timestamptz not null default now(),
+  revoked_at timestamptz,
+  last_viewed timestamptz,
+  views int not null default 0
+);
+create table if not exists kms.homework (
+  id serial primary key,
+  tutor_id text not null,
+  student_id text not null,
+  subject text not null,
+  title text not null,
+  question_ids jsonb not null,
+  due_at timestamptz not null,
+  created_at timestamptz not null default now(),
+  status text not null default 'set',   -- set | done | cancelled
+  submitted_at timestamptz,
+  late boolean not null default false,
+  score int,
+  max_marks int,
+  result jsonb
+);
+create index if not exists homework_student on kms.homework(student_id, status);
+

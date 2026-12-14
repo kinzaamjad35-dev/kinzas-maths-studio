@@ -25,7 +25,7 @@ async function papersFor(subject, ent) {
   const f = subject === 'maths' ? 'original_papers.json' : bankPrefix(subjectOk(subject)) + 'original_papers.json';
   return (await content(f, ent)).papers || [];
 }
-async function activity(uid, kind) { await q('insert into kms.study_activity(user_id,day,kinds) values($1,$2,$3::jsonb) on conflict (user_id,day) do update set kinds=(select jsonb_agg(distinct v) from jsonb_array_elements(kms.study_activity.kinds || excluded.kinds) v)', [uid, dayKey(), JSON.stringify([kind])]); }
+export async function activity(uid, kind) { await q('insert into kms.study_activity(user_id,day,kinds) values($1,$2,$3::jsonb) on conflict (user_id,day) do update set kinds=(select jsonb_agg(distinct v) from jsonb_array_elements(kms.study_activity.kinds || excluded.kinds) v)', [uid, dayKey(), JSON.stringify([kind])]); }
 
 // ---------- auto-marking ----------
 const strip = (s) => String(s ?? '').toLowerCase().replace(/\\(text|mathrm|left|right|,|;|!)/g, '').replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '$1/$2').replace(/\\times/g, 'x').replace(/\\div/g, '/').replace(/[$£€\s{}\\]/g, '').replace(/,(?=\d{3}\b)/g, '').replace(/^(x|y|n|a|answer)=/, '').replace(/\.$/, '');
@@ -40,8 +40,8 @@ export function sameAnswer(given, p) {
   }
   return false;
 }
-const partsOf = (x) => (x.parts && x.parts.length ? x.parts : [{ label: null, marks: x.marks, answer: x.answer, kind: x.type === 'mcq' ? 'mcq' : 'short' }]);
-const publicQ = (x) => ({ id: x.id, n: x.n, text: x.text, images: x.images || [], marks: x.marks, topic: topicOf(x), parts: partsOf(x).map((p, i) => ({ i, label: p.label, marks: p.marks, auto: autoMarkable(p) })) });
+export const partsOf = (x) => (x.parts && x.parts.length ? x.parts : [{ label: null, marks: x.marks, answer: x.answer, kind: x.type === 'mcq' ? 'mcq' : 'short' }]);
+export const publicQ = (x) => ({ id: x.id, n: x.n, text: x.text, images: x.images || [], marks: x.marks, topic: topicOf(x), parts: partsOf(x).map((p, i) => ({ i, label: p.label, marks: p.marks, auto: autoMarkable(p) })) });
 
 // ---------- predicted grade ----------
 const tierKey = (t) => (t === 'Foundation' ? 'F' : t === 'Higher' ? 'H' : '');
@@ -157,7 +157,10 @@ async function mocks(ident, { student } = {}) {
 // ---------- streaks ----------
 async function streak(ident, { student } = {}) {
   const t = await target(ident, student);
-  const days = (await q('select day from kms.study_activity where user_id=$1 order by day desc limit 400', [t.uid])).map((r) => r.day);
+  return streakFor(t.uid);
+}
+export async function streakFor(uid) {
+  const days = (await q('select day from kms.study_activity where user_id=$1 order by day desc limit 400', [uid])).map((r) => r.day);
   const set = new Set(days);
   const dayBefore = (d) => dayKey(new Date(new Date(d + 'T12:00:00+05:00').getTime() - 864e5));
   const today = dayKey();
@@ -275,6 +278,11 @@ export async function study2Route(p, m, ident, url, readBody) {
   if ((mm = p.match(/^\/api\/study\/mock\/(\d+)\/submit$/)) && m === 'POST') return mockSubmit(ident, mm[1], await readBody());
   if ((mm = p.match(/^\/api\/study\/mock\/(\d+)\/selfmark$/)) && m === 'POST') return mockSelfMark(ident, mm[1], await readBody());
   if (p === '/api/study/mocks') return mocks(ident, sp);
+  if (p === '/api/study/_test/age-mock' && m === 'POST' && process.env.STUDY_TEST_HOOKS === '1' && !process.env.DATABASE_URL && !process.env.SUPABASE_URL) {
+    const b = await readBody(); const u = needUser(ident);
+    await q("update kms.mocks set started_at=started_at-($3||' minutes')::interval, ends_at=ends_at-($3||' minutes')::interval where id=$1 and user_id=$2", [Number(b.id), u.id, String(Math.max(0, Number(b.minutes) || 0))]);
+    return { ok: true };
+  }
   if (p === '/api/study/streak') return streak(ident, sp);
   if (p === '/api/study/flashcards' && m === 'GET') return flashcards(ident, sp);
   if (p === '/api/study/flashcards/review' && m === 'POST') return flashReview(ident, await readBody());

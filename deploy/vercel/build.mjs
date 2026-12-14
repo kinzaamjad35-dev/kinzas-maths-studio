@@ -16,7 +16,7 @@ sh('git -C src log -1 --format="building commit %h %s"');
 
 const out = '.vercel/output', st = path.join(out, 'static'), fn = path.join(out, 'functions', 'api.func');
 mkdirSync(st, { recursive: true }); mkdirSync(path.join(st, 'data'), { recursive: true }); mkdirSync(fn, { recursive: true });
-for (const f of ['index.html', 'styles.css', 'deck.css', 'icon.png', 'manifest.webmanifest', 'sw.js', 'codes.json']) cpSync(path.join('src', f), path.join(st, f));
+for (const f of ['index.html', 'report.html', 'styles.css', 'deck.css', 'icon.png', 'manifest.webmanifest', 'sw.js', 'codes.json']) cpSync(path.join('src', f), path.join(st, f));
 for (const d of ['js', 'vendor']) cpSync(path.join('src', d), path.join(st, d), { recursive: true });
 for (const f of ['edition.json', 'spec_student.json', 'videos.json']) if (existsSync(path.join('src/data', f))) cpSync(path.join('src/data', f), path.join(st, 'data', f));
 
