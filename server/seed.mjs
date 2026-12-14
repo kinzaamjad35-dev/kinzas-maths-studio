@@ -36,7 +36,7 @@ export const SUBJECTS = [
   ['history', 'History', '8145'], ['business', 'Business', '8132'], ['economics', 'Economics', '8136'], ['psychology', 'Psychology', '8182'],
   ['sociology', 'Sociology', '8192'], ['religious-studies-a', 'Religious Studies A', '8062'], ['religious-studies-b', 'Religious Studies B', '8063'],
   ['french', 'French', '8658'], ['spanish', 'Spanish', '8698'], ['german', 'German', '8668'], ['urdu', 'Urdu', '8648'],
-  ['arabic', 'Arabic', '8632'], ['chinese', 'Chinese (spoken Mandarin)', '8673'], ['art-design', 'Art and Design', '8201'],
+  ['chinese', 'Chinese (spoken Mandarin)', '8673'], ['art-design', 'Art and Design', '8201'],
   ['design-technology', 'Design and Technology', '8552'], ['food-nutrition', 'Food Preparation and Nutrition', '8585'],
   ['drama', 'Drama', '8261'], ['media-studies', 'Media Studies', '8572'], ['statistics', 'Statistics', '8382'],
   ['citizenship', 'Citizenship Studies', '8100'], ['physical-education', 'Physical Education', '8582'],
@@ -49,4 +49,6 @@ export async function seed(q) {
   let i = 0;
   for (const [id, name, spec, avail] of SUBJECTS)
     await q('insert into kms.subjects(id,name,spec,available,sort) values($1,$2,$3,$4,$5) on conflict (id) do nothing', [id, name, spec, !!avail, i++]);
+  // Arabic was dropped on 14 Dec 2026: remove its placeholder catalogue row from databases seeded earlier
+  await q("delete from kms.subjects where id = 'arabic'");
 }
