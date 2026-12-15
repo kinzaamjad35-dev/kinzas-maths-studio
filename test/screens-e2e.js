@@ -31,9 +31,18 @@ async function open(browser, { width = 1400, slowContent = 0 } = {}) {
   await page.waitForSelector('#acct-email');
   return page;
 }
+// Fill a field directly and check it holds exactly that value (keystroke typing occasionally dropped characters
+// into the wrong field under load, which made the sign-in fail with "Email or password is not right.").
+async function fill(page, sel, value) {
+  for (let i = 0; i < 3; i++) {
+    await page.$eval(sel, (el, v) => { el.focus(); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }, value);
+    if ((await page.$eval(sel, (el) => el.value)) === value) return;
+  }
+  throw new Error('could not fill ' + sel);
+}
 async function signIn(page, role) {
-  if (role === 'student') { await page.click('#acct-switch'); await page.type('#acct-name', 'Screens'); await page.type('#acct-email', 'screens-' + crypto.randomBytes(3).toString('hex') + '@demo.test'); await page.type('#acct-password', crypto.randomBytes(9).toString('hex')); }
-  else { await page.type('#acct-email', ADMIN); await page.type('#acct-password', ADMIN_PW); }
+  if (role === 'student') { await page.click('#acct-switch'); await page.waitForSelector('#acct-name', { visible: true }); await fill(page, '#acct-name', 'Screens'); await fill(page, '#acct-email', 'screens-' + crypto.randomBytes(3).toString('hex') + '@demo.test'); await fill(page, '#acct-password', crypto.randomBytes(9).toString('hex')); }
+  else { await fill(page, '#acct-email', ADMIN); await fill(page, '#acct-password', ADMIN_PW); }
   await page.click('#acct-submit');
 }
 const problem = (page) => page.evaluate(() => { const t = document.getElementById('main').innerText; const m = t.match(/something went wrong[^\n]*/i); return m ? m[0] : (t.trim() ? '' : 'empty screen'); });
