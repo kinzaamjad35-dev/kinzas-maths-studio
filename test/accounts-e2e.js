@@ -110,6 +110,9 @@ const api = (page, p, body) => page.evaluate((p, body) => Account.apiJson(p, bod
     await shot(page, 'acct-05-plans');
     await page.click('#pay-next');
     await page.waitForSelector('#txn-id');
+    const payTabs = await ev(page, () => ({ on: [...document.querySelectorAll('#pay-instr')].length ? (document.querySelector('.tab.on[data-m]') || {}).dataset?.m : null, tabs: [...document.querySelectorAll('.tab[data-m]')].map((b) => b.dataset.m), instr: (document.getElementById('pay-instr') || {}).textContent || '' }));
+    ok(payTabs.on === 'bank' && /^Bank transfer/.test(payTabs.instr), 'Pay screen opens on Bank transfer by default (got ' + payTabs.on + ')');
+    ok(!payTabs.tabs.includes('jazzcash'), 'JazzCash tab hidden while no JazzCash number is configured (placeholder)');
     await page.type('#txn-id', 'JC' + rnd + '991');
     await shot(page, 'acct-06-pay');
     await page.click('#pay-submit');

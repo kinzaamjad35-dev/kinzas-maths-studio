@@ -400,11 +400,15 @@ const Account = (() => {
       if (!lastQuote) return;
       const pi = cat.payment_instructions || {};
       payBox.innerHTML = "";
-      let method = "jazzcash";
+      // JazzCash is only offered when a real JazzCash number is configured (the seed text is a 03XX-XXXXXXX placeholder).
+      // Bank transfer (Meezan) is the default method.
+      const jcOk = !!String(pi.jazzcash || "").trim() && !/X{3,}/i.test(String(pi.jazzcash));
+      let method = "bank";
       const instr = h("div", { class: "pay-instr", id: "pay-instr" });
       const tabs = h("div", { class: "row" });
       const setM = (m) => { method = m; instr.textContent = m === "bank" ? pi.bank : pi.jazzcash; tabs.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.m === m)); };
-      tabs.append(h("button", { class: "btn line sm tab", "data-m": "jazzcash", onclick: () => setM("jazzcash") }, "JazzCash"), h("button", { class: "btn line sm tab", "data-m": "bank", onclick: () => setM("bank") }, "Bank transfer"));
+      if (jcOk) tabs.append(h("button", { class: "btn line sm tab", "data-m": "jazzcash", onclick: () => setM("jazzcash") }, "JazzCash"));
+      tabs.append(h("button", { class: "btn line sm tab", "data-m": "bank", onclick: () => setM("bank") }, "Bank transfer"));
       const txn = h("input", { type: "text", id: "txn-id", placeholder: "Transaction ID (TID) from your receipt", autocomplete: "off" });
       const note = h("input", { type: "text", id: "pay-note", placeholder: "Note (optional) — e.g. sender name", autocomplete: "off" });
       const pmsg = h("div", { class: "small" });
@@ -418,7 +422,7 @@ const Account = (() => {
         } catch (err) { pmsg.textContent = err.message; pmsg.style.color = "var(--bad)"; send.disabled = false; }
       } }, "I've paid — send for confirmation");
       payBox.append(h("h2", {}, "Pay " + pkr(lastQuote.amount)), h("div", { class: "card" }, tabs, instr, h("p", { class: "small muted" }, pi.note || ""), field("Transaction ID", txn), field("Note", note), send, pmsg));
-      setM("jazzcash");
+      setM("bank");
       payBox.scrollIntoView({ behavior: "smooth" });
     }
     root.append(h("label", { class: "row ai-toggle" }, aiToggle, h("span", {}, h("b", {}, "Add AI help"), h("span", { class: "muted small" }, " — AI explanations, practice questions and photo marking, with monthly credits"))), cards, h("h2", {}, "Subjects"), subjBox, quoteBox, payBox);
