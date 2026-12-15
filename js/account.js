@@ -18,6 +18,7 @@ const Account = (() => {
   async function apiFetch(path, opts = {}) {
     const o = { ...opts, headers: headers(opts.headers || {}) };
     if (o.body && typeof o.body !== "string") { o.body = JSON.stringify(o.body); o.headers["Content-Type"] = "application/json"; }
+    if (o.body && typeof o.body === "string") o.body = stripKeys(o.body);
     return fetch("api/" + path.replace(/^\/?(api\/)?/, ""), o);
   }
   async function apiJson(path, opts) {
@@ -214,6 +215,24 @@ const Account = (() => {
     modal(h("div", { class: "unlock-modal" }, h("h2", {}, "🔒 This is part of the full plan"), h("p", {}, "Unlock " + (subject === "maths" ? "Maths" : (typeof Banks !== "undefined" && Banks.NAMES[subject]) || "this subject") + " to open every mock paper, mark scheme and question."), h("div", { class: "row" }, h("button", { class: "btn", id: "unlock-go", onclick: () => { closeModal(); Account._pre = subject === "maths" ? null : subject; go("plans"); } }, "🔓 Unlock"), h("button", { class: "btn ghost", onclick: closeModal }, "Not now"))));
   }
 
+  // Admins' own Gemini key: kept ONLY in this browser (localStorage "nms.settings"), never sent to our server.
+  const KEY_FIELDS = /"(geminiKey|xaiKey|apiKey|api_key)"\s*:/;
+  function stripKeys(body) {
+    if (!KEY_FIELDS.test(body)) return body;
+    try { const o = JSON.parse(body); const walk = (v) => { if (v && typeof v === "object") for (const k of Object.keys(v)) { if (["geminiKey", "xaiKey", "apiKey", "api_key"].includes(k)) delete v[k]; else walk(v[k]); } }; walk(o); return JSON.stringify(o); } catch (e) { return body; }
+  }
+  const isAdminUser = () => !!(signedIn() && me && me.user && me.user.isAdmin);
+  function adminOwnKey() {
+    if (!isAdminUser()) return "";
+    try { return String((JSON.parse(localStorage.getItem("nms.settings") || "{}") || {}).geminiKey || "").trim(); } catch (e) { return ""; }
+  }
+  function setAdminOwnKey(v) {
+    let s = {};
+    try { s = JSON.parse(localStorage.getItem("nms.settings") || "{}") || {}; } catch (e) {}
+    if (v) s.geminiKey = v; else delete s.geminiKey;
+    localStorage.setItem("nms.settings", JSON.stringify(s));
+    if (typeof S !== "undefined" && S.store) { S.store.settings = S.store.settings || {}; if (v) S.store.settings.geminiKey = v; else delete S.store.settings.geminiKey; }
+  }
   // ---------- wrap the existing app (only when the site has accounts) ----------
   function wrapApp() {
     const _load = api.loadData, _open = api.openPdf, _ai = api.ai;
@@ -241,6 +260,8 @@ const Account = (() => {
     };
     api.ai = async function (req) {
       if (!signedIn()) return _ai.apply(this, arguments);
+      // Admin with their own key saved in this browser: call Google directly, no server AI, no credits.
+      if (adminOwnKey()) return _ai.apply(this, arguments);
       try {
         const j = await apiJson("ai", { method: "POST", body: req });
         me.ent.credits_left = j.credits_left;
@@ -255,8 +276,10 @@ const Account = (() => {
       if (!usesApi() || /^file:|^data:|^blob:/.test(f)) return _imgSrc(f);
       return "api/file?path=" + encodeURIComponent(BANK_FILE.test(f) ? f : "qimg/" + f) + "&t=" + encodeURIComponent(me.fileToken);
     };
+    const _aiLocked = aiLocked;
+    aiLocked = function () { return adminOwnKey() ? false : _aiLocked(); };
     const _aiReady = aiReady;
-    aiReady = function () { return signedIn() ? !!me.ent.ai : _aiReady(); };
+    aiReady = function () { return adminOwnKey() ? true : signedIn() ? !!me.ent.ai : _aiReady(); };
     const _locked = lockedBox;
     lockedBox = function () { return signedIn() ? planBox(me.ent.expired ? "Your plan has ended. Renew to switch AI back on." : "AI help is part of the plans “with AI”.") : _locked(); };
     const _err = errorBox;
@@ -273,11 +296,31 @@ const Account = (() => {
         let n = h2.nextElementSibling;
         while (n && n.tagName !== "H2") { const nx = n.nextElementSibling; n.remove(); n = nx; }
         if (title === "AI tools") h2.after(h("div", { class: "card" }, me.ent.ai ? h("div", {}, "AI is part of your plan. ", h("b", {}, me.ent.credits_left + " of " + me.ent.credits_total), " credits left this month (photo marking uses " + (4) + ").") : h("div", {}, "AI help is part of the plans “with AI”. "), h("div", { style: { marginTop: "10px" } }, h("button", { class: "btn line sm", onclick: () => go("account") }, "My plan"))));
+        if (title === "AI tools" && isAdminUser()) h2.nextElementSibling.after(adminKeyCard());
         else { h2.textContent = "Your account"; h2.after(h("div", { class: "card" }, h("div", {}, "Signed in as ", h("b", {}, me.user.email)), h("div", { style: { marginTop: "10px" } }, h("button", { class: "btn line sm", onclick: signOut }, "Sign out")))); }
       }
     };
   }
 
+    function adminKeyCard() {
+      const cur = adminOwnKey();
+      const inp = h("input", { type: "password", class: "grow", id: "admin-gemini-key", value: cur, placeholder: "Paste your own Gemini API key", autocomplete: "off" });
+      const out = h("div", { id: "admin-gemini-out", style: { marginTop: "10px" } });
+      const save = () => { setAdminOwnKey(inp.value.trim()); inp.value = adminOwnKey(); updateAIStatus(); toast(adminOwnKey() ? "Saved in this browser only" : "Key removed — AI uses the server again", "ok"); };
+      const test = async () => {
+        save();
+        out.innerHTML = "";
+        const t = await askAI({ prompt: "Reply with exactly: The AI is working.", maxTokens: 200 }, out, { loadingText: "Testing the connection…" });
+        if (t) { out.innerHTML = ""; out.append(h("div", { class: "okbox" }, "🎉 It works! ", t)); }
+      };
+      return h("div", { class: "card", id: "admin-gemini-card" },
+        h("b", {}, "🔑 Your own Gemini API key (admins only)"),
+        h("p", { class: "small muted" }, "Saved only in this browser on this device. It is never sent to or stored on the " + BRAND.name + " server. When a key is saved, your AI features use it directly with Google and don't use plan credits. Leave it empty and press Save to go back to the normal server AI."),
+        h("div", { class: "row", style: { marginTop: "10px" } }, field("Gemini API key", inp)),
+        h("div", { class: "row", style: { marginTop: "12px" } }, h("button", { class: "btn", id: "admin-gemini-save", onclick: save }, "💾 Save"), h("button", { class: "btn line", id: "admin-gemini-test", onclick: test }, "Test"), h("button", { class: "btn ghost", id: "admin-gemini-clear", onclick: () => { inp.value = ""; save(); } }, "Remove key")),
+        h("div", { class: "small muted", id: "admin-gemini-state", style: { marginTop: "8px" } }, cur ? "✅ A key is saved in this browser — your AI uses it." : "No key saved — AI uses the server."),
+        out);
+    }
   function wrapLate() {
     if (wrapLate.done) return;
     wrapLate.done = true;
@@ -286,6 +329,7 @@ const Account = (() => {
       if (!signedIn()) return _status();
       const el = document.getElementById("ai-status");
       if (!el) return;
+      if (adminOwnKey()) { el.textContent = "AI: your own key"; el.className = "pill ok"; el.style.cursor = "pointer"; el.onclick = () => go("settings"); return; }
       const e = me.ent;
       el.textContent = e.ai ? "AI: " + e.credits_left + " credits" : "AI: not in plan";
       el.className = "pill " + (e.ai ? (e.credits_left > 0 ? "ok" : "bad") : "locked");
