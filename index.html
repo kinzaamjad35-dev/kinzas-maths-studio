@@ -10,7 +10,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131519" media="(prefers-color-scheme: dark)">
-<title>Kinza's Maths Studio</title>
+<title data-brand="title" data-brand-text="{name}">Prepster</title>
+<script src="js/brand.js"></script>
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="icons.css">
@@ -20,10 +21,10 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <button id="menu-btn" class="icon-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu"><span class="ic" data-i="menu" aria-hidden="true"></span></button>
-  <button class="topbar-brand" type="button" aria-label="Kinza's Maths Studio, home"><span class="logo" aria-hidden="true">∑</span>Maths Studio</button>
+  <button class="topbar-brand" type="button" aria-label="Prepster, home" data-brand="aria" data-brand-text="{name}, home"><span class="logo" aria-hidden="true" data-brand="mark">P</span><span data-brand="text">Prepster</span></button>
 </header>
 <aside id="sidebar" aria-label="Main navigation">
-  <div class="brand" data-go="home" role="link" tabindex="0" aria-label="Home"><div class="logo">∑</div><div><b>Kinza's</b><br>Maths Studio</div></div>
+  <div class="brand" data-go="home" role="link" tabindex="0" aria-label="Home"><div class="logo" data-brand="mark">P</div><div><b data-brand="text">Prepster</b></div></div>
   <nav id="nav"></nav>
   <div class="side-foot"><span id="ai-status" class="pill locked">AI: locked</span><span class="muted small">AQA GCSE 8300</span></div>
 </aside>
@@ -50,7 +51,7 @@
 <script src="js/banks.js"></script>
 <script src="js/study.js"></script>
 <script src="js/main.js"></script>
-<noscript>Please turn on JavaScript to use Kinza's Maths Studio.</noscript>
+<noscript>Please turn on JavaScript to use <span data-brand="text">Prepster</span>.</noscript>
 <script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});</script>
 </body>
 </html>

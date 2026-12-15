@@ -1,5 +1,16 @@
 const NAV = [["home", "🏠", "Home"], ["sep", "Teach"], ["papers", "📄", "Past paper questions"], ["originals", "✨", "Original mock papers"], ["explain", "🧠", "Explain a topic"], ["solve", "✅", "Solve a question"], ["practice", "✏️", "Practice questions"], ["notes", "🎬", "Notes → slides"], ["insights", "🔍", "Examiner reports"], ["tips", "💡", "Teaching tips"], ["sep", "Plan"], ["topicplan", "🗺️", "Plan one topic"], ["planner", "📅", "Plan the course"], ["calendar", "🗓️", "My timetable"], ["sep", "Tools"], ["calc", "🧮", "Calculator"], ["settings", "⚙️", "Settings"]];
+let pendingScreen = null; // a screen picked from the sidebar while the data was still loading
 function go(id) {
+  if (!S.data) {
+    // the sidebar is usable before the content has loaded: wait for it instead of rendering a screen without data
+    pendingScreen = id;
+    S.screen = id;
+    const m = $("#main");
+    m.innerHTML = "";
+    $$("#nav button").forEach((b) => b.classList.toggle("active", b.dataset.go === id));
+    m.append(h("div", { class: "loading" }, h("span", { class: "spinner" }), "Loading…"));
+    return;
+  }
   S.screen = id;
   const m = $("#main");
   m.innerHTML = "";
@@ -56,8 +67,8 @@ function showAccessScreen() {
   const gate = h("div", { id: "access-gate" }, h(
     "div",
     { class: "gate-card" },
-    h("div", { class: "logo gate-logo" }, "∑"),
-    h("div", { class: "gate-brand" }, "Kinza's Maths Studio"),
+    h("div", { class: "logo gate-logo" }, BRAND.mark),
+    h("div", { class: "gate-brand" }, BRAND.name),
     h("h1", {}, "Enter your access code"),
     h("p", { class: "sub" }, "This app is for students with access. Type the code you were given to continue."),
     form,
@@ -86,7 +97,8 @@ async function startApp() {
   initData(d);
   updateAIStatus();
   if (typeof Account !== "undefined" && Account.enabled) Account.afterStart();
-  go("home");
+  go(pendingScreen || "home");
+  pendingScreen = null;
   walkthrough(false);
   window.__ready = true;
 }

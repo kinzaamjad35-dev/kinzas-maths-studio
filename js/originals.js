@@ -119,7 +119,7 @@ SCREENS.originals = (root) => {
 
 // ---- tutor view: two clear categories of papers ----
 function categoryBar(active) {
-  const nA = S.papers.filter(p => !isOriginal(p)).length, nO = (S.originalPapers || []).length;
+  const nA = (S.papers || []).filter(p => !isOriginal(p)).length, nO = (S.originalPapers || []).length;
   const C = (id, ico, title, desc, target) => h('button', { class: 'catbtn' + (active === id ? ' on' : ''), onclick: () => { if (active !== id) go(target); } },
     h('span', { class: 'ico' }, ico), h('span', {}, h('b', {}, title), h('small', {}, desc)));
   return h('div', { class: 'catbar' },
@@ -140,9 +140,9 @@ function categoryBar(active) {
       [...document.querySelectorAll('#nav .sep')].forEach(sp => { let n = sp.nextElementSibling; if (!n || n.classList.contains('sep')) sp.remove(); });
       const pb = document.querySelector('#nav button[data-go="papers"]'); if (pb) pb.lastChild.textContent = 'Questions by topic';
       const s0 = document.querySelector('#nav .sep'); if (s0) s0.textContent = 'Practise';
-      const br = document.querySelector('.brand div:last-child'); if (br) br.innerHTML = "<b>Kinza's</b><br>Maths Studio";
+      const br = document.querySelector('.brand div:last-child'); if (br) br.innerHTML = "<b>" + BRAND.name + "</b>";
       const ft = document.querySelector('.side-foot .muted'); if (ft) ft.textContent = 'GCSE Maths practice';
-      document.title = "Kinza's Maths Studio — GCSE Maths";
+      document.title = BRAND.name + " — GCSE Maths";
       walkthrough = () => {};
       SCREENS.home = studentHome;
       const ob = document.querySelector('#nav button[data-go="originals"]'); if (ob) ob.lastChild.textContent = 'Mock papers';

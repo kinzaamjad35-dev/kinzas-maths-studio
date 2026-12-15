@@ -11,7 +11,7 @@
     const stat = (n, l) => el("div", { class: "card", style: "text-align:center;flex:1;min-width:120px" }, el("div", { style: "font-size:26px;font-weight:700" }, n), el("div", { class: "muted small" }, l));
     root.append(
       el("h1", { id: "report-name" }, "📊 " + d.first_name + "'s week"),
-      el("p", { class: "muted" }, d.week.from + " to " + d.week.to + " · Kinza's Maths Studio"),
+      el("p", { class: "muted" }, d.week.from + " to " + d.week.to + " · " + BRAND.name),
       el("div", { style: "display:flex;gap:10px;flex-wrap:wrap", id: "report-stats" }, stat(d.questions, "questions this week"), stat(d.accuracy == null ? "—" : d.accuracy + "%", "marks gained"), stat("🔥 " + d.streak, "day streak (best " + d.best_streak + ")"), stat(d.mistakes_fixed_week, "mistakes fixed")),
       el("div", { class: "card" }, el("b", {}, "Topics to work on"), d.weak_topics.length ? el("ul", { id: "report-weak" }, d.weak_topics.map((t) => el("li", {}, t.topic + " — " + t.pct + "%"))) : el("p", { class: "muted" }, "No weak topics yet.")),
       el("div", { class: "card" }, el("b", {}, "Recent mock papers"), d.mocks.length ? el("ul", { id: "report-mocks" }, d.mocks.map((m) => el("li", {}, m.paper + ": " + m.score + "/" + m.max + (m.grade ? " · " + (m.estimate ? "estimated" : "predicted") + " grade " + m.grade : "")))) : el("p", { class: "muted" }, "No mocks yet.")),

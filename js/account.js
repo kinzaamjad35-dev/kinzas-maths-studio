@@ -158,8 +158,8 @@ const Account = (() => {
       else { codeMsg.textContent = "That code didn't work. Please check it and try again."; codeIn.select(); }
     } }, codeIn, h("button", { class: "btn", type: "submit" }, "Unlock"));
     const gate = h("div", { id: "access-gate" }, h("div", { class: "gate-card" },
-      h("div", { class: "logo gate-logo" }, "∑"),
-      h("div", { class: "gate-brand" }, "Kinza's Maths Studio"),
+      h("div", { class: "logo gate-logo" }, BRAND.mark),
+      h("div", { class: "gate-brand" }, BRAND.name),
       cfg && cfg.demo ? h("div", { class: "demo-pill" }, "PREVIEW · demo accounts, data may reset") : null,
       h("h1", {}, "Sign in to start"),
       h("p", { class: "sub" }, "Free: Maths sample questions and a full mock set. Unlock more subjects and AI help with a monthly plan."),
@@ -167,7 +167,7 @@ const Account = (() => {
       h("div", { class: "or" }, "or"),
       form, h("div", { class: "row gate-links" }, switchBtn, forgot), msg,
       h("details", { class: "legacy-code", id: "legacy-details" }, h("summary", {}, "Have an access code from your tutor?"), codeForm, codeMsg),
-      h("p", { class: "muted small gate-foot" }, "AQA GCSE · Kinza's Maths Studio")));
+      h("p", { class: "muted small gate-foot" }, "AQA GCSE · " + BRAND.name)));
     document.body.append(gate);
     setTimeout(() => emailIn.focus(), 50);
     window.__gateShown = true;

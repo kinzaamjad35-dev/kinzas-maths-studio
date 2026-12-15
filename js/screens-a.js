@@ -91,7 +91,7 @@ function updateWS() {
 async function exportWorksheet() {
   if (!WS.items.length) return;
   const nO = WS.items.filter(isOriginal).length, nA = WS.items.length - nO;
-  let body = '<p class="muted">' + [nA ? "Questions marked with a paper series are taken from AQA GCSE Mathematics 8300 past papers. © AQA. For private tutoring use." : "", nO ? "Original Mock questions © Kinza's Maths Studio — independent practice material written in the style of AQA GCSE Mathematics (8300); not produced or endorsed by AQA." : ""].filter(Boolean).join(" ") + "</p>";
+  let body = '<p class="muted">' + [nA ? "Questions marked with a paper series are taken from AQA GCSE Mathematics 8300 past papers. © AQA. For private tutoring use." : "", nO ? "Original Mock questions © " + BRAND.name + " — independent practice material written in the style of AQA GCSE Mathematics (8300); not produced or endorsed by AQA." : ""].filter(Boolean).join(" ") + "</p>";
   WS.items.forEach((q, i) => {
     const p = S.paperById[q.paper];
     body += `<div style="break-inside:avoid;margin:14px 0"><h3>Q${i + 1}. <span class="muted small">(${esc(paperLabel(p))}, question ${q.n}, ${q.marks || "?"} mark${q.marks === 1 ? "" : "s"})</span></h3>${(q.images || []).map((im) => `<img class="qimg" src="${imgSrc(im)}" style="max-width:100%">`).join("")}</div>`;

@@ -1,4 +1,4 @@
-# Kinza's Maths Studio · Design system
+# Prepster · Design system
 
 A calm, editorial interface for GCSE revision. Think of a carefully typeset textbook running inside a modern web app: warm paper, deep ink, one indigo accent, generous space. This file describes what `styles.css`, `icons.css` and `js/ui.js` implement.
 

@@ -275,7 +275,7 @@ const Study = (() => {
         try {
           const r = await api("report/share", { student: st.student || undefined });
           const url = new URL(r.path, location.href.split("#")[0]).href;
-          const text = "Weekly study report from Kinza's Maths Studio: " + url;
+          const text = "Weekly study report from " + BRAND.name + ": " + url;
           out.innerHTML = "";
           out.append(h("div", { class: "card", id: "report-new" }, h("p", {}, "New link (copy it now — it is only shown once):"), h("input", { id: "report-url", value: url, readonly: true, style: { width: "100%" } }),
             h("div", { style: { marginTop: "8px", display: "flex", gap: "8px" } }, h("a", { class: "btn ok sm", id: "report-wa", href: "https://wa.me/?text=" + encodeURIComponent(text), target: "_blank", rel: "noopener" }, "Share on WhatsApp"), h("a", { class: "btn line sm", href: url, target: "_blank", rel: "noopener" }, "Open"))));

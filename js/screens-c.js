@@ -122,7 +122,7 @@ END:VEVENT`;
   });
   return `BEGIN:VCALENDAR\r
 VERSION:2.0\r
-PRODID:-//Kinza's Maths Studio//EN\r
+PRODID:-//${BRAND.name}//EN\r
 CALSCALE:GREGORIAN\r
 ${ev.join("\r\n")}\r
 END:VCALENDAR\r
@@ -485,7 +485,7 @@ DESCRIPTION:${icsEsc(e.notes || "")}\r
 END:VEVENT`);
     return `BEGIN:VCALENDAR\r
 VERSION:2.0\r
-PRODID:-//Kinza's Maths Studio//EN\r
+PRODID:-//${BRAND.name}//EN\r
 X-WR-CALNAME:${tutorName() ? icsEsc("Maths with " + tutorName()) : "Maths timetable"}\r
 ${out.join("\r\n")}\r
 END:VCALENDAR\r
@@ -824,7 +824,7 @@ SCREENS.settings = (root) => {
       )
     ),
     h("h2", {}, "About"),
-    h("div", { class: "card small" }, h("p", {}, "Kinza's Maths Studio · web version 1.1 · AQA GCSE Mathematics 8300. Your AI key is stored only in this browser and is sent only to Google/xAI."), h("p", { class: "muted" }, S.edition === "student" ? "Mock papers, questions, worked solutions and mark schemes are original material © Kinza's Maths Studio, written in the style of AQA GCSE Mathematics (8300); not produced or endorsed by AQA. AI answers can occasionally be wrong — always check them." : "Past papers, mark schemes and examiner reports are © AQA and are included for private tutoring use. AQA-style mock papers are original material © Kinza's Maths Studio. AI answers can occasionally be wrong — always check before using them with students."))
+    h("div", { class: "card small" }, h("p", {}, BRAND.name + " · web version 1.1 · AQA GCSE Mathematics 8300. Your AI key is stored only in this browser and is sent only to Google/xAI."), h("p", { class: "muted" }, S.edition === "student" ? "Mock papers, questions, worked solutions and mark schemes are original material © Kinza's Maths Studio, written in the style of AQA GCSE Mathematics (8300); not produced or endorsed by AQA. AI answers can occasionally be wrong — always check them." : "Past papers, mark schemes and examiner reports are © AQA and are included for private tutoring use. AQA-style mock papers are original material © Kinza's Maths Studio. AI answers can occasionally be wrong — always check before using them with students."))
   );
 };
 function walkthrough(force) {
