@@ -726,3 +726,28 @@ body.report-page #report{margin:var(--s-6) auto var(--s-9)!important;padding:0 v
 .btn .ai-badge,.chip .ai-badge{background:color-mix(in srgb, currentColor 12%, transparent);color:inherit;border-color:color-mix(in srgb, currentColor 35%, transparent)}
 .ai-legend{display:flex;align-items:center;gap:4px;margin:6px 0 14px}
 .ai-legend .ai-badge{margin-left:0}
+
+/* Welcome tour + How it works */
+#tour-layer{position:fixed;inset:0;z-index:65;pointer-events:none}
+#tour-layer .tour-dim{position:fixed;inset:0;background:rgba(19,21,25,.55);pointer-events:none}
+#tour-layer .tour-spot{position:fixed;border-radius:10px;box-shadow:0 0 0 9999px rgba(19,21,25,.55),0 0 0 3px var(--accent);pointer-events:none;transition:all .15s ease}
+.tour-card{position:fixed;pointer-events:auto;width:min(340px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-lg,14px);box-shadow:0 12px 32px rgba(0,0,0,.22);padding:16px 18px}
+.tour-title{font-family:var(--font-serif,Newsreader,serif);font-weight:500;font-size:20px;margin:8px 0 6px}
+.tour-text{margin:0 0 6px;font-size:var(--fs-sm,14px);line-height:1.45}
+.tour-note{margin:0 0 6px;font-size:var(--fs-xs,12.5px);color:var(--muted)}
+.tour-tags{display:flex;gap:6px;align-items:center}
+.tour-tag{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:650;letter-spacing:.02em}
+.tour-tag.free{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-line)}
+.tour-tag.paid{background:var(--accent-soft);color:var(--accent-ink);border:1px solid var(--accent-line)}
+.tour-ai{margin-left:0}
+.tour-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.tour-count{font-size:var(--fs-xs,12.5px);color:var(--muted)}
+.tour-btns{display:flex;gap:6px}
+#how-overlay{position:fixed;inset:0;z-index:1100;background:var(--bg,var(--surface));overflow:auto;padding:24px 16px}
+.how-overlay-inner{max-width:900px;margin:0 auto}
+.how-close{margin-bottom:12px}
+.how-list{margin:6px 0 0;padding-left:20px;line-height:1.55}
+.how-scroll{overflow-x:auto;margin-top:10px}
+.how-table{width:100%;border-collapse:collapse;font-size:var(--fs-sm,14px)}
+.how-table th,.how-table td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.how-free h2{margin-top:6px}
