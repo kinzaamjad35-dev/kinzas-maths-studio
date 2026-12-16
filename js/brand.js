@@ -3,7 +3,7 @@
 // Pages mark where the name goes with data-brand attributes; this script fills them in.
 (function () {
   "use strict";
-  var BRAND = { name: "Prepster", mark: "P" };
+  var BRAND = { name: "RevisionBook", mark: "R" };
   window.BRAND = BRAND;
   function apply() {
     document.querySelectorAll("[data-brand]").forEach(function (el) {

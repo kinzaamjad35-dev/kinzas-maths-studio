@@ -1,8 +1,8 @@
-# Kinza's Maths Studio
+# RevisionBook
 
 A browser-based toolkit for teaching and revising **AQA GCSE Mathematics (8300)**, covering Foundation and Higher tier. It was built for online maths tutoring.
 
-**Live app:** [kinzaamjad35-dev.github.io/kinzas-maths-studio](https://kinzaamjad35-dev.github.io/kinzas-maths-studio/)
+**Live app:** [kinzaamjad35-dev.github.io/revisionbook](https://kinzaamjad35-dev.github.io/revisionbook/)
 
 **Access:** the whole app is behind an access-code screen. The AI tools have their own separate lock and are part of the paid plan.
 
@@ -10,7 +10,7 @@ A browser-based toolkit for teaching and revising **AQA GCSE Mathematics (8300)*
 
 ### Home
 
-![Home screen of Kinza's Maths Studio, greeting the user and showing the main teaching and planning tools](docs/screenshots/home.png)
+![Home screen of RevisionBook, greeting the user and showing the main teaching and planning tools](docs/screenshots/home.png)
 
 ### Past paper questions
 
