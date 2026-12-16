@@ -84,5 +84,5 @@ cd server && npm install && cd ..
 node test/api-test.mjs                       # 57 API checks, local server, mock AI
 MULTI=1 node test/api-test.mjs               # same, alternating between 2 server instances
 NODE_PATH=/path/to/puppeteer node test/accounts-e2e.js   # browser flow + screenshots
-BASE=https://kinzas-maths-studio-preview.vercel.app ADMIN_EMAILS=… DEMO_ADMIN_PASSWORD=… node test/api-test.mjs
+BASE=https://revisionbook.vercel.app ADMIN_EMAILS=… DEMO_ADMIN_PASSWORD=… node test/api-test.mjs
 ```
