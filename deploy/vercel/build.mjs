@@ -53,6 +53,8 @@ const sec = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-or
 writeFileSync(path.join(out, 'config.json'), JSON.stringify({
   version: 3,
   routes: [
+    // old host: permanent redirect to the RevisionBook address, same path and query
+    { src: '^/(.*)$', has: [{ type: 'host', value: 'kinzas-maths-studio-preview\\.vercel\\.app' }], status: 308, headers: { Location: 'https://revisionbook.vercel.app/$1' } },
     { src: '^/(.*)$', headers: sec, continue: true },
     { src: '^/(|index\\.html|sw\\.js|codes\\.json|js/.*|styles\\.css)$', headers: { 'Cache-Control': 'no-cache' }, continue: true },
     { src: '^/api/(.*)$', dest: '/api?__p=$1' },
