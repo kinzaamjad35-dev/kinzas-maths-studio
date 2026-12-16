@@ -110,7 +110,7 @@ SCREENS.papers = (root) => {
   const fromS = h("select", {}, [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026].map((y) => h("option", { value: y, selected: st.from === y }, y)));
   const toS = h("select", {}, [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026].map((y) => h("option", { value: y, selected: st.to === y }, y)));
   const extrasC = h("input", { type: "checkbox", checked: st.extras });
-  const sourceS = h("select", {}, [["all", "All questions"], ["original", "✨ Original bank only"], ["aqa", "AQA past papers only"]].map(([v, l]) => h("option", { value: v, selected: st.source === v }, l)));
+  const sourceS = h("select", {}, [["all", "All questions"], ["original", "📝 Original bank only"], ["aqa", "AQA past papers only"]].map(([v, l]) => h("option", { value: v, selected: st.source === v }, l)));
   const bandS = h("select", {}, [["any", "Any grade"], ["1–2", "Grades 1–2"], ["3", "Grade 3"], ["4–5", "Grades 4–5"], ["6–7", "Grades 6–7"], ["8–9", "Grades 8–9"]].map(([v, l]) => h("option", { value: v, selected: st.band === v }, l)));
   const out = h("div", {});
   const run = () => {

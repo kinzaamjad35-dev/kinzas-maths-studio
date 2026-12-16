@@ -39,7 +39,7 @@ async function openCS(page) {
     await page.click('#sci-tab-questions'); await page.waitForSelector('.sci-q');
     ok(await count(page) === S1.length, `free sample: ${S1.length} Set 1 questions (${await count(page)})`);
     ok(await page.$eval('label:has(#sci-unit)', (e) => /^Topic/.test(e.textContent.trim())), 'filter is by topic (spec areas 3.1–3.8)');
-    ok(await page.$eval('.sci-q .qhead', (e) => /Grade 8–9 stretch/.test(e.textContent) && /✨ Original/.test(e.textContent)), 'card tags: Original + Grade 8–9 stretch');
+    ok(await page.$eval('.sci-q .qhead', (e) => /Grade 8–9 stretch/.test(e.textContent) && /📝 Original/.test(e.textContent)), 'card tags: Original + Grade 8–9 stretch');
     await page.select('#sci-unit', 'SQL'); await sleep(250);
     ok(await count(page) === S1.filter((q) => q.units.includes('SQL')).length, 'topic filter: SQL');
     ok(await imgLoads(page, '.sci-q img.qimg'), 'question image (tables + parts) loads');

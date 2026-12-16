@@ -135,7 +135,7 @@ const Banks = (() => {
       ? [h("span", { class: "tag" }, "Section " + q.section), h("span", { class: "tag y" }, q.marks + " marks"), ...Object.entries(q.aos || {}).map(([a, m]) => h("span", { class: "tag g" }, `${a}${Object.keys(q.aos).length > 1 ? " " + m : ""}`)), h("span", { class: "tag" }, "Grade " + q.grade_band)]
       : [h("span", { class: "tag " + q.tier[0] }, q.tier), h("span", { class: "tag y" }, q.marks + (q.marks === 1 ? " mark" : " marks")), h("span", { class: "tag g" }, "Grade " + q.grade_band), q.has_extended ? h("span", { class: "tag H" }, "6-mark question") : null, q.has_stretch ? h("span", { class: "tag H" }, "Grade 8–9 stretch") : null];
     c.append(h("div", { class: "qhead" },
-      h("div", {}, h("span", { class: "tag orig" }, "✨ Original"), " ", h("b", {}, `Question ${q.qlabel || (eng ? "0" + q.n : q.n)}`), " · ", h("span", { class: "muted" }, p ? p.label.replace(/^🔒 /, "") : ""), " ", ...tags),
+      h("div", {}, h("span", { class: "tag orig" }, "📝 Original"), " ", h("b", {}, `Question ${q.qlabel || (eng ? "0" + q.n : q.n)}`), " · ", h("span", { class: "muted" }, p ? p.label.replace(/^🔒 /, "") : ""), " ", ...tags),
       h("div", { class: "qbtns" },
         src ? h("button", { class: "btn ghost sm sci-src", onclick: () => toggle("src") }, "📖 Source") : null,
         h("button", { class: "btn ghost sm", onclick: () => toggle("hint") }, "💡 Hint"), h("button", { class: "btn ghost sm", onclick: () => toggle("sol") }, eng ? "🪜 How to answer" : "🪜 Explanation"),

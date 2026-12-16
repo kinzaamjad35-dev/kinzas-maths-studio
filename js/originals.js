@@ -27,7 +27,7 @@ function originalCard(q, opts = {}) {
   const ms = panel('ms', '📝 Mark scheme', () => h('div', {}, msTable(q.parts), h('div', { class: 'small', style: { marginTop: '6px' } }, h('b', {}, 'Answer: '), h('span', { html: esc(q.answer) }))));
   const tips = panel('tips', '⚠️ Common mistakes & tip', () => h('div', {}, h('ul', {}, (q.mistakes || []).map(m => h('li', { html: esc(m) }))), q.tip ? h('p', { class: 'small' }, h('b', {}, 'Tip: '), h('span', { html: esc(q.tip) })) : null));
   card.append(h('div', { class: 'qhead' },
-    h('div', {}, h('span', { class: 'tag orig' }, '✨ Original'), ' ', h('b', {}, `Question ${q.n}`), ' · ', h('span', { class: 'muted' }, paperLabel(p)), ' ',
+    h('div', {}, h('span', { class: 'tag orig' }, '📝 Original'), ' ', h('b', {}, `Question ${q.n}`), ' · ', h('span', { class: 'muted' }, paperLabel(p)), ' ',
       h('span', { class: 'tag ' + (p ? p.tier[0] : '') }, p ? p.tier : ''), h('span', { class: 'tag' }, p && p.calculator === false ? 'non-calculator' : 'calculator'),
       q.marks ? h('span', { class: 'tag y' }, q.marks + (q.marks === 1 ? ' mark' : ' marks')) : null, h('span', { class: 'tag g' }, 'Grade ' + q.grade_band),
       opts.extra ? h('span', { class: 'tag H' }, opts.extra) : null),
@@ -56,7 +56,7 @@ function renderOriginalPapers(root) {
   const box = h('div', { class: 'card' });
   const draw = () => {
     st.tier = tierS.value; box.innerHTML = '';
-    box.append(h('div', { class: 'qhead' }, h('h3', { style: { margin: 0 } }, '✨ Original mock papers'), field('Tier', tierS)),
+    box.append(h('div', { class: 'qhead' }, h('h3', { style: { margin: 0 } }, '📝 Original mock papers'), field('Tier', tierS)),
       h('p', { class: 'muted small' }, `${papers.length} full papers (80 marks, 1 h 30 min each) · ${nq} original questions, each with a hint, worked solution and mark scheme. Independent practice material written in the style of AQA GCSE Mathematics (8300) — not produced or endorsed by AQA.`));
     const t = h('table', { class: 't' }, h('tr', {}, ['Mock set', 'Paper', 'Tier', 'Questions', 'Marks', 'Question paper', 'Mark scheme', ''].map(x => h('th', {}, x))));
     for (const s of sets) for (const p of papers.filter(p => p.set === s && (st.tier === 'B' || p.tier[0] === st.tier)).sort((a, b) => (a.tier + a.paper > b.tier + b.paper ? 1 : -1))) {
@@ -72,7 +72,7 @@ function renderOriginalPapers(root) {
 
 SCREENS.originals = (root) => {
   const student = S.edition === 'student';
-  root.append(h('h1', {}, student ? '✨ Mock papers' : '✨ AQA-style papers'), h('p', { class: 'sub' }, 'Original AQA-style GCSE Maths mock papers and questions with hints, full worked solutions and mark schemes. Browse a whole mock paper, or practise one topic at a time.'));
+  root.append(h('h1', {}, student ? '📝 Mock papers' : '📝 AQA-style papers'), h('p', { class: 'sub' }, 'Original AQA-style GCSE Maths mock papers and questions with hints, full worked solutions and mark schemes. Browse a whole mock paper, or practise one topic at a time.'));
   if (!student) root.append(categoryBar('style'));
   const tabs = h('div', { class: 'chips', style: { marginBottom: '12px' } }); const view = h('div', {});
   const st = S.origView = S.origView || { tab: S.origPaper ? 'paper' : 'topic', tier: 'B', band: 'any', q: '' };
@@ -124,7 +124,7 @@ function categoryBar(active) {
     h('span', { class: 'ico' }, ico), h('span', {}, h('b', {}, title), h('small', {}, desc)));
   return h('div', { class: 'catbar' },
     C('aqa', '📄', 'AQA original papers', `${nA} real past papers (2017–2025) · by topic or by paper`, 'papers'),
-    C('style', '✨', 'AQA-style papers', `${nO} original mock papers · by topic or by paper`, 'originals'));
+    C('style', '📝', 'AQA-style papers', `${nO} original mock papers · by topic or by paper`, 'originals'));
 }
 // ---- navigation + student edition ----
 (function setupOriginalsNav() {
@@ -158,10 +158,10 @@ function categoryBar(active) {
 function studentHome(root) {
   const nP = (S.originalPapers || []).length, nQ = (S.originalQuestions || []).length;
   const nm = typeof tutorName === 'function' ? tutorName() : '';
-  root.append(h('h1', {}, nm ? `Hello ${nm} 👋` : 'Hello 👋'), h('p', { class: 'sub' }, 'GCSE Maths practice ✨ Full mock papers and topic practice with hints, worked solutions and mark schemes.'));
+  root.append(h('h1', {}, nm ? `Hello ${nm} 👋` : 'Hello 👋'), h('p', { class: 'sub' }, 'GCSE Maths practice · Full mock papers and topic practice with hints, worked solutions and mark schemes.'));
   const T = (id, ico, col, title, desc) => h('button', { class: 'tile', onclick: () => go(id) }, h('div', { class: 'ti', style: { background: col } }, ico), h('b', {}, title), h('span', {}, desc));
   root.append(h('h2', {}, 'Practise'), h('div', { class: 'tiles' },
-    T('originals', '✨', '#8a5cf6', 'Mock papers', `${nP} full papers (Foundation & Higher), 80 marks each, with mark schemes.`),
+    T('originals', '📝', '#8a5cf6', 'Mock papers', `${nP} full papers (Foundation & Higher), 80 marks each, with mark schemes.`),
     T('papers', '📄', '#5b5bf0', 'Questions by topic', 'Pick a topic and grade — practise with hints and full worked solutions.'),
     T('practice', '✏️', '#ff6b8b', 'More practice (AI)', 'Fresh exam-style questions with answers, for any topic.'),
     T('solve', '✅', '#17a673', 'Solve a question', 'Type it or upload a photo. Every step explained.'),
