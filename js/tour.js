@@ -137,7 +137,7 @@
     const tbl = h("table", { class: "how-table", id: "how-plans" },
       h("thead", {}, h("tr", {}, h("th", {}, "Plan"), h("th", {}, "Subjects"), h("th", {}, "Price / month"), h("th", {}, "With AI / month"), h("th", {}, "AI uses / month"))));
     const tb = h("tbody", {});
-    for (const p of paid) tb.append(h("tr", { "data-plan": p.id }, h("td", {}, h("b", {}, p.name)), h("td", {}, p.id === "all" || p.subjects_count >= subjects ? "All (" + subjects + ")" : String(p.subjects_count)), h("td", {}, pkr(p.price_pkr)), h("td", {}, pkr(p.price_pkr + p.ai_price_pkr)), h("td", {}, Number(p.ai_credits || 0).toLocaleString("en-PK"))));
+    for (const p of paid) tb.append(h("tr", { "data-plan": p.id }, h("td", {}, h("b", {}, p.name)), h("td", {}, p.id === "all" || p.subjects_count >= subjects ? "All (" + subjects + ")" : String(p.subjects_count)), h("td", {}, pkr(p.price_pkr)), h("td", {}, pkr(p.ai_price_pkr)), h("td", {}, Number(p.ai_credits || 0).toLocaleString("en-PK"))));
     tbl.append(tb);
     box.append(h("h2", {}, "Paid plans add"),
       h("div", { class: "card" },
