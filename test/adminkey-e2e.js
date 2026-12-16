@@ -107,6 +107,8 @@ const goSettings = async (page) => { await page.evaluate(() => go('settings')); 
     await s.evaluate((k) => localStorage.setItem('nms.settings', JSON.stringify({ geminiKey: k })), FAKE);
     await goSettings(s);
     ok(!(await s.$('#admin-gemini-card')) && !(await s.$('#admin-gemini-key')), 'student does not see the key box in Settings');
+    const st = await s.evaluate(() => ({ acct: [...document.querySelectorAll('#main h2')].filter((x) => x.textContent.trim() === 'Your account').length, ai: [...document.querySelectorAll('#main h2')].some((x) => x.textContent.trim() === 'AI tools'), credits: [...document.querySelectorAll('#main .card')].some((c) => /credits left this month|AI help is part of the plans/.test(c.textContent)) }));
+    ok(st.acct === 1 && st.ai && st.credits, 'student Settings: exactly one "Your account" heading and the AI credits card is shown (Your account headings=' + st.acct + ', AI tools heading=' + st.ai + ', credits card=' + st.credits + ')');
     await s.evaluate(() => askAI({ prompt: 'hi', maxTokens: 50 }));
     ok(s.net.google === 0, 'student AI never calls Google directly, even if a key is in browser storage (Google=' + s.net.google + ', /api/ai=' + s.net.apiAi + ')');
     ok(!s.net.leaked, 'student: the key never appeared in any request to /api');

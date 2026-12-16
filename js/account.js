@@ -295,9 +295,10 @@ const Account = (() => {
         if (!h2) continue;
         let n = h2.nextElementSibling;
         while (n && n.tagName !== "H2") { const nx = n.nextElementSibling; n.remove(); n = nx; }
-        if (title === "AI tools") h2.after(h("div", { class: "card" }, me.ent.ai ? h("div", {}, "AI is part of your plan. ", h("b", {}, me.ent.credits_left + " of " + me.ent.credits_total), " credits left this month (photo marking uses " + (4) + ").") : h("div", {}, "AI help is part of the plans “with AI”. "), h("div", { style: { marginTop: "10px" } }, h("button", { class: "btn line sm", onclick: () => go("account") }, "My plan"))));
-        if (title === "AI tools" && isAdminUser()) h2.nextElementSibling.after(adminKeyCard());
-        else { h2.textContent = "Your account"; h2.after(h("div", { class: "card" }, h("div", {}, "Signed in as ", h("b", {}, me.user.email)), h("div", { style: { marginTop: "10px" } }, h("button", { class: "btn line sm", onclick: signOut }, "Sign out")))); }
+        if (title === "AI tools") {
+          h2.after(h("div", { class: "card" }, me.ent.ai ? h("div", {}, "AI is part of your plan. ", h("b", {}, me.ent.credits_left + " of " + me.ent.credits_total), " credits left this month (photo marking uses " + (4) + ").") : h("div", {}, "AI help is part of the plans “with AI”. "), h("div", { style: { marginTop: "10px" } }, h("button", { class: "btn line sm", onclick: () => go("account") }, "My plan"))));
+          if (isAdminUser()) h2.nextElementSibling.after(adminKeyCard());
+        } else { h2.textContent = "Your account"; h2.after(h("div", { class: "card" }, h("div", {}, "Signed in as ", h("b", {}, me.user.email)), h("div", { style: { marginTop: "10px" } }, h("button", { class: "btn line sm", onclick: signOut }, "Sign out")))); }
       }
     };
   }
